@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 @media(max-width:1080px){.layout{grid-template-columns:260px minmax(0,1fr)}.suggestions{grid-column:2}}
 @media(max-width:780px){.layout{grid-template-columns:minmax(0,1fr)}.suggestions{grid-column:1}.palette{grid-template-columns:repeat(auto-fit,minmax(77px,1fr))}}
 @media(max-width:480px){main{padding:8px}.panel{padding:10px}.force-table{font-size:13px}}
-header .credits{font-size:14px;margin:3px 0 8px}
+header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 .equations{font-size:clamp(16px,2vw,21px);padding:4px 0;overflow-x:auto}
 .equations math{margin:8px auto}
 @media(max-width:1080px){.side-learning{grid-column:2}}
@@ -72,7 +72,7 @@ header .credits{font-size:14px;margin:3px 0 8px}
 </style>
 </head>
 <body>
-<header><small>FLUIDOS! · MECÁNICA DE FLUIDOS</small><h1>GTA: Un túnel de viento virtual en HTML</h1><p class="credits">Norberto Fueyo y ChatGPT, EINA, Universidad de Zaragoza</p><p>Compara cómo dos métodos numéricos calculan el flujo 2D, la estela y las fuerzas aerodinámicas.</p></header>
+<header><small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small><h1>GTA: Un túnel de viento virtual en HTML</h1><p>Simulación de la aerodinámica de varios objetos</p><p class="credits">Norberto Fueyo y ChatGPT, EINA, Universidad de Zaragoza</p></header>
 <main>
 <section class="panel method-panel" aria-label="Método de cálculo">
 <label for="method">Método de solución</label>
@@ -120,7 +120,7 @@ header .credits{font-size:14px;margin:3px 0 8px}
 <div class="stack">
 <section class="panel">
 <h2>0 · ¿Qué hago?</h2>
-<p>Estoy resolviendo numéricamente «en vivo» las ecuaciones de Navier–Stokes (para densidad constante y en 2D) en tu dispositivo, y mediante un código escrito en el archivo HTML:</p>
+<p>Estoy resolviendo numéricamente «en vivo» las ecuaciones de Navier–Stokes (para densidad constante y en 2D) en tu dispositivo, y mediante un código escrito en JavaScript en el archivo HTML:</p>
 <div class="equations">
 <math display="block" aria-label="Continuidad: divergencia de la velocidad igual a cero"><mrow><mo>∇</mo><mo>·</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>=</mo><mn>0</mn></mrow></math>
 <math display="block" aria-label="Ecuación de cantidad de movimiento"><mrow><mfrac><mrow><mo>∂</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>(</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>·</mo><mo>∇</mo><mo>)</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>∇</mo><mi>p</mi><mo>+</mo><mi>ν</mi><msup><mo>∇</mo><mn>2</mn></msup><mover accent="true"><mi>u</mi><mo>→</mo></mover></mrow></math>
@@ -172,10 +172,10 @@ header .credits{font-size:14px;margin:3px 0 8px}
 <section class="panel suggestions">
 <h2>3 · Prevenciones</h2>
 <ol>
-<li>Puede elegir entre dos métodos numéricos alternativos, Volúmenes Finitos o Lattice Boltzmann, cada cual con ventajas e inconvenientes.</li>
+<li>Puedes elegir entre dos métodos numéricos alternativos, Volúmenes Finitos o Lattice Boltzmann, cada cual con ventajas e inconvenientes.</li>
 <li>Son cálculos complejos… puede llevar un rato, sobre todo en mallas «finas» o dispositivos modestos.</li>
 <li>Los cálculos son «iterativos»; al principio pueden no tener sentido.</li>
-<li>Muchas soluciones son no estacionarias; vea el desprendimiento de vórtices.</li>
+<li>Muchas soluciones son no estacionarias; observa el desprendimiento de vórtices.</li>
 <li>La geometría 2D, la no presencia de suelo, las mallas demasiado «bastas» y la no estacionariedad restan realismo a los valores obtenidos; los resultados son sobre todo cualitativos y para aprender.</li>
 </ol>
 </section>
