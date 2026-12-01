@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desprendimiento de capa límite</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#173349;background:#f2f6f9;--blue:#176e96;--muted:#536c7e;--border:#dce5ec}
+*{box-sizing:border-box}body{margin:0;padding:30px clamp(16px,3vw,48px)}
+main{max-width:1400px;margin:auto}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:9px 0}
+.eyebrow{color:#287a9a;font-weight:750;letter-spacing:2px;font-size:12px}
+p{color:var(--muted);line-height:1.55}header p{max-width:76ch;margin:8px 0 20px}
+.toolbar,article,.explain{background:white;border:1px solid var(--border);border-radius:16px}
+.toolbar{padding:16px 18px;margin:22px 0 16px}
+.presets,.legend{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+button{font:inherit;font-size:14px;font-weight:650;border:1px solid #c6d8e3;background:#fff;color:#285773;border-radius:8px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ecae47;outline-offset:3px}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px;margin-top:16px}
+.control{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;font-size:14px;font-weight:650}
+input{grid-column:1/-1;width:100%;margin:4px 0;accent-color:var(--blue);cursor:pointer}output{font-variant-numeric:tabular-nums;color:var(--blue)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}article{min-width:0;overflow:hidden}
+article h2{font-size:19px;margin:17px 18px 3px}article p.sub{font-size:13px;margin:0 18px}
+canvas{display:block;width:100%}#scene{height:310px;cursor:crosshair;touch-action:pan-y}#profile{height:310px}#traces{height:250px;cursor:crosshair;touch-action:pan-y}
+.foot{padding:12px 18px;border-top:1px solid #e5edf2;font-size:13px;color:var(--muted);line-height:1.55}
+.legend{font-size:13px;padding:0 18px 13px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.wide{grid-column:1/-1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 16px;margin:0}
+.stats dt{font-size:12px}.stats dd{margin:1px 0;font-weight:750;color:#173349;font-variant-numeric:tabular-nums}
+.status{color:#195e80;font-weight:700}.status.reverse{color:#9e4127}
+.explain{margin-top:16px;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;background:#e5f1f7;border-color:#cce1ed;font-size:14px}
+.explain h2{font-size:16px;margin:0}.explain p{margin:5px 0}.formula{font-size:16px;color:#195e80;font-weight:650}a{color:#195e80}
+@media(max-width:780px){.grid,.explain{grid-template-columns:1fr}.sliders{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}#scene,#profile{height:260px}}
+:root{color:#17334b;background:#f1f6f8;--blue:#155b92;--muted:#4f6879;--border:#d9e5eb}
+body{padding:0;font:16px/1.48 system-ui,sans-serif}
+header{padding:24px max(20px,calc((100% - 1360px)/2));background:#153b53;color:white;border-bottom:4px solid #22a9bd}
+header h1{line-height:1.15;margin:7px 0 9px}
+header p{margin:0;color:#d2e9ef}
+.eyebrow{color:#aae8ee;font-weight:600;letter-spacing:.13em}
+main{max-width:1396px;padding:18px}
+.toolbar,article,.explain{border-radius:11px}
+.toolbar{margin:0 0 16px}
+.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start}
+button{border-color:#d9e5eb;color:#155b92}
+.station-row{padding:8px 0 10px;background:#f5fafc;border-block:1px solid #d9e5eb}
+.station-control{margin-left:var(--axis-left,64px);margin-right:var(--axis-right,24px)}
+.station-control input{width:calc(100% + 16px);margin-inline:-8px}
+.stats>div{background:#f5fafc;border:1px solid #d9e5eb;border-radius:8px;padding:7px 9px}
+.explain{background:white;border-color:var(--border)}
+.trace-heading{margin-top:12px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){main{padding:9px}.sliders{grid-template-columns:1fr}.eyebrow{letter-spacing:.065em}}
+</style>
+</head>
+<body>
+<header>
+  <small class="eyebrow">FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+  <h1>GTA: Desprendimiento de capa límite</h1>
+  <p>Explora cómo se frena el flujo en un difusor plano y qué ocurre junto a la pared cuando la presión aumenta en el sentido de la corriente.</p>
+</header>
+<main>
+<section class="toolbar" aria-label="Controles del flujo">
+  <div class="presets">
+    <button type="button" data-k="0">Canal recto</button>
+    <button type="button" data-k="0.12">Difusión suave</button>
+    <button type="button" data-k="0.80">Con desprendimiento</button>
+    <button type="button" id="jump">Ir al punto de desprendimiento</button>
+  </div>
+  <div class="sliders">
+    <label class="control" for="speed">Velocidad de entrada U₀ <output id="speedValue" for="speed"></output><input id="speed" type="range" min="0.2" max="4" step="0.1" value="1.5"></label>
+    <label class="control" for="opening">Aumento de altura del canal <output id="openingValue" for="opening"></output><input id="opening" type="range" min="0" max="1.5" step="0.01" value="0.80"></label>
+  </div>
+</section>
+<div class="grid">
+  <article id="diffuser">
+    <h2>Flujo en el difusor</h2>
+    <p class="sub">Pulsa sobre una posición para mover la sonda. La altura del canal y la capa límite se exageran en el dibujo.</p>
+    <canvas id="scene" aria-label="Esquema de flujo en un difusor, con una sonda y el punto de desprendimiento"></canvas>
+    <div class="station-row">
+      <label class="control station-control" for="station">Estación x/L <output id="stationValue" for="station"></output><input id="station" type="range" min="0" max="1000" step="1" value="620"></label>
+    </div>
+    <h2 class="trace-heading">Velocidad exterior y recuperación de presión</h2>
+    <canvas id="traces" aria-label="Gráficas de velocidad exterior y presión relativa a lo largo del canal"></canvas>
+    <div class="legend"><span><i class="dot" style="background:#218ab8"></i>Corriente principal</span><span><i class="dot" style="background:#008580"></i>Sonda</span><span><i class="dot" style="background:#ba5834"></i>Desprendimiento y flujo inverso</span></div>
+    <div class="foot">
+      <dl class="stats">
+        <div><dt>Velocidad exterior Uₑ</dt><dd id="ue"></dd></div>
+        <div><dt>Gradiente dpₑ/dx</dt><dd id="gradient"></dd></div>
+        <div><dt>Desprendimiento xₛ/L</dt><dd id="separation"></dd></div>
+        <div><dt>Espesor de cantidad de movimiento δ<sup>**</sup></dt><dd id="momentum"></dd></div>
+        <div><dt>Reynolds de entrada Re<sub>L</sub></dt><dd id="reynolds"></dd></div>
+      </dl>
+    </div>
+  </article>
+  <article>
+    <h2>Perfil de velocidad en la sonda</h2>
+    <p class="sub">Perfil esquemático. La pendiente de u en la pared determina el signo del esfuerzo cortante.</p>
+    <canvas id="profile" aria-label="Perfil de velocidad en función de la distancia a la pared"></canvas>
+    <div class="foot"><span class="status" id="regime"></span><br><span id="profileNote"></span></div>
+  </article>
+</div>
+<section class="explain" aria-label="Interpretación y modelo">
+  <div>
+    <h2>Cómo se desprende la capa límite</h2>
+    <p>Al ensancharse el canal, baja Uₑ y sube pₑ. Ese gradiente adverso frena el fluido próximo a la pared. En el punto de desprendimiento, el esfuerzo cortante en la pared se anula. Aguas abajo puede aparecer flujo inverso y recirculación.</p>
+    <p>Compara «Difusión suave» con «Con desprendimiento». Después cambia solo U₀. Cambian el espesor de cantidad de movimiento δ<sup>**</sup> y el gradiente de presión, mientras que la posición relativa de desprendimiento permanece fija para la misma abertura.</p>
+  </div>
+  <div>
+    <h2>Modelo y alcance</h2>
+    <p class="formula">Uₑ = U₀/(1 + kx/L) &nbsp; · &nbsp; dpₑ/dx = −ρUₑ dUₑ/dx</p>
+    <p>Difusor de altura lineal y aire incompresible. L = 1 m, ρ = 1,20 kg/m³ y ν = 1,5 × 10⁻⁵ m²/s. El Reynolds de entrada se calcula como Re<sub>L</sub> = U₀L/ν. Con una capa laminar naciente en la entrada, el método de Thwaites estima el desprendimiento cuando λ = (δ<sup>**</sup>)²/ν · dUₑ/dx ≈ −0,09.</p>
+    <p>Los perfiles y la zona de recirculación son ilustrativos. Las curvas exteriores tras el desprendimiento prolongan la estimación unidimensional. <a target="_blank" rel="noopener noreferrer" href="https://www.cambridge.org/core/journals/flow/article/an-extension-of-thwaites-method-for-turbulent-boundary-layers/A372BFAC4896C1E126A6BC75664DBF69">Método integral de Thwaites, sección 2</a>.</p>
+  </div>
+</section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const speed = $('speed'), opening = $('opening'), station = $('station');
+const presets = [...document.querySelectorAll('[data-k]')];
+const colors = {ink:'#17334b', muted:'#4f6879', grid:'#dce8ee', blue:'#155b92', teal:'#087c99', orange:'#ab471e'};
+const rho = 1.20, nu = 1.5e-5, length = 1, critical = -0.09;
+const number = (v, digits = 2) => v.toLocaleString('es-ES', {minimumFractionDigits:digits, maximumFractionDigits:digits});
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+// x is in metres since the model uses L = 1 m. Integrate Ue^5 analytically.
+function at(x, u0, k) {
+  const ratio = 1 + k*x;
+  const ue = u0/ratio;
+  const slope = -u0*k/ratio**2;
+  const integral = u0**5 * (k === 0 ? x : -Math.expm1(-4*Math.log1p(k*x))/(4*k));
+  const momentum = Math.sqrt(0.45*nu*integral/ue**6);
+  return {ue, momentum, lambda:momentum**2*slope/nu, gradient:-rho*ue*slope, pressure:rho*(u0**2-ue**2)/2};
+}
+
+function separation(u0, k) {
+  if (at(1,u0,k).lambda > critical) return null;
+  let lo = 0, hi = 1;
+  for (let i=0; i<40; i++) {
+    const mid = (lo+hi)/2;
+    if (at(mid,u0,k).lambda <= critical) hi = mid;
+    else lo = mid;
+  }
+  return (lo+hi)/2;
+}
+
+function profileVelocity(eta, wallSlope) {
+  return 2*eta-2*eta**3+eta**4+(wallSlope-2)*eta*(1-eta)**3;
+}
+
+function canvas(id) {
+  const element = $(id);
+  const {width:w, height:h} = element.getBoundingClientRect();
+  const scale = window.devicePixelRatio || 1;
+  element.width = Math.round(w*scale);
+  element.height = Math.round(h*scale);
+  const ctx = element.getContext('2d');
+  ctx.scale(scale,scale);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  return {ctx,w,h};
+}
+
+function line(ctx, points, stroke, width=1, dash=[]) {
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function area(ctx, points, fill) {
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function label(ctx, string, x, y, color=colors.muted, align='left', bold=false) {
+  ctx.font = (bold?'700 ':'')+'12px system-ui';
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(string,x,y);
+}
+
+function arrow(ctx, a, b, color, width=2) {
+  const angle = Math.atan2(b[1]-a[1],b[0]-a[0]);
+  const tip = 6;
+  line(ctx,[a,b],color,width);
+  line(ctx,[[b[0]-tip*Math.cos(angle-.54),b[1]-tip*Math.sin(angle-.54)],b,
+    [b[0]-tip*Math.cos(angle+.54),b[1]-tip*Math.sin(angle+.54)]],color,width);
+}
+
+const samples = (start,end,fn,count=100) => Array.from({length:count+1},(_,i) => fn(start+(end-start)*i/count));
+const axisMargins = width => width < 440 ? [54,18] : [64,24];
+
+function drawScene(k, x, sep) {
+  const {ctx,w,h} = canvas('scene');
+  const [left,right] = axisMargins(w);
+  const X = t => left+(w-left-right)*t;
+  const wall = t => h*.72 + 28*k*t;
+  const roof = t => h*.31 - 28*k*t;
+  const height = t => wall(t)-roof(t);
+  const bulge = t => sep === null || t<=sep ? 0 : Math.min(height(t)*.32, 63*(1-Math.exp(-4*(t-sep))));
+  const upper = [0,1].map(t=>[X(t),roof(t)]);
+  const lower = [0,1].map(t=>[X(t),wall(t)]);
+  area(ctx,[...upper,...lower.slice().reverse()],'#edf7fb');
+  area(ctx,[...lower,[X(1),wall(1)+9],[X(0),wall(0)+9]],'#e0e8ed');
+  line(ctx,upper,colors.ink,2);
+  line(ctx,lower,colors.ink,2.4);
+  const attachedEnd = sep ?? 1;
+  const boundary = t => [X(t),wall(t)-13*Math.sqrt(t)*(1+k*t)];
+  area(ctx,[...samples(0,attachedEnd,boundary),[X(attachedEnd),wall(attachedEnd)],lower[0]],'#cce7f1');
+  line(ctx,samples(0,attachedEnd,boundary),colors.blue,1,[3,4]);
+
+  if (sep !== null) {
+    const shear = t => [X(t),wall(t)-bulge(t)];
+    area(ctx,[...samples(sep,1,shear),lower[1],[X(sep),wall(sep)]],'#f4dccc');
+    line(ctx,samples(sep,1,shear),colors.orange,1.8,[5,4]);
+    for (const fraction of [.45,.71,.89]) {
+      const t = sep+(1-sep)*fraction;
+      const end = sep+(1-sep)*(fraction-.15);
+      if (X(t)-X(end)>7) arrow(ctx,[X(t),wall(t)-bulge(t)*.31],[X(end),wall(end)-bulge(end)*.31],colors.orange,1.6);
+    }
+    if ((1-sep)*(w-left-right)>120) {
+      const t=sep+.67*(1-sep);
+      label(ctx,'Recirculación',X(t),wall(t)-bulge(t)*.62,colors.orange,'center',true);
+    }
+    ctx.beginPath();
+    ctx.arc(X(sep),wall(sep),4.5,0,2*Math.PI);
+    ctx.fillStyle=colors.orange;
+    ctx.fill();
+    label(ctx,'xₛ',X(sep),wall(sep)+25,colors.orange,'center',true);
+  }
+
+  for (const f of [.23,.47,.70]) {
+    const y = t => roof(t)+f*(height(t)-bulge(t));
+    line(ctx,samples(0,1,t=>[X(t),y(t)]),'#75b9d1',1.3);
+    for (const t of [.20,.45,.69,.94]) {
+      const start=t-.065/(1+k*t);
+      arrow(ctx,[X(start),y(start)],[X(t),y(t)],colors.blue,1.6);
+    }
+  }
+  line(ctx,[[X(x),roof(x)-14],[X(x),wall(x)+12]],colors.teal,1.6,[5,4]);
+  const align=x>.78?'right':x<.22?'left':'center';
+  label(ctx,'Sonda',X(x),roof(x)-21,colors.teal,align,true);
+  label(ctx,'Entrada',X(0),h-12,colors.muted);
+  label(ctx,'Salida',X(1),h-12,colors.muted,'right');
+}
+
+function drawProfile(wallSlope) {
+  const {ctx,w,h} = canvas('profile');
+  const left=48, right=w-19, top=30, bottom=h-46;
+  const X = u => left+(u+.25)/1.35*(right-left);
+  const Y = eta => bottom-eta*(bottom-top);
+  area(ctx,[[left,top],[X(0),top],[X(0),bottom],[left,bottom]],'#fbede5');
+  for (const eta of [0,.25,.5,.75,1]) {
+    line(ctx,[[left,Y(eta)],[right,Y(eta)]],colors.grid);
+    if (eta===0 || eta===.5 || eta===1) label(ctx,number(eta,eta===.5?1:0),left-8,Y(eta)+4,colors.muted,'right');
+  }
+  for (const u of [-.2,0,.5,1]) {
+    line(ctx,[[X(u),top],[X(u),bottom]],u===0?'#768e9b':colors.grid,u===0?1.5:1);
+    label(ctx,number(u,u===0||u===1?0:1),X(u),bottom+18,colors.muted,'center');
+  }
+  line(ctx,[[left,bottom],[right,bottom]],colors.ink,1.5);
+  line(ctx,samples(0,1,eta=>[X(profileVelocity(eta,wallSlope)),Y(eta)]),colors.blue,2.8);
+  for (const eta of [.08,.17,.30,.47,.65,.82,1]) {
+    const u = profileVelocity(eta,wallSlope);
+    if (Math.abs(X(u)-X(0))>7) arrow(ctx,[X(0),Y(eta)],[X(u),Y(eta)],u<0?colors.orange:colors.blue,1.3);
+  }
+  label(ctx,'y/δ',left,top-10,colors.muted,'left',true);
+  label(ctx,'u/Uₑ',right,bottom+34,colors.muted,'right',true);
+}
+
+function drawTraces(u0,k,x,sep) {
+  const {ctx,w,h} = canvas('traces');
+  const [left,marginRight]=axisMargins(w), right=w-marginRight;
+  const X=t=>left+(right-left)*t;
+  const values=samples(0,1,t=>at(t,u0,k),140);
+  const maxPressure=Math.max(.01, values.at(-1).pressure);
+  const panels=[
+    {top:28,bottom:(h-36)/2, max:u0, key:'ue', text:'Uₑ (m/s)', color:colors.blue},
+    {top:h/2+21,bottom:h-34, max:maxPressure, key:'pressure', text:'pₑ − pₑ(0) (Pa)', color:'#8665a5'}
+  ];
+  for (const {top,bottom,max,key,text,color} of panels) {
+    const Y=y=>bottom-y/max*(bottom-top);
+    if (sep!==null) {
+      area(ctx,[[X(sep),top],[right,top],[right,bottom],[X(sep),bottom]],'#fbf1ea');
+      line(ctx,[[X(sep),top],[X(sep),bottom]],colors.orange,1,[4,4]);
+    }
+    for (const v of [0,max]) {
+      line(ctx,[[left,Y(v)],[right,Y(v)]],colors.grid);
+      label(ctx,number(v,v===0?0:2),left-7,Y(v)+4,colors.muted,'right');
+    }
+    line(ctx,values.map((p,i)=>[X(i/(values.length-1)),Y(p[key])]),color,2);
+    line(ctx,[[X(x),top],[X(x),bottom]],colors.teal,1,[4,4]);
+    ctx.beginPath();
+    ctx.arc(X(x),Y(at(x,u0,k)[key]),4,0,Math.PI*2);
+    ctx.fillStyle=colors.teal;
+    ctx.fill();
+    label(ctx,text,left,top-9,color,'left',true);
+  }
+  for (const t of [0,.25,.5,.75,1]) label(ctx,number(t,t===0||t===1?0:2),X(t),h-17,colors.muted,'center');
+  label(ctx,'x/L',right,h-2,colors.muted,'right',true);
+}
+
+function render() {
+  const u0 = +speed.value, k = +opening.value, x = +station.value/1000;
+  const sep = separation(u0,k), local = at(x,u0,k);
+  const atSeparation = sep!==null && Math.abs(x-sep)<.00051;
+  const detached = sep!==null && x>sep && !atSeparation;
+  const wallSlope = atSeparation ? 0 : detached ? -Math.min(3.2,11*(x-sep)) : clamp(2*(1-local.lambda/critical),0,2);
+  $('speedValue').textContent=number(u0,1)+' m/s';
+  $('openingValue').textContent=number(k*100,0)+' %';
+  $('stationValue').textContent=number(x,3);
+  $('ue').textContent=number(local.ue)+' m/s';
+  $('gradient').textContent=(local.gradient>0?'+':'')+number(local.gradient)+' Pa/m';
+  $('separation').textContent=sep===null?'No se alcanza':number(sep,3);
+  $('jump').disabled=sep===null;
+  $('momentum').textContent=detached?'—':number(local.momentum*1000)+' mm';
+  $('reynolds').textContent=number(u0*length/nu,0);
+  $('regime').classList.toggle('reverse',detached);
+  $('regime').textContent=detached?'Flujo inverso cerca de la pared · τw < 0':
+    atSeparation?'Inicio del desprendimiento · τw ≈ 0':'Capa límite adherida · τw > 0';
+  $('profileNote').textContent=x===0?'Perfil de referencia en la entrada. El espesor de cantidad de movimiento parte de cero.':
+    detached?'Las velocidades negativas indican flujo hacia la entrada.':
+    atSeparation?'La pendiente del perfil en la pared se anula.':
+    'Gradiente de Thwaites λ = '+number(local.lambda,3)+'.';
+  presets.forEach(button=>button.setAttribute('aria-pressed',String(+button.dataset.k===k)));
+  const [left,right] = axisMargins($('scene').getBoundingClientRect().width);
+  $('diffuser').style.setProperty('--axis-left',left+'px');
+  $('diffuser').style.setProperty('--axis-right',right+'px');
+  drawScene(k,x,sep);
+  drawProfile(wallSlope);
+  drawTraces(u0,k,x,sep);
+}
+
+for (const input of [speed,opening,station]) input.addEventListener('input',render);
+for (const button of presets) button.addEventListener('click',()=>{
+  opening.value=button.dataset.k;
+  station.value=button.dataset.k==='0.80'?620:500;
+  render();
+});
+$('jump').addEventListener('click',()=>{
+  const sep=separation(+speed.value,+opening.value);
+  if (sep!==null) {
+    station.value=Math.round(sep*1000);
+    render();
+  }
+});
+for (const id of ['scene','traces']) $(id).addEventListener('click',event=>{
+  const box=event.currentTarget.getBoundingClientRect();
+  const [left,right]=axisMargins(box.width);
+  station.value=Math.round(1000*clamp((event.clientX-box.left-left)/(box.width-left-right),0,1));
+  render();
+});
+let frame;
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(render);
+});
+render();
+</script>
+</body>
+</html>
