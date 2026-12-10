@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA: Mi central hidráulica</title>
+<style>
+:root{--ink:#17334b;--navy:#153b53;--muted:#4f6879;--paper:#f1f6f8;--edge:#d9e5eb;--teal:#087c99;--blue:#155b92;--orange:#a74723;--water:#cdebf3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--navy);color:white;border-bottom:4px solid #22a9bd;padding:23px max(18px,calc((100% - 1400px)/2))}header small{color:#aae8ee;font-weight:650;letter-spacing:.11em}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:6px 0 8px}p{margin:0 0 9px}header p{color:#d2e9ef;margin:0}main{max-width:1440px;margin:auto;padding:18px;display:grid;grid-template-columns:250px minmax(0,1fr) 252px;gap:16px;align-items:start}.stack{min-width:0;display:grid;gap:14px}.card{min-width:0;background:white;border:1px solid var(--edge);border-radius:12px;padding:15px}h2{font-size:18px;margin:0 0 9px}h3{font-size:14px;margin:0 0 6px}label,summary{font-weight:650}select,input,button{font:inherit;color:inherit}select,input[type=number]{border:1px solid #a7c4d0;border-radius:6px;background:white;padding:4px 6px;min-width:0}select{max-width:100%}input[type=number]{width:86px;text-align:right}button{border:1px solid #a7c4d0;background:#eef7fa;border-radius:7px;padding:6px 9px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#d6eff4;border-color:#3999ae}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}[aria-invalid=true]{border-color:#a74723!important}fieldset{border:0;border-top:1px solid var(--edge);padding:7px 0 5px;margin:9px 0;min-inline-size:0}legend{font-weight:700;padding:0 6px 0 0}.row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:5px 0;font-size:13px}.row label{font-weight:550}.range{display:flex;align-items:center;gap:8px}.range input{width:100%;accent-color:var(--teal)}.range output{min-width:3.4em;text-align:right}.note,summary,.explore,.controls,.side{font-size:14px}.note{color:var(--muted)}summary{cursor:pointer;color:var(--teal)}.bar,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.bar{justify-content:space-between;margin-bottom:8px}.bar h2{margin:0}.legend{font-size:13px;margin:2px 0 0}.legend span::before{content:'';display:inline-block;width:15px;border-top:3px solid currentColor;vertical-align:middle;margin-right:5px}.system{color:var(--blue)}.machine{color:var(--orange)}.machine::before{border-top-style:dashed!important}.loss{color:var(--teal)}.equation{background:#eef7fa;border-left:3px solid #22a9bd;border-radius:4px;padding:8px 10px;margin:7px 0;color:var(--navy);font-weight:650}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}.metric{background:#f2f7fa;border:1px solid #e0ebf1;border-radius:7px;padding:7px;font-size:12px;overflow-wrap:anywhere}.metric b{display:block;font-size:clamp(13px,1.4vw,20px);font-variant-numeric:tabular-nums}.notice{font-size:14px;color:#8b3819;margin:7px 0 0}.notice:empty{display:none}svg{display:block;width:100%;height:auto}svg text{font:14px system-ui,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}svg .strong{font-weight:700;fill:var(--ink)}.graph{overflow:auto}.graph svg{min-width:440px}.explore{display:grid;gap:8px}.explore button{text-align:left}.explain{margin-top:12px;border-top:1px solid var(--edge);padding-top:10px}.energy-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:5px}.energy-table td,.energy-table th{padding:4px 6px;border-bottom:1px solid var(--edge);text-align:right;font-variant-numeric:tabular-nums}.energy-table td:first-child,.energy-table th:first-child{text-align:left}.energy-table tbody tr:last-child{font-weight:700}.empty{padding:15px;color:var(--muted);background:#f2f7fa;border-radius:7px}.energy-legend span{display:inline-flex;align-items:center;gap:6px}.energy-legend span::before{content:none}.energy-legend svg{flex:none;width:46px;height:10px}.formula{overflow-wrap:anywhere}.controls>button{width:100%;margin-top:4px}
+@media(max-width:1110px){main{grid-template-columns:224px minmax(0,1fr)}.side{grid-column:2}}@media(max-width:730px){main{grid-template-columns:minmax(0,1fr);padding:9px;gap:10px}.side{grid-column:auto}.card{padding:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric b{font-size:17px}}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · GREAT TINY APP</small>
+<h1>GTA: Mi central hidráulica</h1>
+<p>Regula el caudal entre dos embalses y explora cómo la instalación descarga, genera potencia o bombea agua.</p>
+</header>
+<main>
+<form class="card controls" id="controls" novalidate>
+<h2>Configuración</h2>
+<label for="mode">Modo de operación</label>
+<select id="mode"><option value="passive">Descarga pasiva</option><option value="turbine">Turbinación</option><option value="pump">Bombeo reversible</option></select>
+<p id="intro" class="note" style="margin-top:8px"></p>
+<div id="balance" class="equation"></div>
+<fieldset><legend>Embalses y conducción</legend><div id="pipeFields"></div></fieldset>
+<fieldset><legend>Pérdidas singulares</legend>
+<label for="opening">Apertura de la válvula</label>
+<div class="range"><input id="opening" type="range" min="0" max="100" value="100"><output for="opening" id="openingRead"></output></div>
+<div id="lossFields"></div>
+<p class="note">k<sub>v</sub> = k<sub>v,100</sub>/a², con a como fracción de apertura. A 0 %, la válvula aísla los embalses.</p>
+</fieldset>
+<fieldset id="machineGroup" hidden><legend id="machineTitle">Máquina</legend><div id="machineFormula" class="note formula"></div><div id="machineFields"></div></fieldset>
+<details><summary>Propiedades del agua</summary><div id="waterFields"></div></details>
+<button type="button" id="reset">Restablecer valores</button>
+</form>
+<div class="stack">
+<section class="card">
+<h2>Esquema de la instalación</h2>
+<div class="graph" id="scheme"></div>
+<p class="note">Esquema sin escala. El tramo de baja cota aloja la máquina reversible. Los círculos s e i identifican las superficies libres. En bombeo se intercambian la entrada y la salida.</p>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<p class="notice" id="status" role="status"></p>
+</section>
+<section class="card">
+<div class="bar"><h2>Curvas presión–caudal</h2><label class="note" for="curveUnit">Ordenada <select id="curveUnit"><option value="pressure">Presión equivalente · kPa</option><option value="head">Altura · m</option></select></label></div>
+<div id="plot" class="graph"></div>
+<div class="legend" id="legend"></div>
+<p class="note" id="plotNote" style="margin-top:6px"></p>
+</section>
+<section class="card">
+<div class="bar"><h2>Balance a lo largo del recorrido</h2><label class="note" for="energyUnit">Ordenada <select id="energyUnit"><option value="head">Altura · m</option><option value="energy">Energía específica · J/kg</option></select></label></div>
+<div class="graph" id="energy"></div>
+<div id="breakdown"></div>
+</section>
+<details class="card">
+<summary>Modelo y nomenclatura</summary>
+<p class="note" style="margin-top:8px">Se aplica el balance entre superficies libres a presión atmosférica y con velocidad despreciable. En el interior, v = Q/A, A = πD²/4 y Re<sub>D</sub> = vD/ν. La altura de pérdidas es h<sub>p</sub> = h<sub>f</sub> + Σh<sub>mi</sub>, con h<sub>f</sub> = f (L/D) v²/(2g) y h<sub>mi</sub> = k<sub>i</sub> v²/(2g). Los dos codos comparten el coeficiente k<sub>c</sub> y aportan dos pérdidas individuales.</p>
+<p class="note">El factor de Darcy f vale 64/Re<sub>D</sub> en régimen laminar (hasta 2300). Desde 4000 se resuelve Colebrook: 1/√f = −2 log₁₀[ε/(3,7D) + 2,51/(Re<sub>D</sub>√f)]. Entre ambos límites se interpola linealmente en Re<sub>D</sub>. Se usa g = 9,81 m/s².</p>
+<p class="note">La altura de máquina es h<sub>W</sub> = Ẇ/(gG), con G = ρQ y Ẇ como potencia comunicada al agua. En la turbina, h<sub>W</sub> &lt; 0. La potencia en el eje es ηρgQ|h<sub>W</sub>| en turbinación y ρgQh<sub>W</sub>/η en bombeo. Las curvas de máquina y de válvula son modelos didácticos. Se supone flujo estacionario, tubería llena y rendimiento constante.</p>
+</details>
+</div>
+<aside class="card side"><h2>Explora la instalación</h2><p class="note">Cada botón carga un caso que puedes ajustar en el panel de configuración.</p><div id="scenarios" class="explore"></div><p id="prompt" class="explain note" aria-live="polite"></p></aside>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const g = 9.81;
+const fields = {
+ pipeFields: [
+  ['upper','Cota superior, zₛ (m)',125,-1000,10000],
+  ['lower','Cota inferior, zᵢ (m)',85,-1000,10000],
+  ['length','Longitud, L (m)',650,0.1,100000],
+  ['diameter','Diámetro, D (m)',0.70,0.005,20],
+  ['rough','Rugosidad, ε (mm)',0.045,0,100]
+ ],
+ lossFields: [
+  ['entry','Entrada, kₑ',0.5,0,100],
+  ['valve','Válvula abierta, kᵥ,₁₀₀',0.2,0,100],
+  ['bend','Dos codos suaves, k<sub>c</sub> por codo',0.25,0,100],
+  ['exit','Salida, kₛ',1,0,100]
+ ],
+ machineFields: [
+  ['machineHead','Altura a caudal nulo, H₀ (m)',0,0,20000],
+  ['curveRef','Caudal de referencia, Q<sub>ref</sub> (m³/s)',1.4,0.000001,10000],
+  ['curveDrop','Variación a Q<sub>ref</sub>, ΔH (m)',24,0.000001,20000],
+  ['efficiency','Rendimiento, η (%)',89,1,100]
+ ],
+ waterFields: [
+  ['density','Densidad, ρ (kg/m³)',998,900,1200],
+  ['viscosity','Viscosidad cin., ν (mm²/s)',1.004,0.1,10]
+ ]
+};
+const modeData = {
+ passive:{intro:'El agua desciende del embalse superior al inferior. El desnivel entre superficies libres se consume en vencer las pérdidas de carga.',sign:'h<sub>W</sub> = 0',hint:'Compara la caída en la válvula con la fricción distribuida. ¿Dónde se disipa más energía al estrangular el paso?'},
+ turbine:{intro:'El agua desciende a través de una turbina situada cerca del embalse inferior. Parte del desnivel se aprovecha para producir potencia en el eje.',sign:'h<sub>W</sub> &lt; 0',hint:'Cambia la altura absorbida por la turbina y compara el caudal y la potencia con el caso nominal.',settings:[0,1.4,24,89]},
+ pump:{intro:'La máquina reversible eleva agua desde el embalse inferior. Su altura de impulsión debe cubrir el desnivel y las pérdidas en el sentido ascendente.',sign:'h<sub>W</sub> &gt; 0',hint:'Reduce la altura a caudal nulo hasta igualarla con el desnivel. Observa dónde se cortan las curvas.',settings:[65,1.25,14,84]}
+};
+const scenarios = {
+ passive:[
+  ['Estrangular la válvula',{opening:14},'Observa cómo aumenta la parte del desnivel consumida en la válvula mientras disminuye el caudal.'],
+  ['Estrechar la tubería',{diameter:0.48},'Compara el caudal, la velocidad y el peso de la fricción distribuida con el caso nominal.'],
+  ['Cerrar la válvula',{opening:0},'El desnivel subsiste con caudal nulo. La válvula cerrada separa ambos embalses.']
+ ],
+ turbine:[
+  ['Aumentar la carga de la turbina',{curveDrop:46},'La turbina absorbe más altura a un mismo caudal. Compara el nuevo punto de operación y la potencia.'],
+  ['Reducir las pérdidas de conducción',{diameter:0.90},'Al reducir la fricción queda más altura disponible para la turbina. Observa cómo cambia el reparto.'],
+  ['Reducir el rendimiento',{efficiency:65},'La curva hidráulica permanece fija. Compara la potencia en el eje con la del caso nominal.']
+ ],
+ pump:[
+  ['Altura insuficiente a caudal nulo',{machineHead:32},'La bomba no alcanza el desnivel ni siquiera a caudal nulo. Las curvas no se cortan en el sentido de bombeo.'],
+  ['Igualar la altura a caudal nulo y el desnivel',{machineHead:40},'El punto de intersección está en Q = 0. La altura que da la bomba a caudal nulo coincide con el desnivel estático.'],
+  ['Elevar la curva de la bomba',{machineHead:78},'Compara el caudal, la potencia absorbida y las pérdidas con el caso nominal.']
+ ]
+};
+const grouped = Object.values(fields).flat();
+for (const [group, definitions] of Object.entries(fields)) {
+ $(group).innerHTML = definitions.map(([id,label,value,min,max]) =>
+  `<div class="row"><label for="${id}">${label}</label><input id="${id}" type="number" step="any" value="${value}" min="${min}" max="${max}" required aria-describedby="status"></div>`).join('');
+}
+const fmt = (value, decimals=2) => new Intl.NumberFormat('es-ES',{maximumFractionDigits:decimals}).format(value);
+function colebrook(re, relative) {
+ let inverse = 7;
+ for (let i=0; i<22; i++) {
+  const next = -2*Math.log10(relative/3.7+2.51*inverse/re);
+  if (Math.abs(next-inverse)<1e-12) return 1/next**2;
+  inverse = next;
+ }
+ return 1/inverse**2;
+}
+function friction(re, relative) {
+ if (re === 0) return 0;
+ if (re <= 2300) return 64/re;
+ if (re >= 4000) return colebrook(re,relative);
+ return 64/2300+(colebrook(4000,relative)-64/2300)*(re-2300)/1700;
+}
+function hydraulics(p,q) {
+ const v=q/(Math.PI*p.diameter**2/4);
+ const re=v*p.diameter/(p.viscosity*1e-6);
+ const f=friction(re,p.rough/(1000*p.diameter));
+ const velocityHead=v*v/(2*g);
+ const parts={
+  entry:p.entry*velocityHead,
+  valve:p.opening ? p.valve/(p.opening/100)**2*velocityHead : 0,
+  bend1:p.bend*velocityHead,
+  bend2:p.bend*velocityHead,
+  linear:f*p.length/p.diameter*velocityHead,
+  exit:p.exit*velocityHead
+ };
+ return {v,re,f,parts,total:Object.values(parts).reduce((a,b)=>a+b,0)};
+}
+function machineHead(p,q) {
+ const change=p.curveDrop*(q/p.curveRef)**2;
+ return p.mode==='pump' ? p.machineHead-change : p.machineHead+change;
+}
+function systemHead(p,q) {
+ const h=hydraulics(p,q).total;
+ return p.mode==='pump' ? p.upper-p.lower+h : p.upper-p.lower-h;
+}
+function solve(p) {
+ if (!p.opening) return {state:'closed'};
+ const delta=p.upper-p.lower;
+ const residual=q=>p.mode==='passive' ? systemHead(p,q) :
+  p.mode==='turbine' ? systemHead(p,q)-machineHead(p,q) : machineHead(p,q)-systemHead(p,q);
+ const initial=residual(0);
+ if (initial<0) return {state:'unavailable'};
+ let q=0;
+ if (initial>0) {
+  let lo=0, hi=p.mode==='pump' ? p.curveRef*Math.sqrt(p.machineHead/p.curveDrop) : 1;
+  while (residual(hi)>0) hi*=2;
+  for (let i=0;i<90;i++) {
+   const mid=(lo+hi)/2;
+   if (residual(mid)>0) lo=mid; else hi=mid;
+  }
+  q=(lo+hi)/2;
+ }
+ const hW=p.mode==='passive' ? 0 : (p.mode==='pump' ? 1 : -1)*machineHead(p,q);
+ const hydraulicPower=p.density*g*q*Math.abs(hW);
+ const power=p.mode==='pump' ? hydraulicPower/(p.efficiency/100) : hydraulicPower*(p.efficiency/100);
+ return {state:q>0?'flow':'static',q,hW,power,...hydraulics(p,q)};
+}
+const modeCache = {};
+let activeMode='passive';
+let scenarioIndex=-1;
+let scenarioText='';
+function machineDefaults(mode) {
+ return modeData[mode].settings ?? fields.machineFields.map(field=>field[2]);
+}
+function setMachineValues(values) {
+ fields.machineFields.forEach(([id],i)=>{$(id).value=values[i];});
+}
+function loadDefaults(mode) {
+ grouped.forEach(([id,,value])=>{$(id).value=value;});
+ $('opening').value=100;
+ setMachineValues(machineDefaults(mode));
+}
+function read() {
+ const p={mode:activeMode,opening:Number($('opening').value)};
+ const errors=[];
+ for (const [id,label] of grouped) {
+  const input=$(id);
+  const valid=(activeMode==='passive' && input.closest('#machineGroup')) || input.validity.valid;
+  input.setAttribute('aria-invalid',String(!valid));
+  if (!valid) errors.push(label.replace(/<[^>]+>/g,'')+' ['+fmt(Number(input.min),6)+' a '+fmt(Number(input.max),6)+']');
+  p[id]=input.valueAsNumber;
+ }
+ if (Number.isFinite(p.upper-p.lower) && p.upper<=p.lower) {
+  errors.push('la cota superior debe superar la inferior');
+  $('upper').setAttribute('aria-invalid','true');
+  $('lower').setAttribute('aria-invalid','true');
+ }
+ if (p.rough/(1000*p.diameter)>0.05) {
+  errors.push('la rugosidad relativa ε/D debe ser ≤ 0,05');
+  $('rough').setAttribute('aria-invalid','true');
+ }
+ return {p,errors};
+}
+function svg(width,height,label,body) {
+ return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">${body}</svg>`;
+}
+function line(x1,y1,x2,y2,color,width=1,dash='') {
+ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+}
+function label(x,y,value,anchor='middle',strong=false) {
+ return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${strong?'strong':''}">${value}</text>`;
+}
+// The same submerged intake elevations anchor the schematic and the energy profile.
+function reservoirs(p) {
+ const offset=(z,nominal)=>Math.tanh((z-nominal)/16);
+ return {upper:offset(p.upper,125),lower:offset(p.lower,85)};
+}
+function station(x,y,index) {
+ return `<circle cx="${x}" cy="${y}" r="9" fill="white" stroke="#155b92" stroke-width="1.5"/>
+  ${label(x,y+4.5,index,'middle',true)}`;
+}
+function scheme(p,r) {
+ const reversed=p.mode==='pump', flowing=r.state==='flow', installed=p.mode!=='passive';
+ const level=reservoirs(p);
+ const upperY=57-21*level.upper, lowerY=149-21*level.lower;
+ const arrow=(x,y)=>{
+  const sign=reversed?-1:1;
+  return `<path d="M${x-11*sign} ${y}H${x+11*sign}l${-7*sign} -5m${7*sign} 5l${-7*sign} 5" fill="none" stroke="white" stroke-width="2.3"/>`;
+ };
+ const wave=(from,to,y)=>{
+  const quarter=(to-from)/20;
+  return `M${from} ${y}`+`q${quarter} -3 ${2*quarter} 0t${2*quarter} 0`.repeat(5);
+ };
+ const upper=wave(5,145+(113-upperY)*21/84,upperY);
+ const lower=wave(504+(lowerY-113)*35/110,685,lowerY);
+ return svg(690,293,'Dos embalses con tomas sumergidas, válvula, dos codos suaves y conducción. '+(flowing?(reversed?'El agua asciende.':'El agua desciende.'):'Sin circulación calculada.'),`
+ <defs><pattern id="soil" width="19" height="15" patternUnits="userSpaceOnUse">
+ <rect width="19" height="15" fill="#eadbc2"/><path d="M3 4l3 1m6 6l3 -2" stroke="#b59a74" stroke-width="1.1" stroke-linecap="round"/></pattern></defs>
+ <rect x="5" y="4" width="680" height="273" rx="8" fill="#f5fafc"/>
+ <path d="${upper}L145 113 128 136 5 144Z" fill="#cdebf3"/>
+ <path d="${lower}V249L555 244 539 223Z" fill="#cdebf3"/>
+ <path d="M5 144L128 136 145 113 166 29 216 74 278 99 366 176 445 197 504 113 539 223 555 244 685 249V277H5Z" fill="url(#soil)" stroke="#b59a74" stroke-width="1.5"/>
+ <path d="${upper} ${lower}" fill="none" stroke="#087c99" stroke-width="2"/>
+ <path d="M111 119H260Q278 119 290 130L361 200Q372 211 390 211H582" fill="none" stroke="#274d64" stroke-width="15" stroke-linecap="round"/>
+ <path d="M111 119H260Q278 119 290 130L361 200Q372 211 390 211H582" fill="none" stroke="${flowing?'#169ab1':'#8caab9'}" stroke-width="10" stroke-linecap="round"/>
+ <path d="M170 109l12 10-12 10z M194 109l-12 10 12 10z" fill="${p.opening?'white':'#f7c7b0'}" stroke="#17334b" stroke-width="2"/>
+ ${flowing?arrow(232,119)+arrow(414,211):''}
+ ${installed?`<circle cx="478" cy="211" r="16" fill="#fff4ed" stroke="#a74723" stroke-width="2"/>${label(478,216,reversed?'B':'T','middle',true)}${label(478,246,reversed?'Bomba':'Turbina')}`:''}
+ ${station(27,upperY,'s')}${station(660,lowerY,'i')}
+ ${label(43,upperY-13,'zₛ = '+fmt(p.upper,3)+' m','start',true)}
+ ${label(648,lowerY-13,'zᵢ = '+fmt(p.lower,3)+' m','end',true)}
+ ${label(177,92,'Válvula · '+p.opening+' %','start')}
+ ${label(291,111,'Codo 1','start')}${label(371,186,'Codo 2','start')}
+ ${label(105,104,reversed?'Salida':'Entrada','end')}
+ ${label(591,204,reversed?'Entrada':'Salida','start')}
+ `);
+}
+function axisNumber(value) {
+ const abs=Math.abs(value);
+ return abs && (abs<0.001 || abs>=1e6) ? value.toExponential(1).replace('.',',') : fmt(value,abs<1?4:1);
+}
+function plot(p,r,unit) {
+ if (r.state==='closed') return '<p class="empty">Válvula cerrada. Con Q = 0 impuesto por el cierre, no hay una curva de circulación para esta configuración.</p>';
+ const delta=p.upper-p.lower;
+ const hasMachine=p.mode!=='passive';
+ const multiplier=unit==='pressure'?p.density*g/1000:1;
+ const visibleRoot=r.q || 0;
+ const spanRoot=visibleRoot || Math.PI*p.diameter**2/4*Math.sqrt(2*g*delta/(1+p.length/p.diameter*0.02));
+ const maxQ=spanRoot*1.23;
+ const sys=q=>systemHead(p,q)*multiplier;
+ const mac=q=>machineHead(p,q)*multiplier;
+ const machineEnd=p.mode==='pump'?Math.min(maxQ,p.curveRef*Math.sqrt(p.machineHead/p.curveDrop)):maxQ;
+ let minY=Math.min(0,sys(maxQ)), maxY=Math.max(sys(0),sys(maxQ),hasMachine?mac(0):0,hasMachine?mac(machineEnd):0);
+ maxY+=(maxY-minY)*0.10;
+ const left=79,right=663,top=31,bottom=245;
+ const X=q=>left+q/maxQ*(right-left);
+ const Y=h=>bottom-(h-minY)/(maxY-minY)*(bottom-top);
+ let body=label(left,19,unit==='pressure'?'ρgh (kPa)':'h (m)','start',true);
+ for (let i=0;i<=5;i++) {
+  const q=maxQ*i/5, h=minY+(maxY-minY)*i/5;
+  body+=line(X(q),top,X(q),bottom,'#e2edf1')+label(X(q),bottom+20,axisNumber(q));
+  body+=line(left,Y(h),right,Y(h),'#e2edf1')+label(left-9,Y(h)+5,axisNumber(h),'end');
+ }
+ body+=line(left,top,left,bottom,'#688697')+line(left,bottom,right,bottom,'#688697');
+ if (minY<0 || !hasMachine) body+=line(left,Y(0),right,Y(0),hasMachine?'#8da5b3':'#a74723',hasMachine?1:2,'8 5');
+ const curve=(fn,end,color,dash)=> {
+  const points=Array.from({length:121},(_,i)=>{const q=end*i/120;return X(q)+','+Y(fn(q));}).join(' ');
+  return `<polyline fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" points="${points}"/>`;
+ };
+ body+=curve(sys,maxQ,'#155b92','');
+ if (hasMachine) body+=curve(mac,machineEnd,'#a74723','8 5');
+ if (r.q!==undefined) {
+  const x=X(r.q), y=Y(hasMachine?mac(r.q):0);
+  body+=line(x,y,x,bottom,'#087c99',1,'4 4')+line(left,y,x,y,'#087c99',1,'4 4');
+  body+=`<circle cx="${x}" cy="${y}" r="6" fill="#087c99" stroke="white" stroke-width="2"/>`;
+  body+=label(x>right-95?x-9:x+9,y<top+20?y+20:y-10,'Q = '+fmt(r.q,6),x>right-95?'end':'start',true);
+ }
+ return svg(690,296,'Curvas del sistema y de operación frente al caudal.'+(r.q!==undefined?' Punto de operación en '+fmt(r.q,6)+' metros cúbicos por segundo.':' Sin punto en el sentido seleccionado.'),body+label((left+right)/2,289,'Caudal Q (m³/s)','middle',true));
+}
+const partNames={
+ entry:'Entrada',valve:'Válvula',bend1:'Codo 1',bend2:'Codo 2',linear:'Fricción lineal',
+ exit:'Salida',machine:'Máquina'
+};
+function energy(p,r,unit) {
+ if (r.q===undefined) return {chart:'<p class="empty">El desglose del balance está disponible cuando existe un punto de operación.</p>',table:''};
+ const pump=p.mode==='pump';
+ const scale=unit==='energy'?g:1;
+ const suffix=unit==='energy'?'J/kg':'m';
+ const datum=p.lower;
+ const levels=reservoirs(p);
+ const upperPipe=p.upper-datum-(8+3*levels.upper);
+ const lowerPipe=-(8+3*levels.lower);
+ const kinetic=r.v**2/(2*g);
+ const stations=[
+  {t:0,z:p.upper-datum},
+  {t:0.12,z:upperPipe,key:pump?'exit':'entry'},
+  {t:0.243,z:upperPipe,key:'valve'},
+  {t:0.392,z:upperPipe,key:'bend1'},
+  {t:0.577,z:lowerPipe,key:'bend2'},
+  ...(p.mode==='passive'?[]:[{t:0.744,z:lowerPipe,key:'machine'}]),
+  {t:0.898,z:lowerPipe,key:pump?'entry':'exit'},
+  {t:1,z:0}
+ ];
+ if (pump) {
+  stations.reverse();
+  for (const point of stations) point.t=1-point.t;
+ }
+ const entry=stations[1].t, exit=stations[stations.length-2].t;
+ const frictionAt=t=>r.parts.linear*Math.min(1,Math.max(0,(t-entry)/(exit-entry)));
+ let total=stations[0].z, speedHead=0, previous=0;
+ const points=[];
+ for (const {t,z,key} of stations) {
+  total-=frictionAt(t)-frictionAt(previous);
+  points.push({t,total,z,kinetic:speedHead,pressure:total-z-speedHead});
+  if (key) {
+   total+=key==='machine'?r.hW:-r.parts[key];
+   if (key==='entry') speedHead=kinetic;
+   if (key==='exit') speedHead=0;
+   points.push({t,total,z,kinetic:speedHead,pressure:total-z-speedHead});
+  }
+  previous=t;
+ }
+ // Use the exact free-surface value at the endpoint to avoid showing round-off.
+ Object.assign(points[points.length-1],{total:stations[stations.length-1].z,pressure:0});
+ const traces=[
+  ['total',unit==='energy'?'Energía total':'Altura total','#17334b','',3.5],
+  ['z','Energía potencial','#39714c','12 6',2.3],
+  ['kinetic','Energía cinética','#a74723','2 4',2.6],
+  ['pressure','Presión','#087c99','8 3 2 3',2.6]
+ ];
+ const values=points.flatMap(point=>traces.map(([key])=>point[key]*scale));
+ const min=Math.min(...values), max=Math.max(...values);
+ const padding=Math.max((max-min)*0.075,0.001);
+ const low=min-padding, high=max+padding;
+ const left=73,right=654,top=40,bottom=254;
+ const X=t=>left+t*(right-left);
+ const Y=value=>bottom-(value-low)/(high-low)*(bottom-top);
+ let body=label(10,21,unit==='energy'?'Energía específica (J/kg)':'Altura (m)','start',true);
+ for (let i=0;i<=4;i++) {
+  const value=low+(high-low)*i/4;
+  body+=line(left,Y(value),right,Y(value),'#e2edf1')+label(left-8,Y(value)+5,axisNumber(value),'end');
+ }
+ body+=line(left,top,left,bottom,'#688697')+line(left,bottom,right,bottom,'#688697');
+ body+=line(left,Y(0),right,Y(0),'#9eb5bf',1,'5 4');
+ for (const {t,key} of stations) {
+  if (!key) continue;
+  body+=line(X(t),top,X(t),bottom,key==='machine'?'#a74723':'#688697',1.2,'2 4');
+  body+=label(X(t),276,partNames[key]);
+ }
+ for (const [key,name,color,dash,width] of traces) {
+  const coords=points.map(point=>X(point.t)+','+Y(point[key]*scale)).join(' ');
+  body+=`<polyline fill="none" stroke="${color}" stroke-width="${width}" stroke-dasharray="${dash}" points="${coords}"><title>${name}</title></polyline>`;
+ }
+ const surface=(x,point,index)=>station(x,Y(point.total*scale),index);
+ body+=surface(left,points[0],pump?'i':'s')+surface(right,points[points.length-1],pump?'s':'i');
+ body+=label(left,305,pump?'zᵢ = '+fmt(p.lower,3)+' m':'zₛ = '+fmt(p.upper,3)+' m','start',true);
+ body+=label(right,305,pump?'zₛ = '+fmt(p.upper,3)+' m':'zᵢ = '+fmt(p.lower,3)+' m','end',true);
+ body+=label((left+right)/2,305,'Sentido del flujo →');
+ const order=stations.slice(1,-1).map(point=>point.key);
+ order.splice(2,0,'linear');
+ const rows=order.map(type=>{
+  const change=type==='machine'?r.hW:-r.parts[type];
+  const name=type==='machine'?(pump?'Aporte de la bomba, h<sub>W</sub>':'Extracción de la turbina, h<sub>W</sub>'):partNames[type]+(type==='linear'?', h<sub>f</sub>':', h<sub>m</sub>');
+  return `<tr><td>${name}</td><td>${fmt(change*scale,5)}</td></tr>`;
+ }).join('');
+ const legend=traces.map(([,name,color,dash,width])=>
+  `<span><svg viewBox="0 0 46 10" aria-hidden="true">${line(1,5,45,5,color,width,dash)}</svg>${name}</span>`).join('');
+ return {
+  chart:svg(690,320,'Perfiles de energía total, potencial, cinética y de presión, con saltos verticales en las singularidades.',body),
+  table:`<div class="legend energy-legend">${legend}</div>
+   <p class="note" style="margin-top:8px">Referencia de la energía potencial y total en zᵢ. Se usa presión manométrica. La posición de los elementos y la cota de la tubería son esquemáticas. Se supone diámetro constante y, por tanto, altura cinética constante en el interior de la tubería.</p>
+   <table class="energy-table"><thead><tr><th scope="col">Término</th><th scope="col">Variación (${suffix})</th></tr></thead><tbody>${rows}<tr><td>Pérdidas totales, −h<sub>p</sub></td><td>${fmt(-r.total*scale,5)}</td></tr></tbody></table>`
+ };
+}
+function render() {
+ const {p,errors}=read();
+ const mode=modeData[p.mode];
+ $('intro').textContent=mode.intro;
+ const pump=p.mode==='pump';
+ const headAt=index=>`(z<sub>${index}</sub> + p<sub>${index}</sub>/(ρg) + v<sub>${index}</sub>²/(2g))`;
+ $('balance').innerHTML=`${headAt(pump?'s':'i')} − ${headAt(pump?'i':'s')} = h<sub>W</sub> − h<sub>p</sub>
+  <div class="note" style="margin-top:5px">Presiones manométricas y velocidades en las superficies libres:
+  p<sub>s</sub> = p<sub>i</sub> = 0 y v<sub>s</sub> ≈ v<sub>i</sub> ≈ 0. ${mode.sign}.</div>`;
+ $('openingRead').textContent=p.opening+' %';
+ $('machineGroup').hidden=p.mode==='passive';
+ $('machineTitle').textContent=p.mode==='pump'?'Curva de la bomba':'Curva de la turbina';
+ $('machineFormula').innerHTML=p.mode==='pump'
+  ? 'h<sub>W</sub> = H₀ − ΔH (Q/Q<sub>ref</sub>)², para h<sub>W</sub> ≥ 0.'
+  : '|h<sub>W</sub>| = H₀ + ΔH (Q/Q<sub>ref</sub>)².';
+ $('prompt').textContent=scenarioText||mode.hint;
+ if (errors.length) {
+  $('status').textContent='Revisa los datos: '+errors.join('; ')+'.';
+  for (const id of ['scheme','metrics','legend','plotNote','energy','breakdown']) $(id).innerHTML='';
+  $('plot').innerHTML='<p class="empty">Introduce valores válidos para calcular el punto de operación.</p>';
+  return;
+ }
+ const r=solve(p);
+ $('scheme').innerHTML=scheme(p,r);
+ const status={
+  closed:'Válvula cerrada. El caudal es nulo.',
+  unavailable:p.mode==='pump'?'La altura que la bomba proporciona a caudal nulo es inferior al desnivel. No existe bombeo ascendente en esta configuración.':'La altura mínima que exige la turbina supera el desnivel disponible. No existe un punto de turbinación.',
+  static:'El equilibrio se alcanza a caudal nulo.',
+  flow:r.re>2300&&r.re<4000?'Régimen de transición. El factor de Darcy se obtiene por interpolación.':''
+ };
+ $('status').textContent=status[r.state];
+ const hydraulic=r.q!==undefined;
+ const qRead=hydraulic?fmt(r.q*1000,4)+' L/s':r.state==='closed'?'0 L/s':'—';
+ const powerRead=hydraulic?fmt(r.power/1000,4)+' kW':r.state==='closed'?'0 kW':'—';
+ const metrics=[
+  ['Caudal Q',qRead],
+  ['Velocidad v',hydraulic?fmt(r.v,4)+' m/s':'—'],
+  ['Reynolds Re<sub>D</sub>',hydraulic?fmt(r.re,0):'—'],
+  [p.mode==='passive'?'Factor de Darcy f':p.mode==='pump'?'Potencia al eje':'Potencia del eje',
+   p.mode==='passive'?(r.q?fmt(r.f,5):'—'):powerRead]
+ ];
+ $('metrics').innerHTML=metrics.map(([title,value])=>`<div class="metric">${title}<b>${value}</b></div>`).join('');
+ $('plot').innerHTML=plot(p,r,$('curveUnit').value);
+ $('legend').innerHTML=r.state==='closed'?'':`<span class="system">Sistema</span><span class="machine">${p.mode==='passive'?'Referencia de equilibrio (h = 0)':p.mode==='pump'?'Bomba':'Turbina'}</span>`;
+ $('plotNote').innerHTML=r.state==='closed'?'':p.mode==='passive'
+  ? 'El caudal se obtiene cuando el desnivel restante, zₛ − zᵢ − h<sub>p</sub>(Q), llega a cero.'
+  : p.mode==='turbine'
+   ? 'La altura disponible, zₛ − zᵢ − h<sub>p</sub>(Q), iguala la altura absorbida por la turbina.'
+   : 'La altura de impulsión iguala la exigida por el sistema, zₛ − zᵢ + h<sub>p</sub>(Q).';
+ const profile=energy(p,r,$('energyUnit').value);
+ $('energy').innerHTML=profile.chart;
+ $('breakdown').innerHTML=profile.table;
+}
+function renderScenarios() {
+ $('scenarios').innerHTML=scenarios[activeMode].map(([name],i)=>
+  `<button type="button" data-index="${i}" aria-pressed="${scenarioIndex===i}">${name}</button>`).join('');
+}
+function clearScenario() {
+ scenarioIndex=-1;
+ scenarioText='';
+ for (const button of $('scenarios').children) button.setAttribute('aria-pressed','false');
+}
+$('mode').addEventListener('change',()=>{
+ modeCache[activeMode]=fields.machineFields.map(([id])=>$(id).value);
+ activeMode=$('mode').value;
+ setMachineValues(modeCache[activeMode]??machineDefaults(activeMode));
+ clearScenario();
+ renderScenarios();
+ render();
+});
+$('controls').addEventListener('submit',event=>event.preventDefault());
+$('controls').addEventListener('input',event=>{
+ if (event.target.id==='mode') return;
+ clearScenario();
+ render();
+});
+for (const id of ['curveUnit','energyUnit']) $(id).addEventListener('change',render);
+$('reset').addEventListener('click',()=>{
+ loadDefaults(activeMode);
+ clearScenario();
+ render();
+});
+$('scenarios').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-index]');
+ if (!button) return;
+ scenarioIndex=Number(button.dataset.index);
+ const [,changes,description]=scenarios[activeMode][scenarioIndex];
+ loadDefaults(activeMode);
+ for (const [id,value] of Object.entries(changes)) $(id).value=value;
+ scenarioText=description;
+ for (const item of $('scenarios').children) item.setAttribute('aria-pressed',String(item===button));
+ render();
+});
+renderScenarios();
+render();
+</script>
+</body>
+</html>
