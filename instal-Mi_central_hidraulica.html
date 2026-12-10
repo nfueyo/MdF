@@ -44,7 +44,7 @@
 <p class="notice" id="status" role="status"></p>
 </section>
 <section class="card">
-<div class="bar"><h2>Curvas presión–caudal</h2><label class="note" for="curveUnit">Ordenada <select id="curveUnit"><option value="pressure">Presión equivalente · kPa</option><option value="head">Altura · m</option></select></label></div>
+<div class="bar"><h2>Curvas presión–caudal</h2><label class="note" for="curveUnit">Ordenada <select id="curveUnit"><option value="head" selected>Altura · m</option><option value="pressure">Presión equivalente · kPa</option></select></label></div>
 <div id="plot" class="graph"></div>
 <div class="legend" id="legend"></div>
 <p class="note" id="plotNote" style="margin-top:6px"></p>
@@ -282,10 +282,10 @@ function plot(p,r,unit) {
  const visibleRoot=r.q || 0;
  const spanRoot=visibleRoot || Math.PI*p.diameter**2/4*Math.sqrt(2*g*delta/(1+p.length/p.diameter*0.02));
  const maxQ=spanRoot*1.23;
- const sys=q=>systemHead(p,q)*multiplier;
- const mac=q=>machineHead(p,q)*multiplier;
+ const sys=q=>(hasMachine?systemHead(p,q):hydraulics(p,q).total)*multiplier;
+ const comparison=q=>(hasMachine?machineHead(p,q):delta)*multiplier;
  const machineEnd=p.mode==='pump'?Math.min(maxQ,p.curveRef*Math.sqrt(p.machineHead/p.curveDrop)):maxQ;
- let minY=Math.min(0,sys(maxQ)), maxY=Math.max(sys(0),sys(maxQ),hasMachine?mac(0):0,hasMachine?mac(machineEnd):0);
+ let minY=Math.min(0,sys(maxQ)), maxY=Math.max(sys(0),sys(maxQ),comparison(0),comparison(machineEnd));
  maxY+=(maxY-minY)*0.10;
  const left=79,right=663,top=31,bottom=245;
  const X=q=>left+q/maxQ*(right-left);
@@ -297,20 +297,21 @@ function plot(p,r,unit) {
   body+=line(left,Y(h),right,Y(h),'#e2edf1')+label(left-9,Y(h)+5,axisNumber(h),'end');
  }
  body+=line(left,top,left,bottom,'#688697')+line(left,bottom,right,bottom,'#688697');
- if (minY<0 || !hasMachine) body+=line(left,Y(0),right,Y(0),hasMachine?'#8da5b3':'#a74723',hasMachine?1:2,'8 5');
+ if (minY<0) body+=line(left,Y(0),right,Y(0),'#8da5b3',1,'8 5');
  const curve=(fn,end,color,dash)=> {
   const points=Array.from({length:121},(_,i)=>{const q=end*i/120;return X(q)+','+Y(fn(q));}).join(' ');
   return `<polyline fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" points="${points}"/>`;
  };
  body+=curve(sys,maxQ,'#155b92','');
- if (hasMachine) body+=curve(mac,machineEnd,'#a74723','8 5');
+ body+=curve(comparison,machineEnd,'#a74723','8 5');
  if (r.q!==undefined) {
-  const x=X(r.q), y=Y(hasMachine?mac(r.q):0);
+  const x=X(r.q), y=Y(comparison(r.q));
   body+=line(x,y,x,bottom,'#087c99',1,'4 4')+line(left,y,x,y,'#087c99',1,'4 4');
   body+=`<circle cx="${x}" cy="${y}" r="6" fill="#087c99" stroke="white" stroke-width="2"/>`;
   body+=label(x>right-95?x-9:x+9,y<top+20?y+20:y-10,'Q = '+fmt(r.q,6),x>right-95?'end':'start',true);
  }
- return svg(690,296,'Curvas del sistema y de operación frente al caudal.'+(r.q!==undefined?' Punto de operación en '+fmt(r.q,6)+' metros cúbicos por segundo.':' Sin punto en el sentido seleccionado.'),body+label((left+right)/2,289,'Caudal Q (m³/s)','middle',true));
+ const description=hasMachine?'Curvas del sistema y de la máquina frente al caudal.':'Pérdidas de carga crecientes y desnivel disponible constante frente al caudal.';
+ return svg(690,296,description+(r.q!==undefined?' Punto de operación en '+fmt(r.q,6)+' metros cúbicos por segundo.':' Sin punto en el sentido seleccionado.'),body+label((left+right)/2,289,'Caudal Q (m³/s)','middle',true));
 }
 const partNames={
  entry:'Entrada',valve:'Válvula',bend1:'Codo 1',bend2:'Codo 2',linear:'Fricción lineal',
@@ -450,9 +451,14 @@ function render() {
  ];
  $('metrics').innerHTML=metrics.map(([title,value])=>`<div class="metric">${title}<b>${value}</b></div>`).join('');
  $('plot').innerHTML=plot(p,r,$('curveUnit').value);
- $('legend').innerHTML=r.state==='closed'?'':`<span class="system">Sistema</span><span class="machine">${p.mode==='passive'?'Referencia de equilibrio (h = 0)':p.mode==='pump'?'Bomba':'Turbina'}</span>`;
- $('plotNote').innerHTML=r.state==='closed'?'':p.mode==='passive'
-  ? 'El caudal se obtiene cuando el desnivel restante, zₛ − zᵢ − h<sub>p</sub>(Q), llega a cero.'
+ const passive=p.mode==='passive';
+ const pressure=$('curveUnit').value==='pressure';
+ const available=pressure
+  ? fmt(p.density*g*(p.upper-p.lower)/1000,2)+' kPa de presión equivalente'
+  : fmt(p.upper-p.lower,3)+' m de altura';
+ $('legend').innerHTML=r.state==='closed'?'':`<span class="system">${passive?'Pérdidas de carga':'Sistema'}</span><span class="machine">${passive?'Disponible por desnivel':p.mode==='pump'?'Bomba':'Turbina'}</span>`;
+ $('plotNote').innerHTML=r.state==='closed'?'':passive
+  ? `<strong>¿Qué caudal puede sostener el desnivel?</strong> Los embalses proporcionan ${available} para vencer las pérdidas de la tubería (línea horizontal). Cuanta más agua circula, mayores son las pérdidas (curva ascendente). El punto donde se cruzan da el caudal: <strong>${fmt(r.q*1000,4)} L/s</strong>. En ese punto, las pérdidas igualan el desnivel disponible, h<sub>p</sub>(Q) = zₛ − zᵢ.`
   : p.mode==='turbine'
    ? 'La altura disponible, zₛ − zᵢ − h<sub>p</sub>(Q), iguala la altura absorbida por la turbina.'
    : 'La altura de impulsión iguala la exigida por el sistema, zₛ − zᵢ + h<sub>p</sub>(Q).';
