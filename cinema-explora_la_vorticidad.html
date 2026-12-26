@@ -3,73 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Campo de velocidades y vorticidad</title>
+<title>GTA: [cinema] Explora la vorticidad</title>
+<meta name="gta-section" content="cinema">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
-:root{--b:#d9dde3;--mut:#667085;--blue:#538cd5}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20242a;background:#f6f7f9}
-#app{min-height:100%;display:grid;grid-template-rows:auto auto 1fr}
-header{background:#fff;border-bottom:1px solid var(--b);padding:12px 16px}
-h1{font-size:18px;margin:0 0 4px} .lead{font-size:13px;color:var(--mut)}
-.controls{background:#fff;border-bottom:1px solid var(--b);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-label{font-size:13px;display:flex;align-items:center;gap:6px}
-select,button{font:inherit;padding:6px 8px} input[type=range]{width:110px}
-.check{gap:5px}.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(350px,.75fr);min-height:650px}
-.col{min-width:0;display:grid;grid-template-rows:minmax(0,560px) auto;background:#fff;overflow:hidden}.col:first-child{border-right:1px solid var(--b)}
-.plot{height:560px;min-height:0}.note{position:relative;z-index:5;border-top:1px solid var(--b);padding:14px 16px 16px;font-size:13px;line-height:1.45;background:#fff;min-height:104px}
-.eq{font-family:Georgia,"Times New Roman",serif;font-size:15px}.key{font-weight:650}
-@media(max-width:900px){.main{grid-template-columns:1fr}.col{grid-template-rows:500px auto}.col:first-child{border-right:0;border-bottom:1px solid var(--b)}.plot{height:500px}}
+html,body{margin:0;min-height:100%}
+body{font-size:15px;line-height:1.5}
+.workspace{max-width:1440px;margin:auto;padding:18px;display:grid;gap:14px}
+.intro,.field-control,.col{min-width:0;background:#fff;border:1px solid var(--gta-edge);border-radius:12px}
+.intro{padding:14px 17px}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{margin:8px 0 0;color:var(--gta-muted)}
+.field-control{display:flex;align-items:center;gap:12px;padding:12px 17px;flex-wrap:wrap}
+.field-control label{font-weight:650}
+.field-control select{font:inherit;min-width:0;max-width:100%;padding:7px 10px}
+.main{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;overflow:hidden;padding:15px}
+.plot-heading{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.plot-heading h2{font-size:18px;line-height:1.3;margin:0}
+.plot-heading button{padding:6px 10px;cursor:pointer;font-size:13px;white-space:nowrap}
+.plot-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:10px 12px 8px;background:#f4f8fa;border:1px solid var(--gta-edge);border-radius:8px}
+.slider{min-width:0;display:flex;flex-direction:column;gap:4px}
+.slider label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;font-size:13px;font-weight:600}
+.slider output{color:var(--gta-blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.slider input[type=range]{width:100%;min-width:0;margin:3px 0;cursor:pointer}
+.plot{width:100%;height:clamp(385px,41vw,560px);min-height:0}
+#p2{pointer-events:none}
+.note{border-top:1px solid var(--gta-edge);padding:12px 0 0;font-size:13px;line-height:1.5;color:var(--gta-muted)}
+.eq{font-family:Georgia,"Times New Roman",serif;font-size:15px}
+.key{font-weight:650;color:var(--gta-ink)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.plot{height:clamp(390px,75vw,560px)}}
+@media(max-width:480px){.workspace{padding:9px;gap:10px}.main{gap:10px}.col{padding:10px}.plot-controls{gap:10px;padding:8px}.plot{height:380px}.plot-heading h2{font-size:16px}}
 </style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+</style>
+
 </head>
 <body>
 <div id="app">
-<header>
-<h1>Campo de velocidades y vorticidad en flujos bidimensionales</h1>
-<div class="lead">La vorticidad mide la rotación local: <span class="eq">ω = ∇×v</span>. En un flujo 2D <span class="eq">v=(u,v,0)</span>, solo existe <span class="eq">ω<sub>z</sub>=∂v/∂x−∂u/∂y</span>.</div>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [cinema] Explora la vorticidad</h1>
+<div class="lead gta-subtitle">La vorticidad mide la rotación local: <span class="eq">ω = ∇×v</span>. En un flujo 2D <span class="eq">v=(u,v,0)</span>, solo existe <span class="eq">ω<sub>z</sub>=∂v/∂x−∂u/∂y</span>.</div>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
 </header>
 
-<div class="controls">
-<label>Flujo
-<select id="flow">
-<option value="solid">Rotación sólida</option>
-<option value="shear">Cizalladura simple</option>
-<option value="vortex">Vórtice regularizado</option>
-<option value="cell">Celdas vorticales</option>
-<option value="mixed">Deformación + rotación</option>
-<option value="multicell">Mosaico vortical multiescala</option>
-<option value="wave">Vorticidad ondulada</option>
-<option value="dipoles">Cuadrupolo de vórtices</option>
-</select></label>
 
-<label>Velocidad
-<select id="velmode"><option value="arrows">Vectores</option><option value="stream">Líneas de corriente</option></select></label>
+<main class="workspace">
+<details class="intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Explora la relación entre velocidad y vorticidad. Elige entre varios campos de velocidad definidos analíticamente, y dibuja el campo de velocidades y de vorticidades. Los campos son 2D, así que la vorticidad es en dirección perpendicular al plano de la velocidad.</p>
+</details>
 
-<label id="densLab">Densidad <input id="density" type="range" min="5" max="25" value="13"><span id="densVal">13×13</span></label>
-<label>Tamaño <input id="size" type="range" min="0.35" max="1.8" step=".05" value="1"><span id="sizeVal">1.00</span></label>
-<label class="check"><input id="omegaContours" type="checkbox" checked> Contornos |ω|</label>
-<label>Vectores ω 3D <input id="omegaDensity" type="range" min="4" max="17" value="9"><span id="odVal">9×9</span></label>
-<button id="reset">Restablecer vistas</button>
+<div class="field-control">
+  <label for="flow">Campo de velocidad</label>
+  <select id="flow">
+    <option value="solid">Rotación sólida</option>
+    <option value="shear">Cizalladura simple</option>
+    <option value="vortex">Vórtice regularizado</option>
+    <option value="cell" selected>Celdas vorticales</option>
+    <option value="mixed">Deformación + rotación</option>
+    <option value="multicell">Mosaico vortical multiescala</option>
+    <option value="wave">Vorticidad ondulada</option>
+    <option value="dipoles">Cuadrupolo de vórtices</option>
+  </select>
 </div>
 
 <div class="main">
-<section class="col">
-<div id="p2" class="plot"></div>
-<div class="note" id="explain"></div>
-</section>
-<section class="col">
-<div id="p3" class="plot"></div>
-<div class="note"><span class="key">Vista 3D de la vorticidad.</span> El dominio del flujo está en el plano <span class="eq">xy</span>. Como el flujo es 2D, los vectores <span class="eq">ω</span> son perpendiculares a ese plano. Su sentido indica el signo de <span class="eq">ω<sub>z</sub></span> y su longitud, su módulo.</div>
-</section>
+  <section class="col" aria-labelledby="velocityTitle">
+    <div class="plot-heading"><h2 id="velocityTitle">Velocidad 2D + contornos de |ω|</h2></div>
+    <div class="plot-controls" role="group" aria-label="Controles de los vectores de velocidad">
+      <div class="slider">
+        <label for="density">Densidad de vectores <output id="densVal" for="density">13×13</output></label>
+        <input id="density" type="range" min="5" max="25" value="13" step="1">
+      </div>
+      <div class="slider">
+        <label for="size">Tamaño de vectores <output id="sizeVal" for="size">1.00</output></label>
+        <input id="size" type="range" min="0.35" max="1.8" step=".05" value="1">
+      </div>
+    </div>
+    <div id="p2" class="plot" role="img" aria-label="Campo bidimensional de vectores de velocidad y contornos del módulo de vorticidad"></div>
+    <div class="note" id="explain"></div>
+  </section>
+  <section class="col" aria-labelledby="omegaTitle">
+    <div class="plot-heading">
+      <h2 id="omegaTitle">Vectores de vorticidad 3D</h2>
+      <button id="reset" type="button">Restablecer vista 3D</button>
+    </div>
+    <div class="plot-controls" role="group" aria-label="Controles de los vectores de vorticidad">
+      <div class="slider">
+        <label for="omegaDensity">Densidad de vectores <output id="odVal" for="omegaDensity">13×13</output></label>
+        <input id="omegaDensity" type="range" min="5" max="25" value="13" step="1">
+      </div>
+      <div class="slider">
+        <label for="omegaSize">Tamaño de vectores <output id="osVal" for="omegaSize">1.00</output></label>
+        <input id="omegaSize" type="range" min="0.35" max="1.8" step=".05" value="1">
+      </div>
+    </div>
+    <div id="p3" class="plot" aria-label="Vista tridimensional de los vectores de vorticidad"></div>
+    <div class="note"><span class="key">Vista 3D de la vorticidad.</span> El dominio del flujo está en el plano <span class="eq">xy</span>. Como el flujo es 2D, los vectores <span class="eq">ω</span> son perpendiculares a ese plano. Su sentido indica el signo de <span class="eq">ω<sub>z</sub></span> y su longitud, su módulo.</div>
+  </section>
 </div>
+</main>
 </div>
 
 <script>
 const C='#538cd5', N=51, lo=-1, hi=1;
-const flow=document.getElementById('flow'), velmode=document.getElementById('velmode'),
+const flow=document.getElementById('flow'),
 density=document.getElementById('density'), size=document.getElementById('size'),
-omegaContours=document.getElementById('omegaContours'), omegaDensity=document.getElementById('omegaDensity');
-let cam3={eye:{x:1.45,y:1.45,z:1.15},up:{x:0,y:0,z:1}};
+omegaDensity=document.getElementById('omegaDensity'), omegaSize=document.getElementById('omegaSize');
+const defaultCamera=()=>({eye:{x:1.45,y:1.45,z:1.15},up:{x:0,y:0,z:1}});
+let cam3=defaultCamera(), cameraListener=false;
 
 function F(kind,x,y){
  if(kind==='solid') return {u:-y,v:x,w:2,name:'Rotación sólida',eq:'u = −y,  v = x',desc:'Todos los elementos giran con la misma velocidad angular. La vorticidad es uniforme y positiva: ωz = 2.'};
@@ -88,7 +192,7 @@ function F(kind,x,y){
    let u=-Math.PI*Math.sin(2*Math.PI*x)*Math.sin(Math.PI*y)+0.75*Math.PI*Math.cos(Math.PI*x)*Math.cos(3*Math.PI*y);
    let v=-2*Math.PI*Math.cos(2*Math.PI*x)*Math.cos(Math.PI*y)+0.25*Math.PI*Math.sin(Math.PI*x)*Math.sin(3*Math.PI*y);
    let w=5*Math.PI*Math.PI*Math.sin(2*Math.PI*x)*Math.cos(Math.PI*y)+2.5*Math.PI*Math.PI*Math.cos(Math.PI*x)*Math.sin(3*Math.PI*y);
-   return {u,v,w,name:'Vorticidad ondulada',eq:'ψ = sin(2πx)cos(πy) + 0.25 cos(πx)sin(3πy)',desc:'Bandas y lóbulos de vorticidad positiva y negativa se entrelazan. Las líneas de corriente permiten comparar la geometría global del flujo con la distribución local de ω.'};
+   return {u,v,w,name:'Vorticidad ondulada',eq:'ψ = sin(2πx)cos(πy) + 0.25 cos(πx)sin(3πy)',desc:'Bandas y lóbulos de vorticidad positiva y negativa se entrelazan. Los vectores de velocidad permiten comparar la geometría global del flujo con la distribución local de ω.'};
  }
  if(kind==='dipoles'){
    // Four regularized vortices with alternating circulation.
@@ -117,28 +221,6 @@ function arrows2D(n,fac){
  });
  return {type:'scatter',mode:'lines',x:xs,y:ys,line:{color:C,width:1.7},hoverinfo:'skip',name:'velocidad'};
 }
-function fieldGrid(){
- let U=[],V=[];for(let j=0;j<N;j++){let ur=[],vr=[];for(let i=0;i<N;i++){let q=F(flow.value,xx[i],yy[j]);ur.push(q.u);vr.push(q.v)}U.push(ur);V.push(vr)}return {U,V};
-}
-// RK4 streamline integration from seeds on all four boundaries.
-function velocity(x,y){let q=F(flow.value,x,y);return [q.u,q.v]}
-function step(x,y,h,sgn){
- function norm(a){let m=Math.hypot(a[0],a[1]);return m?[a[0]/m,a[1]/m]:[0,0]}
- let k1=norm(velocity(x,y)),k2=norm(velocity(x+sgn*h*k1[0]/2,y+sgn*h*k1[1]/2)),
- k3=norm(velocity(x+sgn*h*k2[0]/2,y+sgn*h*k2[1]/2)),k4=norm(velocity(x+sgn*h*k3[0],y+sgn*h*k3[1]));
- return [x+sgn*h*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6,y+sgn*h*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6];
-}
-function streamline(seed,h=.018){
- let parts=[];
- for(let sg of [-1,1]){let x=seed[0],y=seed[1],p=[];for(let k=0;k<700;k++){if(x<lo-.02||x>hi+.02||y<lo-.02||y>hi+.02)break;p.push([x,y]);let q=velocity(x,y);if(Math.hypot(...q)<1e-5)break;[x,y]=step(x,y,h,sg)}parts.push(p)}
- parts[0].reverse();return parts[0].concat(parts[1].slice(1));
-}
-function streamTrace(n){
- let xs=[],ys=[], seeds=[],m=Math.max(4,Math.round(n*.72)),a=linspace(-.94,.94,m);
- a.forEach(t=>{seeds.push([lo,t],[hi,t],[t,lo],[t,hi])});
- seeds.forEach(sd=>{let p=streamline(sd);p.forEach(q=>{xs.push(q[0]);ys.push(q[1])});xs.push(null);ys.push(null)});
- return {type:'scatter',mode:'lines',x:xs,y:ys,line:{color:C,width:1.5},hoverinfo:'skip',name:'líneas de corriente'};
-}
 function omega3D(n,fac){
  let shafts={x:[],y:[],z:[]}, hx=[],hy=[],hz=[],hu=[],hv=[],hw=[], maxw=0,pts=[];
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){let x=lo+2*i/(n-1),y=lo+2*j/(n-1),w=F(flow.value,x,y).w;maxw=Math.max(maxw,Math.abs(w));pts.push([x,y,w])}
@@ -153,20 +235,68 @@ function omega3D(n,fac){
 }
 function plane3D(){return {type:'mesh3d',x:[-1,1,1,-1],y:[-1,-1,1,1],z:[0,0,0,0],i:[0,0],j:[1,2],k:[2,3],color:'#d9e7f6',opacity:.28,hoverinfo:'skip'}}
 
-async function draw(){
- let n=+density.value,fac=+size.value,od=+omegaDensity.value;
- document.getElementById('densVal').textContent=n+'×'+n;document.getElementById('sizeVal').textContent=fac.toFixed(2);document.getElementById('odVal').textContent=od+'×'+od;
- let q0=F(flow.value,.2,.2), traces=[];
- if(omegaContours.checked) traces.push({type:'contour',x:xx,y:yy,z:omegaGrid(),colorscale:'Viridis',opacity:.72,contours:{coloring:'fill',showlines:true},line:{width:.6},colorbar:{title:'|ω|',thickness:15,len:.72},hovertemplate:'x=%{x:.2f}<br>y=%{y:.2f}<br>|ω|=%{z:.3g}<extra></extra>'});
- traces.push(velmode.value==='arrows'?arrows2D(n,fac):streamTrace(n));
- await Plotly.react('p2',traces,{margin:{l:55,r:25,b:50,t:38},title:{text:'Dominio 2D: velocidad'+(omegaContours.checked?' + |vorticidad|':'')},showlegend:false,xaxis:{title:'x',range:[-1.05,1.05],scaleanchor:'y',scaleratio:1},yaxis:{title:'y',range:[-1.05,1.05]},paper_bgcolor:'#fff',plot_bgcolor:'#fff'},{responsive:true,displaylogo:false});
- let t3=[plane3D(),...omega3D(od,fac)];
- await Plotly.react('p3',t3,{margin:{l:0,r:0,b:0,t:38},title:{text:'Vectores de vorticidad ω = ωz k'},showlegend:false,scene:{camera:cam3,aspectmode:'manual',aspectratio:{x:1,y:1,z:.75},xaxis:{title:'x',range:[-1.1,1.1]},yaxis:{title:'y',range:[-1.1,1.1]},zaxis:{title:'ω (dirección z)',range:[-.7,.7]},bgcolor:'#fff'}},{responsive:true,displaylogo:false,scrollZoom:true});
- const p3=document.getElementById('p3');p3.removeAllListeners&&p3.removeAllListeners('plotly_relayout');p3.on('plotly_relayout',e=>{if(e['scene.camera'])cam3=e['scene.camera']});
- document.getElementById('explain').innerHTML='<span class="key">'+q0.name+'.</span> <span class="eq">'+q0.eq+'.</span> '+q0.desc+'<br><span class="key">Cómo leer la figura:</span> los vectores de velocidad están escalados con |v|; las líneas de corriente son tangentes a v. Los contornos representan <span class="eq">|ω|</span>, no velocidad. En 3D, +z y −z distinguen el signo de la vorticidad.';
+async function draw2D(){
+ const n=+density.value,fac=+size.value;
+ document.getElementById('densVal').textContent=n+'×'+n;
+ document.getElementById('sizeVal').textContent=fac.toFixed(2);
+ const q0=F(flow.value,.2,.2);
+ const traces=[
+   {type:'contour',x:xx,y:yy,z:omegaGrid(),colorscale:'Viridis',opacity:.72,
+    contours:{coloring:'fill',showlines:true},line:{width:.6},
+    colorbar:{title:'|ω|',thickness:15,len:.72},hoverinfo:'skip'},
+   arrows2D(n,fac)
+ ];
+ document.getElementById('explain').innerHTML='<span class="key">'+q0.name+'.</span> <span class="eq">'+q0.eq+'.</span> '+q0.desc+'<br><span class="key">Cómo leer la figura:</span> los vectores de velocidad están escalados con |v|. Los contornos representan <span class="eq">|ω|</span>, no velocidad. En 3D, +z y −z distinguen el signo de la vorticidad.';
+ await Plotly.react('p2',traces,{
+   margin:{l:50,r:30,b:45,t:12},showlegend:false,dragmode:false,hovermode:false,
+   xaxis:{title:'x',range:[-1.05,1.05],scaleanchor:'y',scaleratio:1,fixedrange:true},
+   yaxis:{title:'y',range:[-1.05,1.05],fixedrange:true},
+   paper_bgcolor:'#fff',plot_bgcolor:'#fff'
+ },{responsive:true,displaylogo:false,displayModeBar:false,staticPlot:true,scrollZoom:false});
 }
-[flow,velmode,density,size,omegaContours,omegaDensity].forEach(e=>e.addEventListener(e.type==='range'?'input':'change',draw));
-document.getElementById('reset').addEventListener('click',()=>{cam3={eye:{x:1.45,y:1.45,z:1.15},up:{x:0,y:0,z:1}};draw()});
-draw();
+
+async function draw3D(){
+ const n=+omegaDensity.value,fac=+omegaSize.value;
+ document.getElementById('odVal').textContent=n+'×'+n;
+ document.getElementById('osVal').textContent=fac.toFixed(2);
+ const traces=[plane3D(),...omega3D(n,fac)];
+ await Plotly.react('p3',traces,{
+   margin:{l:0,r:0,b:0,t:8},showlegend:false,uirevision:'vorticidad',
+   scene:{camera:cam3,aspectmode:'manual',aspectratio:{x:1,y:1,z:.75},
+     xaxis:{title:'x',range:[-1.1,1.1]},yaxis:{title:'y',range:[-1.1,1.1]},
+     zaxis:{title:'ω (dirección z)',range:[-1.05,1.05]},bgcolor:'#fff'}
+ },{responsive:true,displaylogo:false,scrollZoom:true});
+ const p3=document.getElementById('p3');
+ if(!cameraListener){
+   p3.on('plotly_relayout',e=>{if(e['scene.camera'])cam3=e['scene.camera']});
+   cameraListener=true;
+ }
+}
+
+// Cada panel se vuelve a dibujar únicamente cuando cambia un control suyo.
+// Durante el arrastre de un slider se agrupan actualizaciones para evitar
+// lanzar varias operaciones Plotly.react simultáneas sobre el mismo gráfico.
+function scheduler(draw){
+ let pending=false,running=false;
+ return ()=>{
+   pending=true;
+   if(running)return;
+   running=true;
+   requestAnimationFrame(async()=>{
+     try{while(pending){pending=false;await draw()}}
+     finally{running=false}
+   });
+ };
+}
+const update2D=scheduler(draw2D),update3D=scheduler(draw3D);
+[density,size].forEach(input=>input.addEventListener('input',update2D));
+[omegaDensity,omegaSize].forEach(input=>input.addEventListener('input',update3D));
+flow.addEventListener('change',()=>{update2D();update3D()});
+document.getElementById('reset').addEventListener('click',()=>{
+ cam3=defaultCamera();
+ if(cameraListener)Plotly.relayout('p3',{'scene.camera':cam3});
+ else update3D();
+});
+update2D();update3D();
 </script>
 </body></html>

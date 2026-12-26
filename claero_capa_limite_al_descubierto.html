@@ -1,4 +1,5 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>[claero] GTA: Capa Límite al Descubierto</title><style>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA: [claero] Capa límite al descubierto</title>
+<meta name="gta-section" content="claero"><style>
 :root{--ink:#17334b;--blue:#087ca0;--muted:#597183;--line:#dce6eb;--bg:#f2f6f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}header{background:#153b53;color:white;padding:22px max(24px,calc((100% - 1400px)/2));border-bottom:5px solid #18a7bd}header small{color:#9ee6ef;letter-spacing:2px}h1{font-size:clamp(23px,3vw,36px);margin:5px 0}header p{margin:0;color:#cde6ec}main{max-width:1440px;margin:auto;padding:18px;display:grid;grid-template-columns:290px 1fr;gap:16px}section,aside{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}aside{align-self:start}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px}label{display:block;font-weight:600;font-size:13px;margin-top:14px}input[type=range]{width:100%;accent-color:var(--blue)}input[type=number],select{width:100%;padding:8px;border:1px solid #b9cdd7;border-radius:6px;background:white;color:var(--ink)}.val{float:right;color:var(--blue);font-variant-numeric:tabular-nums}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row label{margin:0;font-weight:400}.content{display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.metric{padding:10px;background:#f4f8fa;border-radius:8px;border-left:3px solid #40a7bb}.metric small{display:block;color:var(--muted)}.metric strong{font-size:19px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:13px;color:var(--muted);line-height:1.5}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:12px system-ui;fill:#39576a}button{padding:8px 12px;border:1px solid #99bfca;background:#edf8fa;color:var(--ink);border-radius:6px;cursor:pointer}footer{text-align:center;color:var(--muted);font-size:12px;padding:12px} .eq{font-family:Georgia,serif;font-size:17px;line-height:1.6}.warn{color:#985b16}.good{color:#17734e}@media(max-width:850px){main{grid-template-columns:1fr}.two{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}aside h2,aside .note{grid-column:1/-1}}@media(max-width:480px){aside{display:block}main{padding:8px}}
 
 main{grid-template-columns:260px minmax(0,1fr) 260px}
@@ -16,7 +17,85 @@ main{grid-template-columns:260px minmax(0,1fr) 260px}
 @media(max-width:1150px){main{grid-template-columns:250px minmax(0,1fr)}.teaching{grid-column:2}}
 @media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}.teaching{grid-column:1}}
 @media(max-width:390px){.section-position .val{float:none;display:block}}
-</style><header><small>FLUIDOS! · MECÁNICA DE FLUIDOS</small><h1>[claero] GTA: Capa Límite al Descubierto</h1><p>Crecimiento, perfiles de velocidad y espesores característicos</p></header><main><aside><h2>Condiciones del flujo</h2><div><label for="mode">Modelo</label><select id="mode"><option value="lam">Laminar · Blasius</option><option value="turb">Turbulenta desde el borde de ataque</option><option value="mix">Laminar → turbulenta</option></select></div><div><label for="fluid">Fluido de referencia</label><select id="fluid"><option value="air">Aire (aprox. 20 °C)</option><option value="water">Agua (aprox. 20 °C)</option><option value="custom">Personalizado</option></select></div><div><label for="U">Velocidad uₑ (m/s) <span class="val" id="Uv"></span></label><input id="U" type="range" min="-1" max="2" step=".01" value="1"></div><div><label for="rho">Densidad ρ (kg/m³)</label><input id="rho" type="number" min="0.00001" step="any" value="1.204"></div><div><label for="mu">Viscosidad dinámica μ (Pa·s)</label><input id="mu" type="number" min="0.000000001" step="any" value="0.0000181"><div class="note" id="nuval"></div></div><div><label for="L">Longitud L (m) <span class="val" id="Lv"></span></label><input id="L" type="range" min="-1.3" max="1.3" step=".01" value="0"></div><div><label for="b">Anchura b (m)</label><input id="b" type="number" min="0.00001" step="any" value="1"></div><div><label for="x">Sección x/L <span class="val" id="xv"></span></label><input id="x" type="range" min="0.001" max="1" step=".001" value=".65"><button id="end" style="margin-top:4px">Ir al extremo de la placa</button></div><div><label for="crit">Reynolds crítico <span class="val" id="critv"></span></label><input id="crit" type="range" min="5" max="6.5" step=".01" value="5.69897"></div><div><label for="scale">Escala transversal</label><select id="scale"><option value="exag">Exagerada (automática)</option><option value="real">Real (1:1)</option></select></div><div><label for="compare"><input id="compare" type="checkbox"> Comparar con el otro régimen</label></div><p class="note">Placa plana, flujo 2D, estacionario, densidad constante, corriente externa uniforme y una sola cara mojada. Sliders logarítmicos para uₑ, L y Re crítico.</p></aside><div class="content"><section><h2>1 · Desarrollo de la capa límite (<span id="longModel">toda laminar</span>)</h2><div class="legend" id="longLegend" role="group" aria-label="Leyenda de la vista longitudinal"></div><svg style="overflow:hidden" id="long" viewBox="0 0 920 300" role="img" aria-label="Desarrollo longitudinal de capa límite"></svg><div class="section-position">
+</style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+main>aside,main .content>section{background-color:#fff;border-color:var(--gta-edge);border-radius:12px}
+.intro{grid-column:1/-1;color:var(--gta-muted);font-size:15px;line-height:1.55;padding:14px 17px;border:1px solid var(--gta-edge);border-radius:12px;background:#fff;min-width:0}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{margin:8px 0 0}
+
+</style>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [claero] Capa límite al descubierto</h1>
+<p class="gta-subtitle">Crecimiento, perfiles de velocidad y espesores característicos</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header><main>
+<details class="panel intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Explora cómo se desarrolla la capa límite sobre una placa plana sometida a una corriente exterior uniforme. Cambia la velocidad del flujo, las propiedades del fluido y la longitud de la placa; compara los modelos laminar, turbulento y con transición. Desplaza la sección de observación para estudiar cómo evolucionan el perfil de velocidad, la fricción en la pared y la fuerza de arrastre.</p>
+  <p>Distingue el espesor de capa límite δ₉₉ del espesor de desplazamiento δ* y del espesor de cantidad de movimiento δ**. Relaciona los dos últimos con los déficits de gasto y de cantidad de movimiento, respectivamente. Compara los perfiles laminar y turbulento, modifica el Reynolds crítico y utiliza la escala transversal real para apreciar lo delgada que es la capa límite.</p>
+</details>
+<aside><h2>Condiciones del flujo</h2><div><label for="mode">Modelo</label><select id="mode"><option value="lam">Laminar · Blasius</option><option value="turb">Turbulenta desde el borde de ataque</option><option value="mix">Laminar → turbulenta</option></select></div><div><label for="fluid">Fluido de referencia</label><select id="fluid"><option value="air">Aire (aprox. 20 °C)</option><option value="water">Agua (aprox. 20 °C)</option><option value="custom">Personalizado</option></select></div><div><label for="U">Velocidad uₑ (m/s) <span class="val" id="Uv"></span></label><input id="U" type="range" min="-1" max="2" step=".01" value="1"></div><div><label for="rho">Densidad ρ (kg/m³)</label><input id="rho" type="number" min="0.00001" step="any" value="1.204"></div><div><label for="mu">Viscosidad dinámica μ (Pa·s)</label><input id="mu" type="number" min="0.000000001" step="any" value="0.0000181"><div class="note" id="nuval"></div></div><div><label for="L">Longitud L (m) <span class="val" id="Lv"></span></label><input id="L" type="range" min="-1.3" max="1.3" step=".01" value="0"></div><div><label for="b">Anchura b (m)</label><input id="b" type="number" min="0.00001" step="any" value="1"></div><div><label for="x">Sección x/L <span class="val" id="xv"></span></label><input id="x" type="range" min="0.001" max="1" step=".001" value=".65"><button id="end" style="margin-top:4px">Ir al extremo de la placa</button></div><div><label for="crit">Reynolds crítico <span class="val" id="critv"></span></label><input id="crit" type="range" min="5" max="6.5" step=".01" value="5.69897"></div><div><label for="scale">Escala transversal</label><select id="scale"><option value="exag">Exagerada (automática)</option><option value="real">Real (1:1)</option></select></div><div><label for="compare"><input id="compare" type="checkbox"> Comparar con el otro régimen</label></div><p class="note">Placa plana, flujo 2D, estacionario, densidad constante, corriente externa uniforme y una sola cara mojada. Sliders logarítmicos para uₑ, L y Re crítico.</p></aside><div class="content"><section><h2>1 · Desarrollo de la capa límite (<span id="longModel">toda laminar</span>)</h2><div class="legend" id="longLegend" role="group" aria-label="Leyenda de la vista longitudinal"></div><svg style="overflow:hidden" id="long" viewBox="0 0 920 300" role="img" aria-label="Desarrollo longitudinal de capa límite"></svg><div class="section-position">
 <label for="xPlot">Posición de la sección transversal <span class="val" id="xPlotValue" aria-hidden="true"></span></label>
 <input id="xPlot" type="range" aria-describedby="xPlotHint">
 <div class="note" id="xPlotHint">Usa las flechas del teclado o arrastra el deslizador para recorrer la placa.</div>
@@ -31,7 +110,7 @@ main{grid-template-columns:260px minmax(0,1fr) 260px}
 <li><strong>Compara fricción y arrastre.</strong> A iguales uₑ, L y x, cambia de laminar a turbulento y registra τₚ y F. En cada régimen observa cómo puede disminuir τₚ a lo largo de la placa mientras F aumenta. Comprueba con δ** el valor de F/b.</li>
 <li><strong>Adelanta la transición.</strong> Selecciona el modo mixto y reduce el Reynolds crítico hasta que la transición quede sobre la placa. Desplaza la sección a ambos lados de la marca y comprueba qué magnitudes pueden saltar y cuáles se mantienen continuas en el modelo.</li>
 </ol>
-</aside></main><footer>Norberto Fueyo y ChatGPT · Material docente · Mecánica de Fluidos</footer><script>
+</aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C={blue:'#087ca0',orange:'#e39724',pink:'#ad5796',gray:'#8299a5',dark:'#17334b'};
 const fnum=(v,n=3)=>!Number.isFinite(v)?'—':v===0?'0':Math.abs(v)<.001||Math.abs(v)>=1e5?v.toExponential(2):Number(v.toPrecision(n)).toLocaleString('es-ES',{maximumFractionDigits:8});

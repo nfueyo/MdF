@@ -1,13 +1,89 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTA · Aerodinámica de una pelota</title>
+<title>GTA: [claero] Aerodinámica de una pelota sin giro</title>
+<meta name="gta-section" content="claero">
 <style>
 :root{--ink:#17334b;--navy:#153b53;--blue:#087c99;--line:#d9e5eb;--muted:#506b7c;--bg:#f1f6f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}header{padding:24px max(20px,calc((100% - 1360px)/2));background:var(--navy);color:white;border-bottom:4px solid #22a9bd}header small{color:#a6e7ef;letter-spacing:.13em;font-weight:650}h1{font-size:clamp(25px,4vw,42px);line-height:1.15;margin:7px 0 9px}header p{color:#cde3ed;margin:0}main{max-width:1396px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;padding:16px}h2{font-size:17px;margin:0 0 10px}p{margin:0 0 10px}.side{display:grid;gap:16px}.top,.row,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top{justify-content:space-between;margin-bottom:10px}.top h2{margin:0}button,select{font:inherit;color:var(--ink);background:#eef7fa;border:1px solid #a7c4d0;border-radius:7px;padding:6px 10px;cursor:pointer}select{width:100%;background:white}button:hover,button[aria-pressed=true]{background:#d6eff4;border-color:#3999ae}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #159bb5;outline-offset:2px}.control{display:block;font-size:14px;font-weight:650;margin:12px 0 6px}.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:9px}input{accent-color:var(--blue)}input[type=range]{display:block;width:100%;margin:5px 0}output{float:right;font-variant-numeric:tabular-nums;color:var(--blue)}#stage{position:relative;background:#edf5f9;border:1px solid #e0edf4;border-radius:9px;overflow:hidden}canvas{width:100%;height:clamp(340px,54vh,650px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.flow,.overlay,.zoom{position:absolute;pointer-events:none}.flow{left:12px;top:12px;max-width:calc(100% - 105px);background:#fff;border:1px solid var(--line);padding:5px 8px;border-radius:6px;font-size:13px}.overlay{left:12px;bottom:11px;background:#ffffffed;border:1px solid var(--line);padding:5px 8px;border-radius:6px;font-size:13px;max-width:75%}.zoom{right:12px;bottom:11px;display:flex;gap:5px}.zoom button{pointer-events:auto;background:white;font-weight:700;min-width:34px}.legend{margin-top:10px;font-size:14px;align-items:start}.scale{min-width:180px;flex:1;max-width:470px}.bar{height:11px;border-radius:4px}.ticks{height:1.4em;position:relative;font-variant-numeric:tabular-nums;font-size:13px}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}.note,details{color:var(--muted);font-size:14px}.note{margin:10px 0 0}.guide p{font-size:14px;margin:10px 0 0}.guide .row{gap:5px}.guide button{font-size:14px;padding:5px 8px}.guide strong{color:#085e79}.method{grid-column:1}summary{cursor:pointer;color:var(--blue);font-weight:650}.method p{margin:10px 0 0;max-width:90ch}.method math{display:block;text-align:center;margin:12px auto;font-size:1.12rem}header small strong{font-weight:900;color:white}header .credits{margin-top:9px;font-size:14px}.axes{position:absolute;right:9px;top:9px;width:76px;height:76px;background:#ffffffed;border:1px solid var(--line);border-radius:8px;pointer-events:none}.axes text{font:700 11px system-ui,sans-serif}#walllegend{color:#875131}#error{padding:8px;color:#9d1f2c} [hidden]{display:none!important}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}.method{grid-column:1}}@media(max-width:520px){main{padding:9px;gap:10px}.side{grid-template-columns:1fr;gap:10px}.card{padding:11px}canvas{height:350px}}
-</style></head><body>
-<header><small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small><h1>GTA: Aerodinámica de una pelota sin giro</h1><p>Explora en 3D la aerodinámica de una pelota</p><p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p></header>
+</style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+.intro{grid-column:1/-1;color:var(--gta-muted)}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{font-size:15px;line-height:1.55;margin:8px 0 0}
+</style>
+</head><body>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [claero] Aerodinámica de una pelota sin giro</h1>
+<p class="gta-subtitle">Explora en 3D la aerodinámica de una pelota</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header>
 <main>
+<details class="card intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Explora en 3D cómo el aire circula alrededor de una pelota que se desplaza a 25 m/s sin girar. Selecciona la magnitud que quieras visualizar (velocidad, componente longitudinal de la velocidad, presión estática o presión dinámica), cambia la orientación y la posición del plano de corte y gira el dibujo. Puedes también seguir las líneas de corriente desde distintos puntos del flujo.</p>
+  <p>Localiza la zona de remanso, identifica dónde se desprende el flujo y observa la estela que se forma detrás de la pelota. Usa la velocidad longitudinal con signo y la visualización del flujo junto a la pared para detectar zonas de flujo inverso. La app muestra una solución 3D precalculada con ANSYS Fluent; puedes explorar el campo, pero no modificar las condiciones de la simulación.</p>
+</details>
 <section class="card"><div class="top"><h2>Visualización del flujo</h2><div class="row"><button id="flat">Vista normal al plano</button><button id="reset">Restablecer cámara</button></div></div>
 <div id="stage"><canvas id="view" tabindex="0" aria-label="Escena 3D. Flechas para girar, teclas más y menos para acercar y alejar."></canvas><svg class="axes" id="axis-key" viewBox="0 0 76 76" role="img" aria-label="Ejes x, y, z orientados con la cámara">
 <defs><marker id="tip" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#17334b"/></marker></defs>

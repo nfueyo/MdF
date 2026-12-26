@@ -3,17 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aplicaciones interactivas y documentos para aprender mecánica de fluidos.">
-<title>Mecánica de fluidos · Recursos docentes</title>
+<meta name="description" content="Aplicaciones en la Web para aprender sobre Mecánica de Fluidos">
+<title>Great Tiny Apps · Fluidos!</title>
 <style>
-:root{color-scheme:light;--ink:#18332f;--muted:#566962;--line:#d7e2dc;--green:#086b57}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f3f6f2;color:var(--ink);font:17px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}.skip{position:absolute;left:16px;top:-100px;background:white;padding:12px;z-index:2}.skip:focus{top:12px}.wrap{max-width:1600px;margin:auto;padding:0 40px}header{padding:48px 0 36px;background:#e5eee5;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}h1{font-size:clamp(32px,4vw,54px);line-height:1.1;letter-spacing:-.04em;margin:15px 0}header p{margin:0;color:var(--muted);max-width:720px}.summary{display:inline-block;margin-top:23px;padding:6px 12px;border:1px solid #bdcfc2;border-radius:30px;font-size:14px}main{padding-top:30px!important;padding-bottom:50px!important}section,nav{margin-bottom:36px}h2{font-size:21px;margin:0 0 16px;letter-spacing:-.02em}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;min-height:240px;box-shadow:0 3px 9px #193b2505;transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-3px);border-color:var(--green)}a:focus-visible{outline:3px solid #156fc0;outline-offset:5px}.badge{font-size:12px;font-weight:750;padding:5px 10px;border-radius:7px;background:#e6f2ed;color:#08614c}.pdf .badge{color:#93411b;background:#fff0e6}.folder .badge{color:#395b99;background:#eaf0fd}.card h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:18px 0 12px;overflow-wrap:anywhere}.filename{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:20px}.meta{margin-top:auto;font-size:14px;font-weight:600;color:var(--green)}.folder{min-height:170px;background:#f9fbff}.empty{padding:30px;background:white;border-radius:12px}footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:20px}@media(min-width:1500px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 24px}}@media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:0 18px}header{padding:34px 0}.card{min-height:210px}footer .wrap{display:block}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}@media print{.card{break-inside:avoid;box-shadow:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{
+  color-scheme:light;
+  --ink:#17334b;--blue:#087ca0;--muted:#597183;--line:#dce6eb;--bg:#f2f6f8;
+  --navy:#153b53;--cyan:#18a7bd;--pale:#edf8fa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{width:min(1440px,100%);margin:auto;padding-inline:24px}
+.skip{position:absolute;left:16px;top:-100px;background:white;padding:10px 14px;z-index:2;border-radius:6px;color:var(--ink)}
+.skip:focus{top:12px}
+header{background:var(--navy);color:white;border-bottom:5px solid var(--cyan);padding:22px 0 24px}
+header small{display:block;color:#9ee6ef;font-size:12px;letter-spacing:1.2px;font-weight:600}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.02em;margin:5px 0 4px;font-weight:700}
+header p{margin:0;color:#cde6ec;font-size:16px}
+header .credit{margin-top:8px;font-size:12px;font-style:italic;color:#cde6ec}
+main.wrap{padding-top:18px;padding-bottom:24px}
+.contents{display:flex;align-items:baseline;gap:12px 18px;flex-wrap:wrap;margin:0 0 17px;padding:12px 0;border-bottom:1px solid var(--line)}
+.contents-label{font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.contents ul{margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none}
+.contents a{display:block;padding:5px 10px;border:1px solid #b9d1db;border-radius:6px;background:#fff;color:var(--blue);font-size:13px;line-height:1.35;text-decoration:none}
+.contents a:hover{background:var(--pale);border-color:var(--blue)}
+.topic{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch;gap:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:14px}
+.topic-heading{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;min-width:0;padding-right:17px;border-right:1px solid var(--line)}
+.topic h2{font-size:18px;line-height:1.25;font-weight:700;margin:0}
+.topic-figure{display:block;width:min(100%,200px);height:auto;color:var(--ink);margin:0}
+.topic-figure .water{fill:#e2f4f7;stroke:none}
+.topic-figure .flow{stroke:var(--blue)}
+.topic-figure .accent{stroke:var(--cyan)}
+.topic-figure .faint{stroke:#9cb7c3}
+.topic-figure .solid{fill:#e9f1f5;stroke:var(--ink)}
+.topic-figure .dot{fill:var(--blue);stroke:none}
+.topic-figure text{fill:var(--ink);stroke:none;font:11px system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));grid-auto-rows:132px;gap:10px;align-content:center;min-width:0}
+.card{min-width:0;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:#f4f8fa;border:1px solid var(--line);border-radius:8px;padding:13px 15px;transition:background .15s,border-color .15s,transform .15s}
+.card:hover{background:var(--pale);border-color:#80bfce;transform:translateY(-2px)}
+.card h3{font-size:15px;line-height:1.4;margin:0;font-weight:650;overflow-wrap:anywhere}
+.card p{color:var(--muted);font-size:12.5px;line-height:1.45;margin:4px 0 0}
+.card-arrow{flex:none;font-size:21px;color:var(--blue);line-height:1}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.empty{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}
+footer{padding:10px 0 20px;font-size:12px;color:var(--muted)}
+footer .wrap{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:flex-end;gap:12px}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:850px){
+  .wrap{padding-inline:18px}
+  .topic{grid-template-columns:180px minmax(0,1fr);gap:14px}
+  .topic-heading{padding-right:13px}
+}
+@media(max-width:625px){
+  header{padding:18px 0 20px}
+  header p{font-size:15px}
+  .wrap{padding-inline:12px}
+  .topic{grid-template-columns:1fr;padding:13px;gap:11px}
+  .topic-heading{flex-direction:row-reverse;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line);padding:0 0 8px;gap:10px}
+  .topic h2{flex:1}
+  .topic-figure{width:128px;max-width:40%}
+  .contents{gap:8px;align-items:flex-start}
+  .contents-label{width:100%}
+}
+@media(max-width:340px){.grid{grid-auto-rows:152px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media print{body{background:white}header{background:white;color:var(--ink);border-color:var(--ink)}header small,header p,header .credit{color:var(--ink)}.contents,footer{display:none}.topic,.card{break-inside:avoid}.card{background:white}}
 </style>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><div class="wrap"><div class="eyebrow">MdF / Recursos docentes</div><h1>Mecánica de fluidos</h1><p>Explora, experimenta y aprende. Aplicaciones interactivas y documentos para trabajar dentro y fuera del aula.</p><span class="summary">4 recursos disponibles</span></div></header>
-<main id="contenido" class="wrap"><section id="recursos" aria-labelledby="titulo-recursos"><h2 id="titulo-recursos">Recursos</h2><div class="grid"><a class="card app" href="./cinema-explora_la_vorticidad.html"><span class="badge">↗ App HTML</span><h3>Cinemática · Explora la vorticidad</h3><span class="filename">cinema-explora_la_vorticidad.html</span><span class="meta">Abrir aplicación →</span></a><a class="card app" href="./cinema-VxP_lineas_fuente_ornamental.html"><span class="badge">↗ App HTML</span><h3>Cinemática · VxP lineas fuente ornamental</h3><span class="filename">cinema-VxP_lineas_fuente_ornamental.html</span><span class="meta">Abrir aplicación →</span></a><a class="card app" href="./cinema-VxP_punto_de_remanso_caudal_y_velocidad_media.html"><span class="badge">↗ App HTML</span><h3>Cinemática · VxP punto de remanso caudal y velocidad media</h3><span class="filename">cinema-VxP_punto_de_remanso_caudal_y_velocidad_media.html</span><span class="meta">Abrir aplicación →</span></a><a class="card app" href="./festat-Fuerzas%20y%20momentos%20sobre%20superficies%20planas.html"><span class="badge">↗ App HTML</span><h3>Estática de fluidos · Fuerzas y momentos sobre superficies planas</h3><span class="filename">festat-Fuerzas y momentos sobre superficies planas.html</span><span class="meta">Abrir aplicación →</span></a></div></section></main>
-<footer><div class="wrap"><span>Índice generado automáticamente a partir del repositorio.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+<header><div class="wrap">
+  <small>Fluidos! / EINA / Universidad de Zaragoza</small>
+  <h1>Great Tiny Apps</h1>
+  <p>Aplicaciones en la Web para aprender sobre Mecánica de Fluidos</p>
+  <p class="credit">Norberto Fueyo y ChatGPT · Universidad de Zaragoza</p>
+</div></header>
+<main id="contenido" class="wrap">
+<nav class="contents" aria-label="Secciones"><span class="contents-label">16 aplicaciones</span><ul><li><a href="#cinema">Cinemática</a></li><li><a href="#festat">Fuerzas y fluidostática</a></li><li><a href="#fideal">Flujo ideal</a></li><li><a href="#unidir">Flujo unidireccional</a></li><li><a href="#fcondu">Flujo en conductos</a></li><li><a href="#fcanal">Flujo en canales</a></li><li><a href="#lubric">Lubricación</a></li><li><a href="#claero">Aerodinámica y capa límite</a></li></ul></nav>
+  <section class="topic" id="cinema" aria-labelledby="heading-cinema">
+    <div class="topic-heading">
+      <h2 id="heading-cinema">Cinemática</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="flow" d="M8 12H49C69 12 77 5 102 5H140C168 5 174 12 207 12
+        M8 28H49C69 28 77 12 102 12H140C168 12 174 28 207 28
+        M8 44H49C69 44 77 20 102 20H140C168 20 174 44 207 44
+        M8 60H49C69 60 77 86 102 86H140C168 86 174 60 207 60
+        M8 77H49C69 77 77 94 102 94H140C168 94 174 77 207 77"/>
+      <path class="solid" d="M87 35 118 26 146 37V72L115 80 87 69Z"/>
+      <path d="M87 35 115 45 146 37M115 45V80M98 49 105 51V59L98 57ZM124 49 135 46V54L124 57Z"/>
+      <path class="flow" d="M155 51C164 45 183 45 189 51C194 59 171 65 157 58C153 56 152 54 155 51Z"/>
+      <path class="flow" d="M36 9l6 3-6 3M36 25l6 3-6 3M36 41l6 3-6 3M36 57l6 3-6 3M36 74l6 3-6 3"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./cinema-explora_la_vorticidad.html"><div><h3>Explora la vorticidad</h3><p>Campos de velocidad y rotación local en 2D.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./cinema-VxP-Y_ahora_3D.html"><div><h3>Líneas de corriente en 3D</h3><p>En 3D, la línea de corriente es la intersección de dos superficies</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./cinema-VxP_lineas_fuente_ornamental.html"><div><h3>Líneas características en una &quot;fuente ornamental&quot;</h3><p>Las líneas características son distintas en este campo de velocidades no estacionario</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./cinema-VxP_punto_de_remanso_caudal_y_velocidad_media.html"><div><h3>VxP · Punto de remanso, caudal y velocidad media</h3><p>Visualización de un campo de velocidades en 3D.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="festat" aria-labelledby="heading-festat">
+    <div class="topic-heading">
+      <h2 id="heading-festat">Fuerzas y fluidostática</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="water" d="M28 34H143V84H28Z"/>
+      <path d="M27 13V84H144V15M143 31V85" stroke-width="2.5"/>
+      <path class="flow" d="M28 34H143M56 34l-5 5h10z"/>
+      <path class="faint" d="M31 44H138M31 58H138M31 72H138" stroke-dasharray="2 4"/>
+      <path class="solid" d="M144 25H153V84H144Z"/>
+      <circle cx="148.5" cy="82" r="3" fill="white"/>
+      <path class="flow" d="M127 44H143m-5-3 5 3-5 3M115 58H143m-5-3 5 3-5 3M96 75H143m-5-3 5 3-5 3"/>
+      <path class="accent" d="M153 26V80H195Z"/>
+      <path class="faint" d="M25 14h-5m5 70h-5m137 0h5"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./festat-VxP_Fuerzas_y_momentos_sobre_superficies_planas.html"><div><h3>Distribución de presiones sobre superficies 2D</h3><p>Visualiza la distribución de presiones sobre una superficie plana sumergida</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="fideal" aria-labelledby="heading-fideal">
+    <div class="topic-heading">
+      <h2 id="heading-fideal">Flujo ideal</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="water" d="M12 47H52L90 57H128L166 47H205V78H166L128 68H90L52 78H12Z"/>
+      <path d="M12 47H52L90 57H128L166 47H205M12 78H52L90 68H128L166 78H205" stroke-width="2.4"/>
+      <path d="M36 47V13H44V47M104 57V13H112V57"/>
+      <path class="flow" d="M37 29H43M105 44H111M40 29V47M108 44V57"/>
+      <path class="flow" d="M15 61H55Q75 61 91 62H128Q151 62 170 61H201m-6-4 6 4-6 4"/>
+      <path class="accent" d="M46 23H102" stroke-dasharray="3 4"/>
+      <path class="faint" d="M15 84H204"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./fideal-football-free-kick.html"><div><h3>Magnus free kick / football flight lab</h3><p>Trayectoria tridimensional de un balón con giro.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="unidir" aria-labelledby="heading-unidir">
+    <div class="topic-heading">
+      <h2 id="heading-unidir">Flujo unidireccional</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="water" d="M21 28H195V75H21Z"/><path d="M21 28H195M21 75H195" stroke-width="3"/>
+      <path class="faint" d="M21 23l8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6m7 6 8-6"/>
+      <path class="faint" d="M21 80l8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6m7-6 8 6"/>
+      <path class="flow" d="M50 68H60m-4-3 4 3-4 3M50 60H77m-5-3 5 3-5 3M50 52H94m-5-3 5 3-5 3M50 44H111m-5-3 5 3-5 3M50 36H128m-5-3 5 3-5 3"/>
+      <path class="accent" d="M43 10H120m-6-4 6 4-6 4M50 75 145 28" stroke-width="1.7"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./unidir-VxP-Flujo_combinado_entre_dos_cintas.html"><div><h3>VxP · Flujo combinado entre dos cintas</h3><p>Flujo de Couette–Poiseuille y presión motriz.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="fcondu" aria-labelledby="heading-fcondu">
+    <div class="topic-heading">
+      <h2 id="heading-fcondu">Flujo en conductos</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="water" d="M23 23H184V77H23Z"/>
+      <path d="M23 23H185M23 77H185" stroke-width="2.6"/>
+      <ellipse cx="23" cy="50" rx="8" ry="27"/><ellipse cx="185" cy="50" rx="8" ry="27"/>
+      <path class="faint" d="M23 50H194" stroke-dasharray="4 4"/>
+      <path class="flow" d="M42 31H66m-5-3 5 3-5 3M42 40H93m-5-3 5 3-5 3M42 50H103m-5-3 5 3-5 3M42 60H93m-5-3 5 3-5 3M42 69H66m-5-3 5 3-5 3"/>
+      <path class="accent" d="M42 23Q162 50 42 77"/>
+      <path class="flow" d="M141 50H170m-6-4 6 4-6 4"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./fcondu-Calculo_de_f.html"><div><h3>Cálculo del factor de fricción f</h3><p>Factor de fricción de Darcy y diagrama de Moody.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="fcanal" aria-labelledby="heading-fcanal">
+    <div class="topic-heading">
+      <h2 id="heading-fcanal">Flujo en canales</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="water" d="M12 66H72Q84 66 90 54L97 46Q104 35 115 38T134 37Q144 34 153 37H205V85H12Z"/>
+      <path d="M12 85H205" stroke-width="2.6"/>
+      <path class="faint" d="M15 90l7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5m9 5 7-5"/>
+      <path class="flow" d="M12 66H72Q84 66 90 54L97 46Q104 35 115 38T134 37Q144 34 153 37H205" stroke-width="2"/>
+      <path class="flow" d="M19 75H65m-6-4 6 4-6 4M155 61H180m-6-4 6 4-6 4"/>
+      <path class="accent" d="M130 53C125 43 105 43 102 53S114 66 123 61Q130 57 130 53m-23-4-5 4-2-6"/>
+      <path class="faint" d="M18 65V85m-4-19h8m-8 19h8M196 37V85m-4-48h8m-8 48h8"/>
+      <text x="26" y="58">y₁</text><text x="183" y="31">y₂</text></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./fcanal-Canal_Es-plorer.html"><div><h3>Canal Es-plorer</h3><p>Energía específica, calados alternos y resalto hidráulico.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="lubric" aria-labelledby="heading-lubric">
+    <div class="topic-heading">
+      <h2 id="heading-lubric">Lubricación</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="water" d="M23 26 195 56V78H23Z"/>
+      <path class="solid" d="M23 17 195 47V56L23 26Z"/>
+      <path class="solid" d="M23 78H195V85H23Z"/>
+      <path class="flow" d="M34 65H62m-5-3 5 3-5 3M70 66H98m-5-3 5 3-5 3M112 68H140m-5-3 5 3-5 3M151 68H185m-5-3 5 3-5 3"/>
+      <path class="accent" d="M35 94H112m-6-4 6 4-6 4M57 35V9m-4 6 4-6 4 6M112 44V20m-4 6 4-6 4 6M162 52V33m-4 6 4-6 4 6"/>
+      <path class="faint" d="M9 26V78m-3-46 3-6 3 6m-6 40 3 6 3-6M207 56V78m-3-16 3-6 3 6m-6 10 3 6 3-6"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./lubric-Cuna_lineal.html"><div><h3>Cuña lineal</h3><p>Perfil de velocidad, presión y sustentación.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="topic" id="claero" aria-labelledby="heading-claero">
+    <div class="topic-heading">
+      <h2 id="heading-claero">Aerodinámica y capa límite</h2>
+      <svg class="topic-figure" viewBox="0 0 216 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path class="flow" d="M9 13H29C47 13 48 6 72 6C91 6 94 4 113 4H139C160 4 172 13 207 13
+        M9 28H29C47 28 48 19 72 19C91 19 94 11 113 11H139C160 11 172 28 207 28
+        M9 43H29C47 43 48 32 72 32C91 32 94 18 113 18H139C160 18 172 43 207 43
+        M9 60H29C47 60 48 45 72 45C91 45 94 25 113 25H139C160 25 172 58 207 58"/>
+      <path class="solid" d="M45 70 49 59Q57 53 72 52L97 35Q108 30 134 35L154 49 167 52 174 63V73H45Z"/>
+      <path d="M81 51 102 37H126L146 51ZM118 37V51"/>
+      <circle cx="74" cy="73" r="10" fill="white"/><circle cx="148" cy="73" r="10" fill="white"/>
+      <circle cx="74" cy="73" r="3"/><circle cx="148" cy="73" r="3"/>
+      <path class="faint" d="M12 84H207"/>
+      <path class="flow" d="M179 67C185 62 196 62 202 67C195 72 185 73 179 67Z"/>
+      <path class="flow" d="M16 10l6 3-6 3M16 25l6 3-6 3M16 40l6 3-6 3M16 57l6 3-6 3"/></svg>
+    </div>
+    <div class="grid">
+      <a class="card" href="./claero%20-%202D%20Wind%20Tunnel.html"><div><h3>Un túnel de viento virtual en HTML</h3><p>Simula la aerodinámica (simplificada) de varios objetos 2D</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./claero%20-%20Aerogenerador.html"><div><h3>Aerogenerador</h3><p>Cargas en las palas, empuje, par y potencia.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./claero-Crisis_de_resistencia.html"><div><h3>La crisis de resistencia</h3><p>Separación del flujo y estela en pelotas lisas y rugosas.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./claero-desprendimiento_capa_limite.html"><div><h3>Desprendimiento de capa límite</h3><p>Gradiente adverso de presión en un difusor plano.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./claero-Pelota_de_futbol_3D.html"><div><h3>Aerodinámica de una pelota sin giro</h3><p>Exploración del flujo alrededor de un balón en 3D.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+      <a class="card" href="./claero_capa_limite_al_descubierto.html"><div><h3>Capa límite al descubierto</h3><p>Crecimiento, perfiles de velocidad y espesores característicos.</p></div><span class="card-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="#inicio">Volver arriba ↑</a></div></footer>
 </body>
 </html>

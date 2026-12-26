@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTA: Un túnel de viento virtual en HTML</title>
+<title>GTA: [claero] Un túnel de viento virtual en HTML</title>
+<meta name="gta-section" content="claero">
+<meta name="gta-title" content="Un túnel de viento virtual en HTML">
+<meta name="description" content="Simula la aerodinámica (simplificada) de varios objetos 2D">
 <style>
  
 :root{color-scheme:light;--ink:#17334b;--blue:#087ca0;--muted:#597183;--line:#dce6eb;--bg:#f2f6f8;--drag:#a74d19;--lift:#08765e}
@@ -67,13 +70,109 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 .equations{font-size:clamp(16px,2vw,21px);padding:4px 0;overflow-x:auto}
 .equations math{margin:8px auto}
+.intro{margin:0 0 16px}
+.intro>summary{margin:0;color:var(--ink);font-size:17px;font-weight:650}
+.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:8px;align-items:start}
+.intro-grid p{font-size:14px}
+.intro-grid h3{margin:6px 0 8px}
+.intro-grid ol{font-size:14px;line-height:1.45;color:var(--muted)}
+.intro-grid .suggestions li+li{margin-top:5px}
+@media(max-width:780px){.intro-grid{grid-template-columns:minmax(0,1fr);gap:8px}.intro-grid .suggestions{grid-column:auto}}
+
 @media(max-width:1080px){.side-learning{grid-column:2}}
 @media(max-width:780px){.side-learning{grid-column:1}}
 </style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+</style>
+
 </head>
 <body>
-<header><small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small><h1>GTA: Un túnel de viento virtual en HTML</h1><p>Simulación de la aerodinámica de varios objetos</p><p class="credits">Norberto Fueyo y ChatGPT, EINA, Universidad de Zaragoza</p></header>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [claero] Un túnel de viento virtual en HTML</h1>
+<p class="gta-subtitle">Simula la aerodinámica (simplificada) de varios objetos 2D</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header>
 <main>
+<details class="panel intro" open>
+<summary>Qué puedes hacer con esta GTA</summary>
+<div class="intro-grid">
+  <div>
+    <p>Explora cómo cambia el flujo alrededor de diferentes objetos, elige el método numérico y modifica las condiciones de ensayo. Observa las presiones, las velocidades, la vorticidad y la evolución de las fuerzas. Muchas soluciones son no estacionarias; observa el desprendimiento de vórtices.</p>
+    <p>Estoy resolviendo numéricamente «en vivo» las ecuaciones de Navier–Stokes (para densidad constante y en 2D) en tu dispositivo, y mediante un código escrito en JavaScript en el archivo HTML:</p>
+<div class="equations">
+<math display="block" aria-label="Continuidad: divergencia de la velocidad igual a cero"><mrow><mo>∇</mo><mo>·</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>=</mo><mn>0</mn></mrow></math>
+<math display="block" aria-label="Ecuación de cantidad de movimiento"><mrow><mfrac><mrow><mo>∂</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>(</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>·</mo><mo>∇</mo><mo>)</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>∇</mo><mi>p</mi><mo>+</mo><mi>ν</mi><msup><mo>∇</mo><mn>2</mn></msup><mover accent="true"><mi>u</mi><mo>→</mo></mover></mrow></math>
+</div>
+  </div>
+  <div class="suggestions">
+    <h3>Prevenciones al interpretar los resultados</h3>
+    <ol>
+<li>Puedes elegir entre dos métodos numéricos alternativos, Volúmenes Finitos o Lattice Boltzmann, cada cual con ventajas e inconvenientes.</li>
+<li>Son cálculos complejos… puede llevar un rato, sobre todo en mallas «finas» o dispositivos modestos.</li>
+<li>Los cálculos son «iterativos»; al principio pueden no tener sentido.</li>
+<li>La geometría 2D, la no presencia de suelo, las mallas demasiado «bastas» y la no estacionariedad restan realismo a los valores obtenidos; los resultados son sobre todo cualitativos y para aprender.</li>
+</ol>
+  </div>
+</div>
+</details>
 <section class="panel method-panel" aria-label="Método de cálculo">
 <label for="method">Método de solución</label>
 <select id="method"><option value="lbm">Lattice Boltzmann</option><option value="fv">Volúmenes Finitos</option></select>
@@ -110,6 +209,14 @@ header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 <p>El modo estacionario avanza en el tiempo y se detiene si el campo deja de cambiar apreciablemente durante un <i>t</i><sub>res</sub>.</p></div>
 <p id="meshInfo"></p>
 <p id="reLimit"></p>
+<div id="lbmOutletOptions">
+<label for="lbmOutlet">Condición de salida (LBM)</label>
+<select id="lbmOutlet" aria-describedby="absorberNote">
+  <option value="absorbing" selected>Absorbente (no reflectante aproximada)</option>
+  <option value="fixed">Presión fija (original)</option>
+</select>
+<p id="absorberNote">El último 16 % del túnel es una zona de amortiguación artificial. Analiza la estela antes de esa zona.</p>
+</div>
 <details><summary>Unidades de las fuerzas</summary>
 <label for="speed">Velocidad exterior U∞ (m/s)</label><input type="number" id="speed" min=".01" step="any" value="10">
 <label for="rho">Densidad ρ (kg/m³)</label><input type="number" id="rho" min=".001" step="any" value="1.225">
@@ -118,14 +225,7 @@ header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 <p><button id="defaults" type="button">Restaurar valores por defecto</button></p>
 </aside>
 <div class="stack">
-<section class="panel">
-<h2>0 · ¿Qué hago?</h2>
-<p>Estoy resolviendo numéricamente «en vivo» las ecuaciones de Navier–Stokes (para densidad constante y en 2D) en tu dispositivo, y mediante un código escrito en JavaScript en el archivo HTML:</p>
-<div class="equations">
-<math display="block" aria-label="Continuidad: divergencia de la velocidad igual a cero"><mrow><mo>∇</mo><mo>·</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>=</mo><mn>0</mn></mrow></math>
-<math display="block" aria-label="Ecuación de cantidad de movimiento"><mrow><mfrac><mrow><mo>∂</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>(</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>·</mo><mo>∇</mo><mo>)</mo><mover accent="true"><mi>u</mi><mo>→</mo></mover><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>∇</mo><mi>p</mi><mo>+</mo><mi>ν</mi><msup><mo>∇</mo><mn>2</mn></msup><mover accent="true"><mi>u</mi><mo>→</mo></mover></mrow></math>
-</div>
-</section>
+
 <section class="panel">
 <div class="toolbar"><h2>1 · Campo de flujo</h2>
 <div class="actions">
@@ -134,7 +234,7 @@ header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 <label><input id="showMesh" type="checkbox"> Malla</label>
 </div></div>
 <canvas id="scene" width="960" height="384" role="img" aria-label="Flujo de izquierda a derecha alrededor del objeto seleccionado"></canvas>
-<div class="key"><span id="keyLow"></span><span class="ramp" id="ramp" aria-hidden="true"></span><span id="keyHigh"></span><span id="keyUnits"></span></div>
+<div class="key"><span id="keyLow"></span><span class="ramp" id="ramp" aria-hidden="true"></span><span id="keyHigh"></span><span id="keyUnits"></span><span id="absorberKey" hidden>┊ Inicio de la zona absorbente</span></div>
 <p>El cálculo parte del reposo. Al acelerarse el flujo de entrada, se forma la estela. Según el objeto y el número de Reynolds, el flujo puede estabilizarse o seguir variando, por ejemplo, si se desprenden vórtices periódicamente.</p>
 <p>El contador muestra <i>t</i>/<i>t</i><sub>res</sub>, el tiempo físico simulado expresado en tiempos de residencia. Un tiempo de residencia, <i>t</i><sub>res</sub> = <i>L</i><sub>objeto</sub>/<i>U</i><sub>∞</sub>, es el tiempo necesario para recorrer una longitud del objeto sin girar a la velocidad exterior. El tiempo que tarda el ordenador en calcularlo depende de la malla y del equipo.</p>
 <p>Los promedios de fuerzas y coeficientes empiezan a partir de <i>t</i> = 5 <i>t</i><sub>res</sub> para excluir el arranque. Activa «Malla» para ver cómo se distribuyen las celdas de cada método.</p>
@@ -159,7 +259,7 @@ header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 <p>Fuerza por unidad de envergadura = C × ½ρU∞²L. L es la longitud de referencia del objeto sin girar. La sustentación positiva apunta hacia arriba.</p>
 <details><summary>Modelo y límites de aplicación</summary>
 <div id="lbmModel">
-<p>Lattice Boltzmann isotermo D2Q9 a bajo Mach, con dos tasas de relajación. Usa una malla uniforme, rebote en el objeto y límites transversales periódicos. Estima la presión a partir de pequeñas variaciones de densidad y la fuerza por intercambio de cantidad de movimiento con el contorno.</p>
+<p>Lattice Boltzmann isotermo D2Q9 a bajo Mach, con dos tasas de relajación. Usa una malla uniforme, rebote en el objeto y límites transversales periódicos. Estima la presión a partir de pequeñas variaciones de densidad y la fuerza por intercambio de cantidad de movimiento con el contorno. La salida absorbente combina una condición característica acústica linealizada (suprime la perturbación entrante que se propaga contra el flujo) con amortiguación gradual de las distribuciones hacia el flujo exterior en el último 16 % del dominio. Reduce las reflexiones; no es perfectamente anecoica. La estela en la zona de amortiguación se modifica artificialmente. Puedes seleccionar la presión fija original para comparar.</p>
 </div><div id="fvModel">
 <p>Volúmenes finitos sobre un quadtree 2D equilibrado 2:1. La malla se refina cerca de la geometría y, con menor finura, en la región de la estela. Cada segmento de cara compartido aporta el mismo flujo con signos opuestos a sus dos celdas.</p>
 <p>El esquema segregado predice la velocidad con reconstrucción lineal limitada en las caras para la convección y difusión explícita. Una proyección de presión corrige los flujos para satisfacer la continuidad. La frontera inmersa usa penalización volumétrica de Brinkman según la fracción sólida de cada celda. La reacción al término de penalización da una estimación de la fuerza total. La entrada acelera desde reposo, la salida fija la presión y los límites superior e inferior imponen deslizamiento sin penetración.</p>
@@ -169,18 +269,9 @@ header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 </section>
 </div>
 <div class="stack side-learning">
-<section class="panel suggestions">
-<h2>3 · Prevenciones</h2>
-<ol>
-<li>Puedes elegir entre dos métodos numéricos alternativos, Volúmenes Finitos o Lattice Boltzmann, cada cual con ventajas e inconvenientes.</li>
-<li>Son cálculos complejos… puede llevar un rato, sobre todo en mallas «finas» o dispositivos modestos.</li>
-<li>Los cálculos son «iterativos»; al principio pueden no tener sentido.</li>
-<li>Muchas soluciones son no estacionarias; observa el desprendimiento de vórtices.</li>
-<li>La geometría 2D, la no presencia de suelo, las mallas demasiado «bastas» y la no estacionariedad restan realismo a los valores obtenidos; los resultados son sobre todo cualitativos y para aprender.</li>
-</ol>
-</section>
+
 <aside class="panel suggestions">
-<h2>Explora y aprende</h2>
+<h2>3 · Explora y aprende</h2>
 <ol>
 <li><strong>Busca una calle de vórtices con Volúmenes Finitos.</strong> Elige el cilindro, Re = 250, malla media o fina y el modo temporal. Selecciona vorticidad y deja avanzar el flujo hasta unos 20–30 <i>t</i><sub>res</sub>. Busca remolinos alternos y oscilaciones de sustentación. Compara con Re = 40.</li>
 <li><strong>Compara dos coches.</strong> Mantén Re, escala y ángulo fijos. Compara la anchura de la estela y el arrastre medio de ambos.</li>
@@ -196,11 +287,12 @@ header .credits{font-size:14px;margin:8px 0 0;font-style:italic}
 'use strict';
 const $ = id => document.getElementById(id);
 const LATTICE_SPEED=.045;
+const LBM_SPONGE_FRACTION=.16;
 const latticeWidths=[320,480,640,960,1280];
 const defaultsByMethod={lbm:1,fv:2};
 const resolutions={...defaultsByMethod};
 let NX, NY, activeMethod, worker, displayScale;
-const defaults = {re:160, angle:0, size:100, runMode:'transient', speed:10, rho:1.225, field:'vorticity'};
+const defaults = {re:160, angle:0, size:100, runMode:'transient', speed:10, rho:1.225, field:'vorticity', lbmOutlet:'absorbing'};
 const format = (v, digits=2) => v.toLocaleString('es-ES',{minimumFractionDigits:digits, maximumFractionDigits:digits});
 let LENGTH, stepsPerResidence, averageStartStep, batchSize, bodyScale;
 let mesh, owner, steadySteps;
@@ -621,11 +713,26 @@ function latticeSolver() {
   const ey = [0,0,1,0,-1,1,1,-1,-1];
   const opposite = [0,3,4,1,2,7,8,5,6];
   const weights = [4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36];
+  const cs = Math.sqrt(1/3); // Isothermal D2Q9 lattice sound speed.
   let nx, ny, speed, length, solid, a, b, links, iter, rate, oddRate, generation;
+  let absorbing, damping, farEquilibrium, spongeStart;
 
   function initialize(config) {
     ({nx, ny, speed, length, solid, generation} = config);
     iter = 0;
+    absorbing=config.outletMode!=='fixed';
+    const width=Math.min(nx-2,Math.max(16,Math.round(nx*(config.spongeFraction ?? .16))));
+    spongeStart=nx-width;
+    damping=new Float32Array(nx);
+    farEquilibrium=new Float64Array(9);
+    if(absorbing) {
+      // Smooth quadratic ramp. The integrated acoustic attenuation is nearly
+      // independent of resolution in lattice units; no damping in the test section.
+      for(let x=spongeStart;x<nx;x++) {
+        const xi=(x-spongeStart)/Math.max(1,width-1);
+        damping[x]=1-Math.exp(-12*cs*xi*xi/width);
+      }
+    }
     const tau = .5 + 3 * speed * length / config.re;
     rate = 1/tau;
     oddRate = 1/(.5 + (3/16)/(tau-.5));
@@ -652,6 +759,13 @@ function latticeSolver() {
       const start = Math.min(1,iter*speed/(.2*nx));
       const inlet = speed*start*start*(3-2*start);
       const transverse = inlet*.007*Math.sin(Math.PI*start);
+      if(absorbing) {
+        const term=1-1.5*inlet*inlet;
+        for(let d=0;d<9;d++){
+          const dot=ex[d]*inlet;
+          farEquilibrium[d]=weights[d]*(term+3*dot+4.5*dot*dot);
+        }
+      }
       for (let i=0; i<solid.length; i++) {
         if (solid[i]) continue;
         const j = 9*i;
@@ -659,13 +773,15 @@ function latticeSolver() {
         const vx = (a[j+1]-a[j+3]+a[j+5]-a[j+6]-a[j+7]+a[j+8])/r;
         const vy = (a[j+2]-a[j+4]+a[j+5]+a[j+6]-a[j+7]-a[j+8])/r;
         const speedTerm = 1-1.5*(vx*vx+vy*vy);
+        const sigma=absorbing?damping[i%nx]:0;
         for (let d=0; d<9; d++) {
           const target = links[j+d];
           if (target === -2) continue;
           const dot = ex[d]*vx+ey[d]*vy;
           const f = a[j+d], reverse = a[j+opposite[d]];
-          const value = f - rate*(.5*(f+reverse)-weights[d]*r*(speedTerm+4.5*dot*dot))
+          let value = f - rate*(.5*(f+reverse)-weights[d]*r*(speedTerm+4.5*dot*dot))
                           - oddRate*(.5*(f-reverse)-weights[d]*r*3*dot);
+          if(sigma>0)value+=(farEquilibrium[d]-value)*sigma;
           if (target >= 0) b[target] = value;
           else {
             b[j+opposite[d]] = value;
@@ -683,9 +799,23 @@ function latticeSolver() {
         b[row+5] = b[row+7]+wall+r*(inlet/6+transverse/2);
         b[row+8] = b[row+6]-wall+r*(inlet/6-transverse/2);
         const outlet = row+9*(nx-1);
-        const outletMomentum = b[outlet]+b[outlet+2]+b[outlet+4]
-          + 2*(b[outlet+1]+b[outlet+5]+b[outlet+8])-1;
-        const outletSide = .5*(b[outlet+4]-b[outlet+2]);
+        // Known streamed populations determine S=rho*(1+u_x).
+        const S = b[outlet]+b[outlet+2]+b[outlet+4]+2*(b[outlet+1]+b[outlet+5]+b[outlet+8]);
+        let outletDensity=1, outletVy=0;
+        if(absorbing) {
+          // Linearized incoming acoustic invariant at a subsonic right outlet:
+          // u_x-c_s*(rho-rho_inf)=U_inf, with rho_inf=1.
+          // Combine it with S=rho*(1+u_x); the positive quadratic root
+          // avoids over-specifying velocity and density in Zou–He reconstruction.
+          const k=1+inlet-cs;
+          outletDensity=2*S/(k+Math.sqrt(k*k+4*cs*S));
+          // Transverse velocity is advected out, not forced to zero at the last column.
+          const j=outlet-9;
+          const ri=b[j]+b[j+1]+b[j+2]+b[j+3]+b[j+4]+b[j+5]+b[j+6]+b[j+7]+b[j+8];
+          outletVy=(b[j+2]-b[j+4]+b[j+5]+b[j+6]-b[j+7]-b[j+8])/ri;
+        }
+        const outletMomentum=S-outletDensity;
+        const outletSide=.5*(b[outlet+4]-b[outlet+2])+.5*outletDensity*outletVy;
         b[outlet+3] = b[outlet+1]-2*outletMomentum/3;
         b[outlet+6] = b[outlet+8]+outletSide-outletMomentum/6;
         b[outlet+7] = b[outlet+5]-outletSide-outletMomentum/6;
@@ -711,7 +841,7 @@ function latticeSolver() {
     const reference=p[Math.floor(ny/2)*nx+3];
     for (let i=0; i<p.length; i++) p[i]-=reference;
     const scale = count*.5*speed*speed*length;
-    postMessage({generation, ux, uy, p, densityError, cells:solid.length,
+    postMessage({generation, ux, uy, p, densityError, cells:solid.length, spongeStart:absorbing?spongeStart:null,
       iteration:iter, count, cd:count ? fx/scale : 0, cl:count ? -fy/scale : 0}, [ux.buffer,uy.buffer,p.buffer]);
   }
 
@@ -741,6 +871,7 @@ function switchMethod() {
   const fv=activeMethod==='fv';
   $('resolution').value=resolutions[activeMethod];
   $('steadyOptions').hidden=!fv;
+  $('lbmOutletOptions').hidden=fv;
   $('lbmModel').hidden=fv;
   $('fvModel').hidden=!fv;
   $('methodSummary').textContent=fv
@@ -773,6 +904,7 @@ function restart() {
   const angle = +$('angle').value;
   const fv=activeMethod==='fv';
   const refinement=+$('resolution').value;
+  $('absorberNote').hidden=fv||$('lbmOutlet').value!=='absorbing';
   resolutions[activeMethod]=refinement;
   bodyScale=+$('size').value/100;
   NX=fv ? 1280 : latticeWidths[refinement-1];
@@ -813,7 +945,8 @@ function restart() {
   drawFlow();
   drawHistory();
   const options={kind:'reset',generation,nx:NX,ny:NY,length:LENGTH,re};
-  worker.postMessage(fv ? {...options,h,dt,mask,cx,cy:NY/2} : {...options,speed:LATTICE_SPEED,solid:mask});
+  worker.postMessage(fv ? {...options,h,dt,mask,cx,cy:NY/2} : {...options,speed:LATTICE_SPEED,solid:mask,
+    outletMode:$('lbmOutlet').value,spongeFraction:LBM_SPONGE_FRACTION});
 }
 function receiveFrame({data}) {
   if (data.generation !== generation) return;
@@ -908,6 +1041,7 @@ for (const id of ['re','angle','size']) {
 }
 $('resolution').oninput = updateLabels;
 $('resolution').onchange = restart;
+$('lbmOutlet').onchange = restart;
 for (const id of ['speed','rho']) $(id).oninput = updateForces;
 $('defaults').onclick = () => {
   for (const [id,value] of Object.entries(defaults)) $(id).value = value;
@@ -1002,6 +1136,17 @@ function drawFlow() {
     scene.stroke();
   }
   if (current && $('streams').checked) drawStreamlines();
+  const absorber=activeMethod==='lbm'&&$('lbmOutlet').value==='absorbing';
+  $('absorberKey').hidden=!absorber;
+  if(absorber){
+    const x=(current?.spongeStart ?? (NX-Math.max(16,Math.round(NX*LBM_SPONGE_FRACTION))))*displayScale;
+    scene.save();
+    scene.strokeStyle='rgba(232,246,244,.82)';
+    scene.lineWidth=1.25;
+    scene.setLineDash([6,5]);
+    scene.beginPath();scene.moveTo(x,0);scene.lineTo(x,384);scene.stroke();
+    scene.restore();
+  }
   scene.fillStyle='#e0ede9';
   scene.font='16px system-ui';
   scene.fillText('U∞ →',14,24);

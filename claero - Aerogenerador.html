@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[claero] GTA: Aerogenerador</title>
+<meta name="gta-section" content="claero">
+<title>GTA: [claero] Aerogenerador</title>
 <style>
 :root{--ink:#173144;--muted:#526b79;--line:#cbdbe3;--teal:#14766e;--blue:#2364a5;--amber:#985407;--wash:#edf3f6;--paper:#fff}
 *{box-sizing:border-box}
@@ -36,14 +37,88 @@ footer{margin-top:16px}
 @media(max-width:940px){.layout{grid-template-columns:minmax(195px,240px) minmax(0,1fr)}.suggestions{grid-column:2;position:static}}
 @media(max-width:640px){.layout{grid-template-columns:1fr}.sticky{position:static}.suggestions{grid-column:1}.metric{padding:7px}}
 </style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+.suggestions{border-top-color:var(--gta-blue)}
+.control output{color:var(--gta-blue)}
+.intro{color:var(--gta-muted);font-size:15px;line-height:1.55;padding:14px 17px;margin:0 0 14px}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{margin:8px 0 0;max-width:none}
+</style>
+
 </head>
 <body>
-<main>
-<header>
-  <div class="tag">FLUIDOS! · MECÁNICA DE FLUIDOS</div>
-  <h1>[claero] GTA: Aerogenerador</h1>
-  <p class="sub">De las cargas en la pala al empuje, el par y la potencia del rotor</p>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [claero] Aerogenerador</h1>
+<p class="sub gta-subtitle">De las cargas en la pala al empuje, el par y la potencia del rotor</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
 </header>
+<main>
+<details class="panel intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Esta GTA simula un aerogenerador de eje horizontal y tres palas de 26 m de radio: su rotor tiene 52 m de diámetro y barre un área de unos 2124 m². Las palas tienen perfiles NACA 4415, con cuerda variable (de unos 2,11 m a 0,53 m en el tramo modelado) y alabeo geométrico. Se desprecia la contribución de los primeros 2 m de cada pala, próximos al eje.</p>
+  <p>El aerogenerador opera con velocidades de viento entre 4 m/s (arranque) y 25 m/s (corte), y velocidades de giro entre 14 y 30 rpm. Su punto nominal es 15 m/s de viento y 26 rpm. En estas condiciones, con pitch de pala nulo y densidad del aire de 1,225 kg/m³, el modelo estima una potencia mecánica en el eje de aproximadamente 1,20 MW. No se trata de una potencia eléctrica nominal especificada por un fabricante.</p>
+  <p>Varía la velocidad del viento, la velocidad de giro y el pitch de pala para explorar cómo cambian el empuje axial, el par y la potencia. Recorre las secciones de la pala y observa cómo las fuerzas de sustentación y arrastre sobre cada perfil contribuyen a las cargas axiales y tangenciales, y cómo se integran estas últimas para calcular el par. Compara los resultados al cambiar la discretización. El modelo es simplificado: no tiene en cuenta la inducción ni la interacción entre las palas.</p>
+</details>
 <div class="layout">
   <aside class="panel sticky" aria-labelledby="inputsTitle">
     <h2 id="inputsTitle">Condiciones de operación</h2>
@@ -55,7 +130,7 @@ footer{margin-top:16px}
       <label for="dr">Anchura nominal de sección Δr</label>
       <select id="dr"><option value="2">2 m</option><option value="1" selected>1 m</option><option value="0.5">0,5 m</option><option value="0.25">0,25 m</option></select>
     </details>
-    <p class="small">Tres palas de radio 26 m. Se integran los tramos de 2 a 26 m. Intervalo de la práctica de 4 a 25 m/s y de 14 a 30 rpm.</p>
+    <p class="small">Tres palas de radio 26 m. Se integran los tramos de 2 a 26 m. Intervalos de operación: de 4 a 25 m/s y de 14 a 30 rpm.</p>
   </aside>
   <div class="work">
     <section class="panel" aria-labelledby="totalsTitle">
@@ -98,8 +173,8 @@ footer{margin-top:16px}
     </section>
     <section class="panel">
       <details style="margin:0">
-        <summary>Modelo de la práctica y convenciones</summary>
-        <p class="small">Modelo de elementos de pala con viento axial uniforme. Se usan la cuerda c(r), el alabeo ψ(r) y las correlaciones NACA 4415 de la práctica 6. Se toma r en metros en ambas leyes geométricas y ψ en grados. El pitch total es γ = ψ + φ. Para el caso inicial se elige φ = 0°.</p>
+        <summary>Modelo aerodinámico y convenciones</summary>
+        <p class="small">Modelo de elementos de pala con viento axial uniforme. Se usan la cuerda c(r), el alabeo ψ(r) y las correlaciones simplificadas del perfil NACA 4415. Se toma r en metros en ambas leyes geométricas y ψ en grados. El pitch total es γ = ψ + φ. Para el caso inicial se elige φ = 0°.</p>
         <p class="small">w = √(V² + (Ωr)²), β = atan2(V, Ωr), α = β − γ, Re = ρwc/μ. Los coeficientes se evalúan con α en grados y las proyecciones con β en radianes.</p>
         <p class="small">D′ = ½ρw²c C<sub>D</sub> y L′ = ½ρw²c C<sub>L</sub>. Se proyectan en f<sub>x</sub> = D′ sen β + L′ cos β y f<sub>θ</sub> = L′ sen β − D′ cos β. Se integran f<sub>x</sub> y r f<sub>θ</sub> por el método del punto medio y se calcula P = M<sub>x</sub>Ω. El rotor suma las tres contribuciones axiales y los tres pares. La potencia negativa indica que el rotor consume potencia mecánica para mantener el giro impuesto.</p>
         <p class="small">C<sub>P</sub> = P<sub>rotor</sub>/(½ρV³πR²). El modelo omite la inducción, la estela y las interacciones entre palas, por lo que C<sub>P</sub> puede salir del intervalo físicamente alcanzable. La potencia es mecánica en el eje.</p>
@@ -116,7 +191,7 @@ footer{margin-top:16px}
     </ol>
   </aside>
 </div>
-<footer>Norberto Fueyo, EINA, Universidad de Zaragoza<br>Basada en la práctica 6 de Norberto Fueyo y Carlos Montañés.</footer>
+<footer>Modelo aerodinámico: Norberto Fueyo y Carlos Montañés.</footer>
 </main>
 <script>
 'use strict';

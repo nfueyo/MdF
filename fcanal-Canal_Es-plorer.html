@@ -3,16 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fcanal - Canal Es-plorer</title>
+<title>GTA: [fcanal] Canal Es-plorer</title>
+<meta name="gta-section" content="fcanal">
 <style>
 :root{--ink:#173144;--muted:#526b79;--line:#cbdbe3;--blue:#2364a5;--teal:#14766e;--water:#68b8d0;--amber:#e5a23b;--red:#bd5847;--paper:#fff;--wash:#edf3f6}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px system-ui,-apple-system,sans-serif}main{max-width:1420px;margin:auto;padding:clamp(14px,2.5vw,34px)}header{margin-bottom:20px}.tag{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.13em}h1{font-size:clamp(29px,4vw,46px);line-height:1.08;margin:5px 0 8px;letter-spacing:-.03em}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}p{line-height:1.5;margin:8px 0}.sub{color:var(--muted);max-width:850px}.layout{display:grid;grid-template-columns:minmax(250px,310px) minmax(0,1fr);gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #18384a08}.controls{position:sticky;top:12px}label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}input,button{font:inherit;color:inherit}input[type=number]{width:100%;padding:9px 10px;border:1px solid #9ab0bd;border-radius:8px;background:#f8fbfc}input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.button{border:0;border-radius:9px;padding:10px 12px;background:var(--teal);color:white;font-weight:750;cursor:pointer;width:100%;margin-top:12px}.button.secondary{background:#e6f0f2;color:#174c59}.button:focus-visible,input:focus-visible{outline:3px solid #efbd68;outline-offset:2px}.small,small{font-size:12px;color:var(--muted)}.rule{border:0;border-top:1px solid var(--line);margin:16px 0}.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:14px}.chart-wrap{overflow:auto}.chart{width:100%;min-width:520px;height:auto;display:block;touch-action:none;cursor:crosshair}.chart text,.schematic text{font-family:system-ui,sans-serif;fill:#2b4655}.chart .axis{stroke:#365363;stroke-width:1.5}.chart .grid{stroke:#dce5e9;stroke-width:1}.chart .curve{fill:none;stroke:#287b75;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.chart .minline{stroke:#b98427;stroke-dasharray:5 5;stroke-width:1.5}.chart .guide{stroke:#557686;stroke-dasharray:4 4}.chart .contrib{stroke:#d58a24;stroke-width:4;stroke-linecap:round}.chart .point{fill:#c44e3e;stroke:white;stroke-width:3}.chart .branchLabel{font-size:13px;font-weight:750;fill:#315b79}.schematic{width:100%;height:auto;display:block;background:#f7fafb;border-radius:10px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:13px 0}.metric{padding:9px 10px;border-radius:9px;background:#eff6f4;font-size:12px;color:#48636b}.metric strong{display:block;color:var(--ink);font-size:19px;margin-top:2px;white-space:nowrap}.readout{padding:10px 12px;background:#f5f8fa;border-radius:9px;font-size:14px}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:18px;height:4px;border-radius:2px;background:var(--teal)}.swatch.gold{background:var(--amber)}.swatch.red{background:var(--red);height:10px;width:10px;border-radius:50%}.mode{display:flex;gap:8px;margin:0 0 13px}.mode button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}.mode button[aria-pressed=true]{background:#174f60;color:white;border-color:#174f60}.jumpbox{display:none;margin-top:14px;border-left:4px solid var(--amber);padding:10px 13px;background:#fff8ec;border-radius:0 9px 9px 0}.jumpbox.active{display:block}.equation{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:#f4f7f8;padding:9px;border-radius:7px;overflow-wrap:anywhere}.callout{border-left:4px solid var(--blue);padding:10px 13px;background:#f0f6fb;border-radius:0 9px 9px 0;font-size:14px}.foot{margin-top:14px}details{margin-top:14px}summary{cursor:pointer;font-weight:700}.err{color:#a82f25;font-size:13px;min-height:18px}@media(max-width:950px){.layout{grid-template-columns:1fr}.controls{position:static}.stage{grid-template-columns:1fr 1fr}}@media(max-width:700px){.stage{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}main{padding:12px}}
 .chart .bisector{stroke:#879aa4;stroke-width:1.5;stroke-dasharray:5 5}.chart .pressure{stroke:#2b78ad;stroke-width:5;stroke-linecap:round}.chart .kinetic{stroke:#df922b;stroke-width:5;stroke-linecap:round}.chart .branchLabel,.chart .diagonalLabel{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.author-footer{margin-top:16px;text-align:left;font-size:12px;line-height:1.45;color:#526b79}
 </style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+.mode button{border-color:var(--gta-edge);background-color:var(--gta-control);border-radius:7px;color:var(--gta-ink)}
+.mode button[aria-pressed="true"]{background-color:#d6eff4;color:#07536c;border-color:#3999ae}
+
+.intro{margin:0 0 16px;padding:14px 17px;color:var(--gta-muted)}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{font-size:15px;line-height:1.55;margin:8px 0 0}
+</style>
+
 </head>
 <body>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [fcanal] Canal Es-plorer</h1>
+<p class="sub gta-subtitle">Explora cómo se reparte la energía específica entre calado y energía cinética, y por qué un mismo valor de <i>E</i><sub>s</sub> puede corresponder a dos estados de flujo.</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header>
 <main>
-<header><div class="tag">MECÁNICA DE FLUIDOS · FLUJO EN CANALES</div><h1>fcanal - Canal Es-plorer</h1><p class="sub">Explora cómo se reparte la energía específica entre calado y energía cinética, y por qué un mismo valor de <i>E</i><sub>s</sub> puede corresponder a dos estados de flujo.</p></header>
+<details class="panel intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Explora cómo varían la energía específica, la velocidad y el número de Froude en un canal rectangular. Elige el caudal y la anchura del canal y modifica el calado. Observa cómo la energía específica se reparte entre el calado y la energía cinética, e identifica el calado crítico, que separa los regímenes supercrítico y subcrítico.</p>
+  <p>Compara los dos calados <b>alternos</b>, que tienen la misma energía específica, con los dos calados <b>conjugados</b> de un resalto hidráulico. Estos últimos se relacionan por la conservación de la cantidad de movimiento y no de la energía específica: el resalto disipa energía al pasar de flujo supercrítico a subcrítico. Usa los dos modos de exploración y comprueba la diferencia.</p>
+</details>
+
 <div class="layout">
 <aside class="panel controls">
  <h2>Canal rectangular</h2><p class="small">Caudal y anchura constantes. Cambia los datos o arrastra el punto por la curva.</p>
@@ -42,7 +122,7 @@
  <details><summary>Cómo leer el diagrama y ecuaciones</summary><p>En la gráfica se representa el calado <i>y</i> frente a la energía específica <i>E</i><sub>s</sub>. La separación horizontal desde el eje hasta el punto equivale a <i>E</i><sub>s</sub>; se descompone en el calado <i>y</i> (presión motriz, referida al fondo) y la carga cinética <i>V</i><sup>2</sup>/(2<i>g</i>). Al mover el punto, la geometría del canal y la velocidad cambian con continuidad.</p><p>El mínimo de la curva corresponde al calado crítico: <i>Fr</i>=1 y <i>E</i><sub>s,min</sub>=3<i>y</i><sub>c</sub>/2. Para el mismo <i>Q</i>, <i>b</i> y <i>E</i><sub>s</sub>, los dos calados posibles a ambos lados de <i>y</i><sub>c</sub> se llaman calados alternos. El calado crítico separa flujo supercrítico (<i>Fr</i>&gt;1) y subcrítico (<i>Fr</i>&lt;1).</p><p>En un canal rectangular, el resalto relaciona calados conjugados mediante conservación de cantidad de movimiento por unidad de anchura: <i>y</i><sub>2</sub>/<i>y</i><sub>1</sub> = [√(1+8<i>Fr</i><sub>1</sub><sup>2</sup>)−1]/2. La pérdida de energía específica es Δ<i>E</i><sub>s</sub>=(<i>y</i><sub>2</sub>−<i>y</i><sub>1</sub>)³/(4<i>y</i><sub>1</sub><i>y</i><sub>2</sub>). Es una idealización de un resalto en canal horizontal, sin efectos de rozamiento fuera de la zona del resalto.</p></details>
 </section>
 </div>
-<footer class="author-footer">Norberto Fueyo<br>Área de Mecánica de Fluidos, Universidad de Zaragoza</footer>
+
 </main>
 <script>
 (()=>{'use strict';

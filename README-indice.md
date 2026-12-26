@@ -1,61 +1,88 @@
-# Índice automático para MdF
+# Great Tiny Apps · Fluidos!
 
-Paquete para https://nfueyo.github.io/MdF/. Python 3.9 o posterior, sin librerías externas. No necesitas instalar Python para usar la automatización de GitHub.
+Índice de aplicaciones de Mecánica de Fluidos para https://nfueyo.github.io/MdF/.
+El sitio es estático y puede abrirse localmente con el navegador, sin servidor ni librerías externas.
 
-## Instalación (una sola vez)
+## Actualizar el landing page
 
-1. Descomprime el ZIP y copia su contenido **en la raíz del repositorio `nfueyo/MdF`**, junto a los HTML actuales. Incluye la carpeta oculta `.github`. No subas el ZIP ni la carpeta que lo contiene. Conserva tus recursos existentes. Si ya existe un `index.html`, guarda una copia fuera del repositorio antes de sustituirlo.
-2. Deben quedar estos archivos:
-   ```text
-   index.html
-   README-indice.md
-   tools/mdf-index/generate.py
-   tools/mdf-index/template.html
-   .github/workflows/mdf-pages.yml
-   ```
-3. En GitHub abre **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions**. Si otro workflow publica este mismo sitio, desactívalo para evitar que dos despliegues compitan. Este paquete publica desde la raíz de la rama predeterminada; no requiere una rama `gh-pages` ni una carpeta `docs`.
-4. Confirma los archivos y haz push a la rama predeterminada. Si usas Git local, desde la raíz:
-   ```sh
-   git add index.html README-indice.md tools/mdf-index .github/workflows/mdf-pages.yml
-   git commit -m "Añadir índice visual automático"
-   git push
-   ```
-5. En **Actions → Índice docente y GitHub Pages**, espera a que `build` y `deploy` terminen en verde. Abre https://nfueyo.github.io/MdF/. Si instalaste los archivos antes de cambiar el ajuste de Pages, utiliza **Run workflow** en esa misma pantalla.
-
-## Uso diario
-
-Añade, elimina o renombra HTML, HTM o PDF y haz push a la rama predeterminada. Cada push vuelve a examinar el contenido y publica el sitio completo con el índice actualizado. Los cambios en otras ramas no se publican. También puedes lanzar el workflow manualmente desde la rama predeterminada.
-
-El índice se genera en cada despliegue: la automatización **no hace commits ni modifica la copia de `index.html` guardada en Git**. La versión publicada siempre usa el resultado nuevo. Para actualizar también tu copia local, ejecuta desde la raíz:
+Desde la raíz del repositorio:
 
 ```sh
 python3 tools/mdf-index/generate.py
 ```
 
-Después puedes confirmar `index.html` si quieres conservar esa instantánea en Git. El script también admite `--root /ruta/al/repositorio`.
+Se necesita Python 3.9 o posterior. El script crea o actualiza `index.html`.
+También se puede usar `python3 generate.py` desde la carpeta que contiene las GTAs.
+Ambos admiten `--root /ruta/al/repositorio`.
 
-## Qué aparece
+Si GitHub Pages se publica mediante el workflow de índice automático, este
+debe ejecutar `tools/mdf-index/generate.py` antes de desplegar.
+**Sube tanto el índice generado como el generador y su plantilla** para que
+la publicación automática no restaure el diseño anterior. Si Pages publica
+directamente desde una rama, es suficiente subir el índice actualizado junto
+con las aplicaciones y conservar los scripts para regenerarlo localmente.
 
-- HTML/HTM: tarjetas verdes «App HTML».
-- PDF: tarjetas de documento en naranja.
-- Carpetas con recursos: tarjetas azules que saltan a su sección dentro del índice. Se muestran rutas completas para distinguir carpetas con el mismo nombre. No se depende del listado de directorios de GitHub Pages.
-- Títulos derivados del nombre del archivo: guiones y guiones bajos se convierten en espacios; se mantienen siglas y números. `cinema-` se presenta como «Cinemática» y `festat-` como «Estática de fluidos». No se añaden acentos por adivinación.
-- Enlaces relativos, con codificación de espacios, acentos y caracteres especiales. Sin fuentes, scripts ni servicios externos.
+Los archivos `generate.py` y `template.html` de la raíz, las copias de
+`mdf-index/` y las de `tools/mdf-index/` contienen el mismo generador y
+plantilla por compatibilidad con las distintas ubicaciones previas.
+No se debe editar a mano el índice generado; los siguientes cambios lo
+reemplazarán.
 
-Se omiten `index.html`/`index.htm` (también los de subcarpetas), `404.html`, archivos ocultos, README, código, configuraciones y formatos distintos de HTML/HTM/PDF. También se omiten recursos dentro de carpetas auxiliares como `.git`, `.github`, `tools`, `scripts`, `assets`, `static`, `images`, `img`, `css`, `js`, `node_modules`, `vendor`, `venv`, `tests`, `dist`, `build`, `work` y `outputs`. Las carpetas vacías no aparecen. No se siguen enlaces simbólicos.
+## Añadir o editar una GTA
 
-Los recursos auxiliares habituales (CSS, JavaScript, imágenes, datos) siguen publicándose para que funcionen las aplicaciones, aunque no tengan tarjetas. El workflow excluye del despliegue herramientas, configuraciones y carpetas de desarrollo; no almacenes allí archivos que una aplicación necesite servir. El sitio es estático, sin procesamiento Jekyll. Si añades una aplicación con entrada `index.html` en una carpeta, renómbrala (por ejemplo, `app.html`) para que tenga tarjeta o modifica `EXCLUDED_FILES` en el generador.
+La sección se puede especificar en el título o encabezado de la aplicación
+con la etiqueta entre corchetes, por ejemplo:
+
+```html
+<title>[unidir] GTA: Flujo entre dos placas</title>
+```
+
+También se puede usar un metadato explícito (tiene prioridad):
+
+```html
+<meta name="gta-section" content="unidir">
+<meta name="gta-title" content="Flujo entre dos placas">
+<meta name="description" content="Explora los perfiles de Couette y Poiseuille.">
+```
+
+Se admite la variable JavaScript `cardName` para especificar el título de
+tarjeta. Una etiqueta en ella, en el título, en el primer h1 o en el nombre
+del archivo también se reconoce. En ausencia de etiqueta, se usa el prefijo
+del nombre del archivo. Si no se reconoce ninguna sección, el generador
+emite un aviso y muestra la GTA en Introducción, para no perderla del índice.
+
+| Etiqueta | Sección |
+|---|---|
+| `[introd]` | Introducción |
+| `[cinema]` | Cinemática |
+| `[festat]` | Fuerzas y fluidostática |
+| `[ecufun]` | Ecuaciones fundamentales |
+| `[fideal]` | Flujo ideal |
+| `[anadim]` | Análisis dimensional |
+| `[unidir]` | Flujo unidireccional |
+| `[fcondu]` | Flujo en conductos |
+| `[fcanal]` | Flujo en canales |
+| `[instal]` | Instalaciones de fluidos |
+| `[lubric]` | Lubricación |
+| `[Claero]` | Aerodinámica y capa límite |
+
+Las etiquetas no distinguen mayúsculas de minúsculas.
+Solo se muestran las secciones con aplicaciones.
+
+Los títulos y descripciones de las aplicaciones actuales se han normalizado
+en el diccionario `APP_INFO`. Una nueva aplicación puede proporcionar
+`cardName`/ `gta-title` y su descripción como metadato, sin editar ese
+diccionario.
+
+Se omiten archivos auxiliares (como `index.html`, `template.html` y las
+copias en `original/`, `tools/` y `mdf-index/`), enlaces simbólicos y
+formatos distintos de HTML/HTM. Si están presentes las dos versiones de
+Canal Es-plorer, el índice muestra la versión revisada
+`fcanal-Canal_Es-plorer.html`; no elimina el archivo anterior.
 
 ## Personalización
 
-Edita `TITLE`, `PREFIXES`, `EXCLUDED_DIRS` o `EXCLUDED_FILES` en `tools/mdf-index/generate.py`. Para cambiar colores, textos o columnas, edita `tools/mdf-index/template.html`. No edites a mano el índice generado: la siguiente ejecución lo reemplaza.
-
-## Índice incluido y comprobaciones
-
-El `index.html` incluido es una instantánea generada con los cuatro nombres de aplicaciones presentes en el repositorio público el 18 de septiembre de 2026. No se incluyen copias de esas aplicaciones; sus enlaces funcionan al colocar el paquete junto a los archivos originales. Al generar dentro de una carpeta sin recursos, se muestra un estado vacío, sin enlaces ficticios.
-
-Se han comprobado generación determinista, altas/bajas/renombrados, carpetas, PDF, exclusiones, escape HTML y enlaces con espacios/acentos. El despliegue remoto se ejecutará después de instalar el paquete y activar Pages; no se ha modificado tu repositorio.
-
-Si falla el despliegue, comprueba Source = GitHub Actions, que Actions esté habilitado y que el entorno `github-pages` permita desplegar desde la rama predeterminada. Si una tarjeta abre un 404, verifica el nombre exacto (incluidas mayúsculas) y que el archivo esté confirmado en Git.
-
-Referencia oficial: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- `template.html`: cabecera, tipografía, colores y diseño adaptable.
+- `generate.py`: secciones y orden docente, dibujos vectoriales, clasificación
+  y metadatos de las tarjetas.
+- `index.html`: resultado listo para publicar, con los dibujos integrados.

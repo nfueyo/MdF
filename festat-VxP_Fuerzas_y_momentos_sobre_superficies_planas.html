@@ -1,33 +1,383 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cinema - VxP Fuerzas y momentos sobre superficies planas</title><style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#173349;background:#f2f6f9}*{box-sizing:border-box}body{margin:0;padding:30px clamp(16px,3vw,48px)}header{max-width:1400px;margin:auto}small.eyebrow{color:#287a9a;font-weight:750;letter-spacing:2px}h1{font-size:clamp(24px,3vw,38px);letter-spacing:-1.2px;margin:10px 0}header p{color:#536c7e;max-width:950px;line-height:1.6;margin:10px 0 20px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:white;border:1px solid #dce5ec;border-radius:14px;padding:14px 18px;margin:22px 0}button{font:inherit;font-weight:650;border:1px solid #c6d8e3;background:#fff;color:#285773;border-radius:8px;padding:10px 16px;cursor:pointer}button.active{background:#176e96;color:white;border-color:#176e96}button:focus-visible,input:focus-visible{outline:3px solid #ecae47;outline-offset:3px}.hint{margin-left:auto;font-size:13px;color:#61798a}.scenes{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:16px;min-width:880px}.scroll{overflow-x:auto;padding-bottom:6px}article{background:#fff;border:1px solid #dce5ec;border-radius:16px;overflow:hidden}article h2{font-size:19px;margin:20px 20px 4px}article .sub{font-size:13px;color:#60788a;margin:0 20px}canvas{width:100%;height:440px;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.cardfoot{padding:15px 20px;border-top:1px solid #e5edf2;font-size:13px;color:#536c7e;line-height:1.6;min-height:78px}.legend{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0;font-size:13px;color:#506b7d}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.explain{background:#e5f1f7;border:1px solid #cce1ed;border-radius:14px;padding:20px 24px;line-height:1.65;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;font-size:14px}.explain p{margin:4px 0}.formula{font-size:20px;font-weight:650;color:#195e80}label{font-size:13px;display:flex;align-items:center;gap:8px}input{accent-color:#2387b9;width:110px}footer{font-size:12px;color:#668091;margin-top:16px}@media(max-width:700px){body{padding:18px 14px}.hint{margin-left:0}.explain{grid-template-columns:1fr;gap:12px}canvas{height:410px}}
-</style></head><body><header><small class="eyebrow">LABORATORIO DE FLUIDOSTÁTICA</small><h1>cinema - VxP Fuerzas y momentos sobre superficies planas</h1><p>Explora cómo aumenta la presión con la profundidad. Cada flecha actúa perpendicularmente contra la compuerta; su longitud representa la presión manométrica local.</p><div class="toolbar"><button id="iso" class="active">Isométrica</button><button id="front">Alzado 2D</button><label>Escala de flechas <input id="scale" aria-label="Escala de flechas" type="range" min="0.65" max="1.4" step="0.05" value="1"></label><span class="hint">Arrastra una vista · Las tres giran juntas</span></div><div class="scroll"><section class="scenes"><article><h2>Cuadrada</h2><p class="sub">Lado D · Bisagra en el borde inferior</p><canvas aria-label="Compuerta cuadrada, vista tridimensional interactiva" tabindex="0"></canvas><div class="cardfoot">O: centro del borde inferior.<br>A: centro del borde superior.</div></article><article><h2>Triangular equilátera</h2><p class="sub">Altura D · Un lado en O, vértice en A</p><canvas aria-label="Compuerta triangular, vista tridimensional interactiva" tabindex="0"></canvas><div class="cardfoot">O: centro del lado inferior.<br>A: vértice superior.</div></article><article><h2>Circular</h2><p class="sub">Diámetro D · O y A en extremos opuestos</p><canvas aria-label="Compuerta circular, vista tridimensional interactiva" tabindex="0"></canvas><div class="cardfoot">O: extremo inferior del diámetro inclinado.<br>A: extremo superior del mismo diámetro.</div></article></section></div><div class="legend"><span><i class="dot" style="background:#2c91ca"></i>Presión sobre la compuerta</span><span><i class="dot" style="background:#62c6cb"></i>Superficie libre · p = 0</span><span><i class="dot" style="background:#d89937"></i>Bisagra / eje por O</span></div><section class="explain"><div><strong>La compuerta está completamente sumergida</strong><p>La figura sitúa A a una profundidad D. Desde A hasta O se desciende D·sen(π/4). La superficie libre queda por encima de las tres compuertas: la presión no se anula en ningún punto de ellas.</p></div><div><p class="formula">p(s) = ρg [D + (D − s) / √2]</p><p>s es la distancia sobre la compuerta desde O hacia A, con 0 ≤ s ≤ D.</p><p><strong>En A:</strong> p = ρgD &nbsp; · &nbsp; <strong>En O:</strong> p ≈ 1,707 ρgD</p></div></section><footer>Inclinación: π/4 respecto a la horizontal · Presión exterior: atmosférica · Misma escala geométrica y de presión en las tres vistas · Flechas del teclado: girar la vista enfocada</footer></header>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA: [festat] Distribución de presiones sobre superficies 2D</title>
+<meta name="gta-section" content="festat">
+<meta name="gta-title" content="Distribución de presiones sobre superficies 2D">
+<meta name="description" content="Visualiza la distribución de presiones sobre una superficie plana sumergida"><style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#173349;background:#f2f6f9}*{box-sizing:border-box}body{margin:0;padding:30px clamp(16px,3vw,48px)}.gta-existing-content{max-width:1400px;margin:auto}small.eyebrow{color:#287a9a;font-weight:750;letter-spacing:2px}h1{font-size:clamp(24px,3vw,38px);letter-spacing:-1.2px;margin:10px 0}.gta-existing-content p{color:#536c7e;max-width:950px;line-height:1.6;margin:10px 0 20px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:white;border:1px solid #dce5ec;border-radius:14px;padding:14px 18px;margin:22px 0}button{font:inherit;font-weight:650;border:1px solid #c6d8e3;background:#fff;color:#285773;border-radius:8px;padding:10px 16px;cursor:pointer}button.active{background:#176e96;color:white;border-color:#176e96}button:focus-visible,input:focus-visible{outline:3px solid #ecae47;outline-offset:3px}.hint{margin-left:auto;font-size:13px;color:#61798a}.scenes{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:16px;min-width:880px}.scroll{overflow-x:auto;padding-bottom:6px}article{background:#fff;border:1px solid #dce5ec;border-radius:16px;overflow:hidden}article h2{font-size:19px;margin:20px 20px 4px}article .sub{font-size:13px;color:#60788a;margin:0 20px}canvas{width:100%;height:440px;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.cardfoot{padding:15px 20px;border-top:1px solid #e5edf2;font-size:13px;color:#536c7e;line-height:1.6;min-height:78px}.legend{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0;font-size:13px;color:#506b7d}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.explain{background:#e5f1f7;border:1px solid #cce1ed;border-radius:14px;padding:20px 24px;line-height:1.65;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;font-size:14px}.explain p{margin:4px 0}.formula{font-size:20px;font-weight:650;color:#195e80}label{font-size:13px;display:flex;align-items:center;gap:8px}input{accent-color:#2387b9;width:110px}footer{font-size:12px;color:#668091;margin-top:16px}@media(max-width:700px){body{padding:18px 14px}.hint{margin-left:0}.explain{grid-template-columns:1fr;gap:12px}canvas{height:410px}}
+</style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+body{padding:0}
+.gta-existing-content{box-sizing:border-box;max-width:1496px;margin:auto;padding:0 clamp(16px,3vw,48px) 30px}
+.explain{background-color:#edf6f9;border-color:var(--gta-edge);border-radius:12px}
+@media(max-width:700px){.gta-existing-content{padding:0 14px 18px}}
+</style>
+
+<style data-gta-festat="1">
+.intro{min-width:0;margin:18px 0 0;padding:14px 17px;background:#fff;border:1px solid var(--gta-edge);border-radius:12px;font-size:15px;line-height:1.55}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.gta-existing-content .intro p{max-width:none;margin:8px 0 0;line-height:1.55;color:var(--gta-muted)}
+.toolbar{gap:12px;margin:16px 0;align-items:center}
+.control-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.control-group+.control-group{padding-left:12px;border-left:1px solid var(--gta-edge)}
+.toolbar button{padding:8px 12px;font-size:13px}
+.toolbar button[aria-pressed="true"]{background:var(--gta-blue);border-color:var(--gta-blue);color:white}
+.toolbar label{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;flex-wrap:wrap}
+.toolbar input[type="range"]{width:125px;max-width:100%}
+.toolbar output{font-variant-numeric:tabular-nums;color:var(--gta-blue);min-width:43px}
+.toolbar .disabled-control{opacity:.52}
+.scenes{align-items:stretch}
+article{min-width:0}
+article .sub{margin:0 20px;line-height:1.35}
+canvas{height:clamp(350px,34vw,440px)}
+.cardfoot{padding:14px 16px;min-height:0}
+.cardfoot .geometry{color:var(--gta-muted);font-size:13px;line-height:1.4;margin-bottom:12px}
+.cut-status{font-size:12px;font-weight:600;color:#087c99;min-height:1.3em;padding:0 16px 6px}
+.cut-status[hidden]{display:none}
+.calc{border-top:1px solid var(--gta-edge);padding:10px 0 2px;min-width:0}
+.calc h3{margin:0 0 5px;color:var(--gta-ink);font-size:13px;font-weight:700}
+.calc .eq{display:block;color:#17334b;line-height:1.45;font-size:14px;margin:5px 0;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.calc math{font-size:1.06em;display:inline-block}
+.calc .eq.result{font-weight:600;color:#195e80}
+.note-theory{padding:12px 16px;background:#fff;border:1px solid var(--gta-edge);border-radius:10px;font-size:13px;color:var(--gta-muted);line-height:1.5}
+.note-theory math{color:var(--gta-ink)}
+.legend{margin:12px 0}
+.legend .line-dot{display:inline-block;width:25px;margin-right:7px;vertical-align:middle;border-top:2px dotted #329aaa}
+@media(max-width:700px){.control-group+.control-group{padding-left:0;border-left:0}.toolbar{gap:10px}.toolbar input[type="range"]{width:110px}.scenes{min-width:0;grid-template-columns:1fr}canvas{height:390px}}
+</style>
+</head><body><header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [festat] Distribución de presiones sobre superficies 2D</h1>
+<p class="gta-subtitle">Visualiza la distribución de presiones sobre una superficie plana sumergida</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header>
+<main class="gta-existing-content">
+  <details class="intro" open>
+    <summary>Qué puedes hacer con esta GTA</summary>
+    <p>Cuando la superficie plana sumergida es 2D, el campo de presiones sigue variando linealmente con la profundidad, pero la anchura en dirección horizontal de la superficie también varía. La fuerza resultante es igual al volumen/prisma de presiones, pero este volumen no es tan trivial como en el caso de las superficies 1D (aunque está en formularios etc). La fuerza resultante actúa en el centro de gravedad del volumen. En esta app puedes explorar este caso. Rota el dibujo para ver bien la distribución de presiones. Visualiza el "volumen de presiones" o un corte arbitrario del mismo. Observa cómo este corte en superficies 2D varía cuando mueves el plano de corte, pero no varía en superficies 1D.</p>
+  </details>
+  <div class="toolbar" aria-label="Controles comunes a las tres superficies">
+    <div class="control-group" role="group" aria-label="Vista">
+      <button id="iso" type="button" class="active" aria-pressed="true">Isométrica</button>
+      <button id="front" type="button" aria-pressed="false">Alzado 2D</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Visualización de las presiones">
+      <button id="arrowsOnly" type="button" aria-pressed="true">Solo flechas</button>
+      <button id="volume" type="button" aria-pressed="false">Volumen de presiones</button>
+      <button id="section" type="button" aria-pressed="false">Corte vertical</button>
+    </div>
+    <label id="cutLabel" class="disabled-control">Corte X/D = <output id="cutOut" for="cut">0,00</output><input id="cut" type="range" min="-100" max="100" step="1" value="0" disabled aria-label="Posición horizontal del plano de corte X sobre D"></label>
+    <label>Escala gráfica <input id="scale" aria-label="Escala gráfica de las presiones" type="range" min="0.65" max="1.4" step="0.05" value="1"></label>
+    <span class="hint">Arrastra una vista · Las tres giran juntas</span>
+  </div>
+  <div class="scroll"><section class="scenes">
+    <article>
+  <h2>Cuadrada</h2><p class="sub">Lado D · Bisagra en el borde inferior</p>
+  <canvas aria-label="Compuerta cuadrada, vista tridimensional interactiva" tabindex="0"></canvas>
+  <div class="cut-status" id="cutStatus0" hidden aria-live="polite"></div>
+  <div class="cardfoot">
+    <div class="geometry">O: centro del borde inferior. A: centro del borde superior.</div>
+    <div class="calc"><h3>Presión en la línea central</h3><div class="eq"><math><mi>p</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mo>[</mo><mi>D</mi><mo>+</mo><mrow><mo>(</mo><mi>D</mi><mo>−</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div></div>
+    <div class="calc"><h3>Fuerza resultante</h3>
+      <div class="eq"><math><mi>S</mi><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mo>,</mo><msub><mi>s</mi><mi>CG</mi></msub><mo>=</mo><mfrac><mi>D</mi><mn>2</mn></mfrac></math></div>
+      <div class="eq"><math><msub><mi>p</mi><mi>CG</mi></msub><mo>=</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mi>D</mi><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+      <div class="eq"><math><mi>F</mi><mo>=</mo><msub><mi>p</mi><mi>CG</mi></msub><mi>S</mi></math></div>
+      <div class="eq result"><math><mo>=</mo><mrow><mrow><mi>ρ</mi><mi>g</mi></mrow><msup><mi>D</mi><mn>3</mn></msup></mrow><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+    </div>
+    <div class="calc"><h3>Momento respecto a O</h3>
+      <div class="eq"><math><msub><mi>I</mi><mi>XX</mi></msub><mo>=</mo><mfrac><msup><mi>D</mi><mn>4</mn></msup><mn>12</mn></mfrac></math></div>
+      <div class="eq"><math><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><mi>F</mi><msub><mi>s</mi><mi>CG</mi></msub><mo>−</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><msub><mi>I</mi><mi>XX</mi></msub></math></div>
+      <div class="eq result"><math><mo>=</mo><mrow><mrow><mi>ρ</mi><mi>g</mi></mrow><msup><mi>D</mi><mn>4</mn></msup></mrow><mo>[</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+    </div>
+  </div>
+</article><article>
+  <h2>Triangular equilátera</h2><p class="sub">Altura D · Un lado en O, vértice en A</p>
+  <canvas aria-label="Compuerta triangular, vista tridimensional interactiva" tabindex="0"></canvas>
+  <div class="cut-status" id="cutStatus1" hidden aria-live="polite"></div>
+  <div class="cardfoot">
+    <div class="geometry">O: centro del lado inferior. A: vértice superior.</div>
+    <div class="calc"><h3>Presión en la línea central</h3><div class="eq"><math><mi>p</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mo>[</mo><mi>D</mi><mo>+</mo><mrow><mo>(</mo><mi>D</mi><mo>−</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div></div>
+    <div class="calc"><h3>Fuerza resultante</h3>
+      <div class="eq"><math><mi>S</mi><mo>=</mo><mfrac><msup><mi>D</mi><mn>2</mn></msup><msqrt><mn>3</mn></msqrt></mfrac><mo>,</mo><msub><mi>s</mi><mi>CG</mi></msub><mo>=</mo><mfrac><mi>D</mi><mn>3</mn></mfrac></math></div>
+      <div class="eq"><math><msub><mi>p</mi><mi>CG</mi></msub><mo>=</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mi>D</mi><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+      <div class="eq"><math><mi>F</mi><mo>=</mo><msub><mi>p</mi><mi>CG</mi></msub><mi>S</mi></math></div>
+      <div class="eq result"><math><mo>=</mo><mrow><mfrac><mrow><mrow><mi>ρ</mi><mi>g</mi></mrow><msup><mi>D</mi><mn>3</mn></msup></mrow><msqrt><mn>3</mn></msqrt></mfrac></mrow><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+    </div>
+    <div class="calc"><h3>Momento respecto a O</h3>
+      <div class="eq"><math><msub><mi>I</mi><mi>XX</mi></msub><mo>=</mo><mfrac><msup><mi>D</mi><mn>4</mn></msup><mrow><mn>18</mn><msqrt><mn>3</mn></msqrt></mrow></mfrac></math></div>
+      <div class="eq"><math><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><mi>F</mi><msub><mi>s</mi><mi>CG</mi></msub><mo>−</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><msub><mi>I</mi><mi>XX</mi></msub></math></div>
+      <div class="eq result"><math><mo>=</mo><mfrac><mrow><mrow><mi>ρ</mi><mi>g</mi></mrow><msup><mi>D</mi><mn>4</mn></msup></mrow><msqrt><mn>3</mn></msqrt></mfrac><mo>[</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+    </div>
+  </div>
+</article><article>
+  <h2>Circular</h2><p class="sub">Diámetro D · O y A en extremos opuestos</p>
+  <canvas aria-label="Compuerta circular, vista tridimensional interactiva" tabindex="0"></canvas>
+  <div class="cut-status" id="cutStatus2" hidden aria-live="polite"></div>
+  <div class="cardfoot">
+    <div class="geometry">O: extremo inferior del diámetro inclinado. A: extremo superior.</div>
+    <div class="calc"><h3>Presión en la línea central</h3><div class="eq"><math><mi>p</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mo>[</mo><mi>D</mi><mo>+</mo><mrow><mo>(</mo><mi>D</mi><mo>−</mo><mi>s</mi><mo>)</mo></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div></div>
+    <div class="calc"><h3>Fuerza resultante</h3>
+      <div class="eq"><math><mi>S</mi><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>D</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac><mo>,</mo><msub><mi>s</mi><mi>CG</mi></msub><mo>=</mo><mfrac><mi>D</mi><mn>2</mn></mfrac></math></div>
+      <div class="eq"><math><msub><mi>p</mi><mi>CG</mi></msub><mo>=</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mi>D</mi><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+      <div class="eq"><math><mi>F</mi><mo>=</mo><msub><mi>p</mi><mi>CG</mi></msub><mi>S</mi></math></div>
+      <div class="eq result"><math><mo>=</mo><mfrac><mrow><mi>π</mi><mrow><mi>ρ</mi><mi>g</mi></mrow><msup><mi>D</mi><mn>3</mn></msup></mrow><mn>4</mn></mfrac><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+    </div>
+    <div class="calc"><h3>Momento respecto a O</h3>
+      <div class="eq"><math><msub><mi>I</mi><mi>XX</mi></msub><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>D</mi><mn>4</mn></msup></mrow><mn>64</mn></mfrac></math></div>
+      <div class="eq"><math><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><mi>F</mi><msub><mi>s</mi><mi>CG</mi></msub><mo>−</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><msub><mi>I</mi><mi>XX</mi></msub></math></div>
+      <div class="eq result"><math><mo>=</mo><mrow><mi>π</mi><mrow><mi>ρ</mi><mi>g</mi></mrow><msup><mi>D</mi><mn>4</mn></msup></mrow><mo>[</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>64</mn></mfrac><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><mo>]</mo></math></div>
+    </div>
+  </div>
+</article>
+  </section></div>
+  <div class="legend">
+    <span><i class="dot" style="background:#2c91ca"></i>Presión y volumen/corte de presiones</span>
+    <span><i class="dot" style="background:#62c6cb"></i>Superficie libre · p = 0</span>
+    <span><i class="line-dot"></i>Proyección vertical sobre la superficie libre</span>
+    <span><i class="dot" style="background:#d89937"></i>Bisagra / eje por O</span>
+  </div>
+  <div class="note-theory"><strong>Notación:</strong> presión manométrica; s es la distancia sobre la superficie desde O hacia A (0 ≤ s ≤ D); X es la coordenada horizontal, con origen en la línea central. A está a D de profundidad. El incremento de la longitud dibujada desde A se multiplica artificialmente por 2,5 para hacer más visible el carácter truncado del prisma; las ecuaciones y los cálculos utilizan la distribución física de presiones, no esta escala gráfica. Por simetría, el centro de presiones se encuentra en la línea central. En las expresiones de momento, I<sub>XX</sub> es el segundo momento de área respecto al eje horizontal que pasa por CG; el momento se traslada desde ese eje al eje horizontal por O: <math><msub><mi>M</mi><mi>O</mi></msub><mo>=</mo><mi>F</mi><msub><mi>s</mi><mi>CG</mi></msub><mo>−</mo><mrow><mi>ρ</mi><mi>g</mi></mrow><mrow><mi mathvariant="normal">sen</mi><mrow><mo>(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>)</mo></mrow></mrow><msub><mi>I</mi><mi>XX</mi></msub></math>.</div>
+  <footer>Inclinación: π/4 respecto a la horizontal · Presión exterior: atmosférica · Misma escala geométrica y de presión en las tres vistas · Flechas del teclado: girar la vista enfocada</footer>
+</main>
 <script>
 'use strict';
-const q=Math.SQRT1_2,H=1+q,cs=[...document.querySelectorAll('canvas')];const defaultView={yaw:-0.24,pitch:-0.024};let yaw=defaultView.yaw,pitch=defaultView.pitch,gain=1;
-const point=(s,t=0)=>[q*s,t,q*s],normal=[-q,0,q];
+const q=Math.sin(Math.PI/4), depthA=1, H=depthA+q, cs=[...document.querySelectorAll('canvas')];
+const defaultView={yaw:0.68,pitch:-0.36};
+let yaw=defaultView.yaw,pitch=defaultView.pitch,gain=1,mode='arrows',cutX=0;
+const point=(s,X=0)=>[q*s,X,q*s],normal=[-q,0,q];
 const add=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]);
-function project(p,w,h){const x=p[0]-.2,y=p[1],z=p[2]-.79;const u=Math.cos(yaw)*x-Math.sin(yaw)*y,v=Math.sin(yaw)*x+Math.cos(yaw)*y;const scale=Math.min(w/2.65,h/2.55);return [w/2+u*scale,h/2-(Math.cos(pitch)*z-Math.sin(pitch)*v)*scale,Math.sin(pitch)*z+Math.cos(pitch)*v];}
-function draw(canvas,type){const r=canvas.getBoundingClientRect(),w=r.width,h=r.height,dpr=window.devicePixelRatio||1;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);const P=p=>project(p,w,h);
-function line(a,b,color,width=1,dash=[]){a=P(a);b=P(b);c.beginPath();c.setLineDash(dash);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=color;c.lineWidth=width;c.stroke();c.setLineDash([])}
-function poly(ps,fill,stroke,width=1){c.beginPath();ps.map(P).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
-function label(p,str,color='#49677b',dx=0,dy=0){p=P(p);c.font='12px system-ui';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#ffffffed';c.strokeText(str,p[0]+dx,p[1]+dy);c.fillStyle=color;c.fillText(str,p[0]+dx,p[1]+dy)}
-// The horizontal free surface lies D above A; the liquid is on the upper-left side.
-poly([[-.7,-.68,H],[1,-.68,H],[1,.68,H],[-.7,.68,H]],'#5ac5cb18','#76bdc8',1);line([-.7,0,H],[1,0,H],'#44a9b9',1.7);label([.12,0,H],'Superficie libre · p = 0','#26818f',0,-13);
-line(point(1),[q,0,H],'#98adb9',1,[4,4]);label([q,0,q+.5],'D','#627f92',15,0);
-line([-.45,0,0],point(0),'#8a9aa6',2);line(point(1),[q,0,H+.09],'#8a9aa6',2);
-let border;if(type===0)border=[point(0,-.5),point(1,-.5),point(1,.5),point(0,.5)];else if(type===1)border=[point(0,-1/Math.sqrt(3)),point(1),point(0,1/Math.sqrt(3))];else border=Array.from({length:96},(_,i)=>{const a=i*2*Math.PI/96;return point(.5+.5*Math.cos(a),.5*Math.sin(a))});
-poly(border,'#dde9ec','#526f7e',2);
-line(point(0,-.68),point(0,.68),'#d3993b',3,[6,3]);
-line(point(0),point(1),'#7f9ba9',1,[3,4]);
-const arrows=[];for(let j=0;j<=8;j++){const s=j/8;let width=type===0?.5:type===1?(1-s)/Math.sqrt(3):Math.sqrt(Math.max(0,.25-(s-.5)**2));const ts=(yaw===0&&pitch===0)?[0]:Array.from({length:Math.max(1,Math.floor(width*2/.16)+1)},(_,i,arr)=>i);let count=(yaw===0&&pitch===0)?1:Math.max(1,Math.floor(width*2/.16)+1);for(let k=0;k<count;k++){const t=count===1?0:-width+2*width*k/(count-1);let tip=point(s,t),tail=add(tip,normal,.34*gain*(H-q*s));arrows.push({tip,tail,depth:P(tip)[2]});}}
-arrows.sort((a,b)=>b.depth-a.depth).forEach(({tip,tail})=>{const a=P(tail),b=P(tip),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);if(len<1)return;const ux=dx/len,uy=dy/len,head=Math.min(10,len*.3);c.strokeStyle='#2c91ca';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0]-ux*head*.65,b[1]-uy*head*.65);c.stroke();c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0]-ux*head-uy*4,b[1]-uy*head+ux*4);c.lineTo(b[0]-ux*head+uy*4,b[1]-uy*head-ux*4);c.closePath();c.fillStyle='#2c91ca';c.fill()});
-for(const [s,name] of [[0,'O'],[1,'A']]){const p=P(point(s));c.beginPath();c.arc(p[0],p[1],4,0,Math.PI*2);c.fillStyle=s?'#314e60':'#c28a2a';c.fill();label(point(s),name,'#173349',s?13:10,s?16:20)}
-label(point(.48,type===1?-.39:-.6),'D','#567284',-8,12);
-if(yaw===0&&pitch===0){label([.26,0,0],'π/4','#617f90',0,-6);line([0,0,0],[.35,0,0],'#91a7b3',1,[3,3]);}
+const pressure=s=>H-q*s;
+// Visual exaggeration of the hydrostatic gradient only (the analytical pressure is unchanged).
+const gradientExaggeration=2.5;
+const drawnLength=h=>.34*gain*(depthA+gradientExaggeration*(h-depthA));
+const pressurePoint=(s,X)=>add(point(s,X),normal,drawnLength(pressure(s)));
+const topPoint=p=>add(p,normal,drawnLength(H-p[2]));
+const projectToWater=p=>[p[0],p[1],H];
+// A fixed lattice: moving the cut clips the set of arrow stations instead of resampling it.
+const sStations=Array.from({length:9},(_,i)=>i/8);
+const xPitch=.25;
+const sectionArrowStations=(s0,s1)=>sStations.filter(s=>s>=s0-1e-10&&s<=s1+1e-10);
+
+function halfWidth(type,s){
+  if(type===0)return .5;
+  if(type===1)return (1-s)/Math.sqrt(3);
+  return Math.sqrt(Math.max(0,.25-(s-.5)**2));
 }
-function render(){cs.forEach(draw)}function preset(front){yaw=front?0:defaultView.yaw;pitch=front?0:defaultView.pitch;document.querySelector('#iso').classList.toggle('active',!front);document.querySelector('#front').classList.toggle('active',front);render()}
-document.querySelector('#iso').onclick=()=>preset(false);document.querySelector('#front').onclick=()=>preset(true);document.querySelector('#scale').oninput=e=>{gain=+e.target.value;render()};
-function rotate(dx,dy){yaw+=dx*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+dy*.008));document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));render()}
-cs.forEach(canvas=>{let drag=null;canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;rotate(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.onkeydown=e=>{const keys={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]};if(keys[e.key]){e.preventDefault();rotate(...keys[e.key])}}});new ResizeObserver(render).observe(document.querySelector('.scenes'));render();
+function borderFor(type){
+  if(type===0)return [point(0,-.5),point(1,-.5),point(1,.5),point(0,.5)];
+  if(type===1)return [point(0,-1/Math.sqrt(3)),point(1),point(0,1/Math.sqrt(3))];
+  return Array.from({length:96},(_,i)=>{const a=i*2*Math.PI/96;return point(.5+.5*Math.cos(a),.5*Math.sin(a))});
+}
+// Vertical planes parallel to the s-normal plane, at constant horizontal X/D.
+function cutBounds(type,X){
+  const a=Math.abs(X),eps=1e-10;
+  if(type===0)return a<=.5+eps?[0,1]:null;
+  if(type===1)return a<=1/Math.sqrt(3)+eps?[0,Math.max(0,1-Math.sqrt(3)*a)]:null;
+  if(a>.5+eps)return null;
+  const ds=Math.sqrt(Math.max(0,.25-a*a));
+  return [.5-ds,.5+ds];
+}
+function project(p,w,h){
+  const x=p[0]-.12,y=p[1],z=p[2]-.85;
+  const u=Math.cos(yaw)*x-Math.sin(yaw)*y,v=Math.sin(yaw)*x+Math.cos(yaw)*y;
+  const scale=Math.min(w/2.50,h/2.55);
+  return [w/2+u*scale,h/2-(Math.cos(pitch)*z-Math.sin(pitch)*v)*scale,Math.sin(pitch)*z+Math.cos(pitch)*v];
+}
+function draw(canvas,type){
+  const r=canvas.getBoundingClientRect(),w=r.width,h=r.height,dpr=window.devicePixelRatio||1;
+  if(w<=0||h<=0)return;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const c=canvas.getContext('2d');c.scale(dpr,dpr);
+  const P=p=>project(p,w,h);
+  function line(a,b,color,width=1,dash=[]){
+    a=P(a);b=P(b);c.beginPath();c.setLineDash(dash);c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.stroke();c.setLineDash([]);
+  }
+  function poly(ps,fill,stroke,width=1,dash=[]){
+    if(ps.length<2)return;
+    c.beginPath();ps.map(P).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();
+    if(fill){c.fillStyle=fill;c.fill()}
+    if(stroke){c.setLineDash(dash);c.strokeStyle=stroke;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke();c.setLineDash([])}
+  }
+  function label(p,str,color='#49677b',dx=0,dy=0){
+    p=P(p);c.font='12px system-ui';c.textAlign='center';c.lineWidth=4;c.strokeStyle='#ffffffed';c.strokeText(str,p[0]+dx,p[1]+dy);c.fillStyle=color;c.fillText(str,p[0]+dx,p[1]+dy);
+  }
+  function arrow(tip,tail){
+    const a=P(tail),b=P(tip),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    if(len<1)return;
+    const ux=dx/len,uy=dy/len,head=Math.min(9,len*.28);
+    c.strokeStyle='#2c91ca';c.lineWidth=1.8;c.lineCap='round';c.beginPath();
+    c.moveTo(a[0],a[1]);c.lineTo(b[0]-ux*head*.65,b[1]-uy*head*.65);c.stroke();
+    c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(b[0]-ux*head-uy*3.4,b[1]-uy*head+ux*3.4);c.lineTo(b[0]-ux*head+uy*3.4,b[1]-uy*head-ux*3.4);c.closePath();c.fillStyle='#2c91ca';c.fill();
+  }
+  const border=borderFor(type);
+  // Free surface and vertical projection of the gate onto it.
+  poly([[-.7,-.68,H],[1,-.68,H],[1,.68,H],[-.7,.68,H]],'#5ac5cb18','#76bdc8',1);
+  line([-.7,0,H],[1,0,H],'#44a9b980',1);
+  poly(border.map(projectToWater),null,'#268e9e',1.8,[1,5]);
+  if(mode==='section')line([-.7,cutX,H],[1,cutX,H],'#087c99',1.6,[5,4]);
+  label([-.12,0,H],'Superficie libre · p = 0','#26818f',0,-13);
+  // Depth from the top edge A to the free surface is D.
+  line(point(1),projectToWater(point(1)),'#899fae',1.2,[4,4]);
+  label([q,0,q+depthA/2],'D','#627f92',20,0);
+  line([-.45,0,0],point(0),'#8a9aa6',2);
+  // Gate, centerline and horizontal hinge.
+  poly(border,'#e1e9ec','#526f7e',1.8);
+  line(point(0,-.68),point(0,.68),'#d3993b',2.5,[6,3]);
+  line(point(0),point(1),'#7f9ba9',1,[3,4]);
+
+  const status=document.querySelector('#cutStatus'+type);
+  status.hidden=mode!=='section';
+  const arrows=[];
+  if(mode==='volume'||mode==='arrows'){
+    if(mode==='volume'){
+    // Pressure solid: an exact linear extrusion along the normal. Its upper face is planar;
+    // only the footprint of the circular case is polygonal (96 segments).
+    const top=border.map(topPoint);
+    const faces=[{ps:top,fill:'rgba(54,143,194,.26)'}];
+    for(let i=0;i<border.length;i++){
+      const j=(i+1)%border.length;
+      faces.push({ps:[border[i],border[j],top[j],top[i]],fill:'rgba(42,136,188,.15)'});
+    }
+    faces.sort((a,b)=>b.ps.reduce((sum,p)=>sum+P(p)[2],0)/b.ps.length-a.ps.reduce((sum,p)=>sum+P(p)[2],0)/a.ps.length);
+    faces.forEach(f=>poly(f.ps,f.fill,null));
+    poly(top,null,'#2c78a7',1.6);
+    // Outline the side edges; avoid striping the circular flank.
+    const corners=type===2?[0,24,48,72]:border.map((_,i)=>i);
+    for(const i of corners)line(border[i],top[i],'#397fa5',1.1);
+    }
+    // Only centerline arrows when viewed edge-on; elsewhere sample across the plate.
+    const front=Math.abs(Math.sin(yaw))<1e-6&&Math.abs(pitch)<1e-6;
+    for(const s of sStations){
+      const width=halfWidth(type,s),n=front?0:Math.floor((width+1e-10)/xPitch);
+      for(let k=-n;k<=n;k++){
+        const X=k*xPitch;
+        arrows.push({tip:point(s,X),tail:pressurePoint(s,X)});
+      }
+    }
+  }else{
+    // At fixed X, the section of the pressure solid is exactly the trapezoid
+    // between the gate segment and its affine pressure-height line.
+    const b=cutBounds(type,cutX);
+    if(!b){status.textContent='El plano de corte queda fuera de esta superficie.'}
+    else if(b[1]-b[0]<1e-7){
+      status.textContent='El plano de corte es tangente a la superficie.';
+      line(point(b[0],cutX),pressurePoint(b[0],cutX),'#2c91ca',2);
+    }else{
+      const [s0,s1]=b,p0=point(s0,cutX),p1=point(s1,cutX),t0=pressurePoint(s0,cutX),t1=pressurePoint(s1,cutX);
+      poly([p0,p1,t1,t0],'rgba(44,145,202,.29)','#176d9c',1.7);
+      line(p0,p1,'#0c648d',2.3);
+      for(const s of sectionArrowStations(s0,s1)){
+        arrows.push({tip:point(s,cutX),tail:pressurePoint(s,cutX)});
+      }
+      status.textContent='Longitud del corte sobre la superficie: '+(s1-s0).toFixed(2).replace('.',',')+' D';
+    }
+  }
+  arrows.sort((a,b)=>P(b.tip)[2]-P(a.tip)[2]).forEach(({tip,tail})=>arrow(tip,tail));
+  // Draw O and A and the dimensions last, so they stay visible while rotating.
+  for(const [s,name] of [[0,'O'],[1,'A']]){
+    const p=P(point(s));c.beginPath();c.arc(p[0],p[1],3.7,0,Math.PI*2);c.fillStyle=s?'#314e60':'#c28a2a';c.fill();
+    label(point(s),name,'#173349',s?12:10,s?15:18);
+  }
+  label(point(.48,type===1?-.39:-.60),'D','#567284',-8,12);
+  if(Math.abs(yaw)<1e-6&&Math.abs(pitch)<1e-6){
+    label([.26,0,0],'π/4','#617f90',0,-6);line([0,0,0],[.35,0,0],'#91a7b3',1,[3,3]);
+  }
+}
+function render(){cs.forEach(draw)}
+function markView(which){
+  for(const id of ['iso','front']){
+    const b=document.querySelector('#'+id);b.classList.toggle('active',id===which);b.setAttribute('aria-pressed',String(id===which));
+  }
+}
+function preset(front){yaw=front?0:defaultView.yaw;pitch=front?0:defaultView.pitch;markView(front?'front':'iso');render()}
+function setMode(m){
+  mode=m;
+  document.querySelector('#arrowsOnly').setAttribute('aria-pressed',String(m==='arrows'));
+  document.querySelector('#volume').setAttribute('aria-pressed',String(m==='volume'));
+  document.querySelector('#section').setAttribute('aria-pressed',String(m==='section'));
+  document.querySelector('#cut').disabled=m!=='section';
+  document.querySelector('#cutLabel').classList.toggle('disabled-control',m!=='section');
+  render();
+}
+document.querySelector('#iso').onclick=()=>preset(false);
+document.querySelector('#front').onclick=()=>preset(true);
+document.querySelector('#arrowsOnly').onclick=()=>setMode('arrows');
+document.querySelector('#volume').onclick=()=>setMode('volume');
+document.querySelector('#section').onclick=()=>setMode('section');
+document.querySelector('#scale').oninput=e=>{gain=+e.target.value;render()};
+document.querySelector('#cut').oninput=e=>{
+  cutX=+e.target.value/100/Math.sqrt(3);
+  const value=cutX.toFixed(2).replace('.',',');
+  document.querySelector('#cutOut').textContent=value;
+  e.target.setAttribute('aria-valuetext',value+' D');
+  render();
+};
+function rotate(dx,dy){yaw+=dx*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+dy*.008));markView(null);render()}
+cs.forEach(canvas=>{
+  let drag=null;
+  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(!drag)return;rotate(e.clientX-drag[0],e.clientY-drag[1]);drag=[e.clientX,e.clientY]};
+  canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+  canvas.onkeydown=e=>{const keys={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]};if(keys[e.key]){e.preventDefault();rotate(...keys[e.key])}};
+});
+new ResizeObserver(render).observe(document.querySelector('.scenes'));
+render();
 </script></body></html>

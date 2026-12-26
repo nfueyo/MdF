@@ -1,4 +1,5 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuña lineal · fluidos!</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA: [lubric] Cuña lineal</title>
+<meta name="gta-section" content="lubric"><style>
 :root{--blue:#1684bd;--navy:#17364a;--ink:#223b4d;--muted:#718796;--line:#dce8ee;--bg:#f3f8fb;--red:#d66b57;--green:#248c73}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}main{max-width:1500px;margin:auto;padding:20px;display:grid;grid-template-columns:325px minmax(0,1fr);gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 3px 14px #183c5310}h2{font-size:15px;margin:0 0 15px;color:var(--navy)}h3{font-size:13px;margin:20px 0 10px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}.control{margin-bottom:18px}.control label{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:8px}.control strong{color:var(--navy);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue)}.ends{display:flex;justify-content:space-between;color:#91a1ab;font-size:10px}.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:15px}.metric{border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric strong{display:block;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:11px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.chart{border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.chart h2{margin:2px 3px 8px}.chart canvas{display:block;width:100%;height:270px}.chart.wide canvas{height:240px}.note{font-size:12px;line-height:1.55;color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{border:1px solid var(--line);padding:12px;border-radius:10px}.check strong{font-size:19px;display:block;margin:5px 0}.ok{color:var(--green)}.warn{color:var(--red)}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}button{background:#edf6fb;color:var(--blue);border:1px solid #cbe2ee;border-radius:7px;padding:8px 12px;cursor:pointer}button:hover{background:#dbeefa}.formula{background:#f5f9fb;padding:12px;border-radius:8px;font-family:Georgia,serif;line-height:1.8;font-size:14px}#sectionSlider{width:100%;accent-color:var(--blue)}@media(max-width:1050px){main{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.plots,.checks{grid-template-columns:1fr}.wide{grid-column:auto}.results{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}}
 header{margin-bottom:20px}.tag{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.13em}h1{font-size:clamp(29px,4vw,46px);line-height:1.08;margin:5px 0 8px;letter-spacing:-.03em}.sub{color:var(--muted);max-width:850px}.author-footer{margin-top:16px;text-align:left;font-size:12px;line-height:1.45;color:#526b79}
 body{background:#edf3f6;color:#173144;font:16px system-ui,-apple-system,sans-serif}
@@ -11,13 +12,90 @@ main{padding:0;grid-template-columns:minmax(235px,310px) minmax(0,1fr);align-ite
 .section-control{display:block;margin-top:10px;font-size:13px}
 @media(max-width:950px){main{grid-template-columns:1fr}}
 @media(max-width:520px){.panel{padding:12px}.chart.schematic canvas{height:380px}.checks{grid-template-columns:1fr}}
-</style></head><body><div class="shell"><header><div class="tag">MECÁNICA DE FLUIDOS · LUBRICACIÓN</div><h1>Cuña lineal</h1><p class="sub">Explora cómo la geometría de la cuña, el movimiento de la placa inferior y la diferencia de presión determinan el flujo y la sustentación.</p></header><main><aside class="panel"><h2>Parámetros del problema</h2><h3>Geometría</h3><div id="controls"></div><button id="reset">Restablecer valores</button><p class="note">Δp = p₁ − p₀. Se toma p₀ = 0 Pa como referencia manométrica. Las fuerzas y el caudal son por unidad de anchura (dirección z).</p></aside><div><div class="results"><div class="metric"><span>Sustentación Fᵧ / b</span><strong id="lift">—</strong><small>N/m · respecto a p₀</small></div><div class="metric"><span>Fuerza motora Fₓ / b</span><strong id="drag">—</strong><small>N/m · signo según +x</small></div><div class="metric"><span>Potencia motora / b</span><strong id="power">—</strong><small>W/m · Fₓ U</small></div><div class="metric"><span>Caudal qₓ</span><strong id="flow">—</strong><small>m²/s</small></div></div><div class="plots"><section class="panel wide"><h2>Placas y perfiles de velocidad y presión</h2>
+</style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+.intro{grid-column:1/-1;color:var(--gta-muted);font-size:15px;line-height:1.55;padding:14px 17px}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{margin:8px 0 0}
+</style>
+</head><body><header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [lubric] Cuña lineal</h1>
+<p class="sub gta-subtitle">Explora cómo la geometría de la cuña, el movimiento de la placa inferior y la diferencia de presión determinan el flujo y la sustentación.</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header>
+<div class="shell"><main>
+<details class="panel intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Explora el flujo de lubricación entre una placa inferior móvil y una placa superior fija e inclinada. Modifica la geometría de la cuña, la velocidad de la placa, la diferencia de presión entre los extremos y las propiedades del fluido. Desplaza la sección de observación para estudiar cómo cambia el perfil de velocidad a lo largo de la cuña. Localiza, si existe, la sección donde el gradiente de presión se anula y el perfil de velocidad es lineal.</p>
+  <p>Investiga cómo se genera una fuerza de sustentación incluso cuando las presiones en los extremos son iguales, y relaciona esta fuerza con el área bajo la curva de presión. Observa también el caudal, la fuerza motora y la potencia necesaria para mover la placa. Comprueba en qué condiciones es válida la teoría de lubricación mediante los criterios de esbeltez e inercia despreciable frente a las fuerzas viscosas.</p>
+</details>
+<aside class="panel"><h2>Parámetros del problema</h2><h3>Geometría</h3><div id="controls"></div><button id="reset">Restablecer valores</button><p class="note">Δp = p₁ − p₀. Se toma p₀ = 0 Pa como referencia manométrica. Las fuerzas y el caudal son por unidad de anchura (dirección z).</p></aside><div><div class="results"><div class="metric"><span>Sustentación Fᵧ / b</span><strong id="lift">—</strong><small>N/m · respecto a p₀</small></div><div class="metric"><span>Fuerza motora Fₓ / b</span><strong id="drag">—</strong><small>N/m · signo según +x</small></div><div class="metric"><span>Potencia motora / b</span><strong id="power">—</strong><small>W/m · Fₓ U</small></div><div class="metric"><span>Caudal qₓ</span><strong id="flow">—</strong><small>m²/s</small></div></div><div class="plots"><section class="panel wide"><h2>Placas y perfiles de velocidad y presión</h2>
 <div class="chart schematic"><canvas id="wedge" aria-label="Esquema de las placas con el perfil de velocidad entre ellas y la distribución de presión debajo, alineada en x"></canvas></div>
 <div class="pressure-actions"><button type="button" id="zeroGradient" aria-describedby="zeroGradientStatus">Ir a dp/dx = 0</button><span id="zeroGradientStatus" class="note" role="status"></span></div>
 <label class="section-control" for="sectionSlider">Sección x/L = <strong id="xloc">0.50</strong></label>
 <input type="range" id="sectionSlider" min="0" max="100" step="any" value="50">
 <p class="note" id="profileNote"></p>
-<p class="note">Las escalas del dibujo se ajustan a L y a la apertura. La dirección transversal se amplifica y se conserva la relación h₀/h₁. La gráfica de presión comparte la coordenada x del esquema. Su área firmada representa la sustentación por unidad de anchura.</p></section><section class="panel wide"><h2>Condiciones de validez de la teoría de lubricación</h2><div class="checks"><div class="check"><span>Esbeltez geométrica · H/L ≪ 1</span><strong id="geom">—</strong><span id="geomStatus"></span></div><div class="check"><span>Inercia / viscosidad · (ρ H U/μ)(H/L) ≪ 1</span><strong id="inertia">—</strong><span id="inertiaStatus"></span></div></div><p class="note">H = máx(h₀,h₁). El umbral 0,1 se utiliza únicamente como criterio orientativo, no como frontera exacta de validez. Si Δp genera velocidades mayores que |U|, se comprueba además el criterio con una velocidad característica del fluido.</p><div id="extraCheck" class="note"></div></section><section class="panel wide"><h2>Órdenes de magnitud de los cuatro gradientes de velocidad</h2><table><thead><tr><th>Gradiente</th><th>Escala característica</th><th>Orden estimado (s⁻¹)</th></tr></thead><tbody id="gradients"></tbody></table><p class="note" id="gradNote"></p></section><section class="panel wide"><h2>Modelo y ecuaciones utilizadas</h2><div class="formula">h(x) = h₀ − (h₀ − h₁)x/L<br>qₓ = −h³/(12μ) · dp/dx + Uh/2 = constante<br>u(x,y) = [1/(2μ)] (dp/dx) y(y − h) + U(1 − y/h)<br>Fᵧ/b = ∫₀ᴸ [p(x) − p₀] dx<br>Fₓ/b = −∫₀ᴸ [μU/h + (h/2) dp/dx] dx ; &nbsp; potencia/b = (Fₓ/b)U</div><p class="note">La fuerza motora representa la fuerza externa necesaria para mantener el movimiento de la placa inferior. Se obtiene integrando el esfuerzo tangencial, con el signo de la ecuación (17.47). Se desprecian los efectos de borde, la cavitación y las correcciones de orden superior. Fuente: anexo, apartado 17.4.</p></section></div></div></main><footer class="author-footer">Norberto Fueyo<br>Área de Mecánica de Fluidos, Universidad de Zaragoza</footer></div><script>
+<p class="note">Las escalas del dibujo se ajustan a L y a la apertura. La dirección transversal se amplifica y se conserva la relación h₀/h₁. La gráfica de presión comparte la coordenada x del esquema. Su área firmada representa la sustentación por unidad de anchura.</p></section><section class="panel wide"><h2>Condiciones de validez de la teoría de lubricación</h2><div class="checks"><div class="check"><span>Esbeltez geométrica · H/L ≪ 1</span><strong id="geom">—</strong><span id="geomStatus"></span></div><div class="check"><span>Inercia / viscosidad · (ρ H U/μ)(H/L) ≪ 1</span><strong id="inertia">—</strong><span id="inertiaStatus"></span></div></div><p class="note">H = máx(h₀,h₁). El umbral 0,1 se utiliza únicamente como criterio orientativo, no como frontera exacta de validez. Si Δp genera velocidades mayores que |U|, se comprueba además el criterio con una velocidad característica del fluido.</p><div id="extraCheck" class="note"></div></section><section class="panel wide"><h2>Órdenes de magnitud de los cuatro gradientes de velocidad</h2><table><thead><tr><th>Gradiente</th><th>Escala característica</th><th>Orden estimado (s⁻¹)</th></tr></thead><tbody id="gradients"></tbody></table><p class="note" id="gradNote"></p></section><section class="panel wide"><h2>Modelo y ecuaciones utilizadas</h2><div class="formula">h(x) = h₀ − (h₀ − h₁)x/L<br>qₓ = −h³/(12μ) · dp/dx + Uh/2 = constante<br>u(x,y) = [1/(2μ)] (dp/dx) y(y − h) + U(1 − y/h)<br>Fᵧ/b = ∫₀ᴸ [p(x) − p₀] dx<br>Fₓ/b = −∫₀ᴸ [μU/h + (h/2) dp/dx] dx ; &nbsp; potencia/b = (Fₓ/b)U</div><p class="note">La fuerza motora representa la fuerza externa necesaria para mantener el movimiento de la placa inferior. Se obtiene integrando el esfuerzo tangencial, con el signo de la ecuación (17.47). Se desprecian los efectos de borde, la cavitación y las correcciones de orden superior. Fuente: anexo, apartado 17.4.</p></section></div></div></main></div><script>
 const defs=[['L','Longitud L','mm',10,300,100,1],['h0','Separación de entrada h₀','mm',.05,2,.30,.01],['dh','Convergencia Δh = h₀ − h₁','%',-90,90,50,1],['dp','Diferencia de presión Δp','kPa',-500,500,0,.5],['U','Velocidad placa inferior U','m/s',-5,5,1,.05],['mu','Viscosidad dinámica μ','Pa·s',.005,.5,.10,.005],['rho','Densidad ρ','kg/m³',500,1200,850,10]];let vals={};const controls=document.getElementById('controls');defs.forEach(([id,label,unit,min,max,def,step])=>{vals[id]=def;let div=document.createElement('div');div.className='control';div.innerHTML=`<label><span>${label}</span><strong id="val_${id}"></strong></label><input id="in_${id}" type="range" min="${min}" max="${max}" step="${step}" value="${def}"><div class="ends${id==='dp'?' pressure-ends':''}"><span>${min} ${unit}</span>${id==='dp'?'<button type="button" class="pressure-zero">Δp = 0</button>':''}<span>${max} ${unit}</span></div>`;
 controls.appendChild(div);
 const slider=div.querySelector('input');

@@ -3,16 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cálculo del factor de fricción f</title>
+<title>GTA: [fcondu] Cálculo del factor de fricción f</title>
+<meta name="gta-section" content="fcondu">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#173144;font:16px system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:clamp(12px,3vw,38px)}header{margin-bottom:22px}h1{font-size:clamp(30px,5vw,52px);margin:3px 0}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0;line-height:1.5}.tag{color:#176b61;font-weight:bold;letter-spacing:.12em;font-size:12px}.layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:16px;align-items:start}.panel{background:white;border:1px solid #ccdbe3;border-radius:16px;padding:18px}fieldset{border:0;border-top:1px solid #ccdbe3;margin:14px 0 0;padding:5px 0 0}legend{font-size:13px;color:#176b61;font-weight:750}label{display:block;margin:9px 0;font-size:14px;font-weight:650}input,select,button{display:block;width:100%;padding:8px;margin-top:4px;font:inherit;color:inherit;background:#f6fafc;border:1px solid #8fa9b8;border-radius:7px}button{margin-top:14px;background:#146a61;color:white;font-weight:bold;cursor:pointer}:focus-visible{outline:2px solid #146a61;outline-offset:2px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}.metrics div{padding:10px;background:#edf6f3;border-radius:7px;font-size:13px}.metrics strong{display:block;font-size:20px;overflow-wrap:anywhere}.scroll{overflow:auto}svg{display:block;width:100%;min-width:620px;height:auto}svg text{font:13px system-ui;fill:#284657}.error{color:#a22519}[aria-invalid=true]{border-color:#a22519}.muted,small{color:#486273}.chart{margin-top:20px}[hidden]{display:none!important}details{margin-top:16px}summary{cursor:pointer;font-weight:650}@media(max-width:850px){.layout{grid-template-columns:1fr}}
 .numeric label{margin-bottom:0}.number-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,.8fr);align-items:center;gap:10px;margin-top:4px}.number-controls input{margin:0}.number-controls input[type=range]{padding:0;accent-color:#146a61;cursor:pointer}
 #plot3d{min-width:0;touch-action:none;cursor:grab;background:#f5f9fb;border-radius:10px}#plot3d:active{cursor:grabbing}#reset3d{width:auto;padding:6px 12px;font-size:14px}
 </style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+
+button{background-color:var(--gta-blue);border-color:var(--gta-blue);color:#fff}
+button:hover:not(:disabled){background-color:#086b83;border-color:#086b83;color:#fff}
+.number-controls input[type="range"]{accent-color:var(--gta-blue)}
+.metrics>div{background-color:#f2f7fa}
+.intro{margin:0 0 16px;padding:14px 17px;color:var(--gta-muted)}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{font-size:15px;line-height:1.55;margin:8px 0 0}
+
+</style>
+
 </head>
 <body>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [fcondu] Cálculo del factor de fricción f</h1>
+<p class="gta-subtitle">Explora y aprende sobre el diagrama de Moody</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
+</header>
 <main>
-<header><div class="tag">MECÁNICA DE FLUIDOS · SI</div><h1>Cálculo del factor de fricción f</h1><p>Factor de fricción de Darcy para flujo interno</p></header>
+<details class="panel intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Esta GTA calcula el factor de fricción de Darcy <i>f</i> en conductos. Puedes introducir directamente el número de Reynolds y la rugosidad relativa, o calcularlos a partir de la geometría, el caudal o la velocidad y las propiedades del fluido.</p>
+  <p>Modifica <i>Re</i> y ε/<i>D</i> y observa cómo, en régimen laminar, el factor de fricción no depende de la rugosidad, mientras que en régimen turbulento depende de ambos parámetros. Comprueba que, para una rugosidad relativa no nula y números de Reynolds suficientemente altos, <i>f</i> se aproxima a un valor independiente de <i>Re</i>. En la zona de transición no hay un valor único de <i>f</i>. Gira la superficie de Moody en 3D para entender cómo las curvas de rugosidad relativa constante del diagrama 2D son cortes de esa superficie.</p>
+</details>
+
 <noscript><p class="panel error">Este visor tiene JavaScript deshabilitado. Descarga el archivo y ábrelo en un navegador con JavaScript habilitado.</p></noscript>
 <div class="layout">
 <form id="inputs" class="panel" novalidate>

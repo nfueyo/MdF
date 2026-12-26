@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desprendimiento de capa límite</title>
+<title>GTA: [claero] Desprendimiento de capa límite</title>
+<meta name="gta-section" content="claero">
 <style>
 :root{font-family:system-ui,-apple-system,sans-serif;color:#173349;background:#f2f6f9;--blue:#176e96;--muted:#536c7e;--border:#dce5ec}
 *{box-sizing:border-box}body{margin:0;padding:30px clamp(16px,3vw,48px)}
@@ -52,14 +53,84 @@ button{border-color:#d9e5eb;color:#155b92}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){main{padding:9px}.sliders{grid-template-columns:1fr}.eyebrow{letter-spacing:.065em}}
 </style>
+<style data-gta-theme="1">
+/* Tema común GTA · basado en La crisis de resistencia.
+   Se limita a la presentación: los estilos de los gráficos, los tamaños
+   de sus áreas y la disposición de los controles siguen en el CSS original. */
+:root{
+  --gta-ink:#17334b;--gta-navy:#153b53;--gta-muted:#4f6879;
+  --gta-paper:#f1f6f8;--gta-edge:#d9e5eb;--gta-blue:#087c99;
+  --gta-cyan:#22a9bd;--gta-control:#eef7fa;--gta-control-border:#a7c4d0;
+}
+html,body{background-color:var(--gta-paper);color:var(--gta-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.gta-header{
+  box-sizing:border-box;display:block;width:100%;max-width:none;margin:0;
+  padding:24px max(20px,calc((100% - 1360px)/2));
+  background:var(--gta-navy);color:#fff;border:0;border-bottom:4px solid var(--gta-cyan);
+  border-radius:0;font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.gta-header small{display:block;color:#aae8ee;font-size:13px;font-weight:600;letter-spacing:.13em;line-height:1.48}
+.gta-header small strong{color:white;font-weight:900}
+.gta-header h1{font-size:clamp(27px,4vw,42px);line-height:1.15;letter-spacing:normal;font-weight:700;color:white;margin:7px 0 9px}
+.gta-header h1 span{color:#d2e9ef}
+.gta-header p,.gta-header .gta-subtitle{
+  margin:0;color:#d2e9ef;font-size:16px;line-height:1.48;font-weight:400;
+  max-width:none;
+}
+.gta-header .credits{margin:9px 0 0;color:#d2e9ef;font-size:14px;line-height:1.48;font-style:italic}
+.gta-header .gta-heading-copy{min-width:0}
+.gta-header .pill{background:#e8f5f8;border-color:#a7c4d0;color:#153b53;white-space:normal}
+.gta-header .pill:before{background:#087c99}
+.gta-header.gta-header-with-pill{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.gta-header .pill{align-self:flex-end;margin-bottom:3px}
+.card,.panel,.toolbar,article{
+  background-color:#fff;border-color:var(--gta-edge);border-radius:12px;box-shadow:none;
+}
+.metric,.stat,.reading,.metrics>div{background-color:#f2f7fa;border-color:#e0ebf1;border-radius:8px}
+h2{color:var(--gta-ink)}
+button{font-family:inherit;color:var(--gta-ink);border:1px solid var(--gta-control-border);border-radius:7px;background-color:var(--gta-control)}
+button:hover:not(:disabled),button[aria-pressed="true"],button.active{
+  background-color:#d6eff4;border-color:#3999ae;color:#07536c;
+}
+button.primary,button.button:not(.secondary){
+  background-color:var(--gta-blue);border:1px solid var(--gta-blue);color:#fff;border-radius:7px;
+}
+button.primary:hover:not(:disabled),button.button:not(.secondary):hover:not(:disabled){
+  background-color:#086b83;border-color:#086b83;color:#fff;
+}
+button.secondary,button.button.secondary{
+  background-color:var(--gta-control);border:1px solid var(--gta-control-border);color:var(--gta-ink);border-radius:7px;
+}
+select,input[type="number"]{font-family:inherit;color:var(--gta-ink);background-color:#fff;border-color:#a7c4d0;border-style:solid;border-width:1px;border-radius:7px}
+input[type="range"],input[type="checkbox"],input[type="radio"]{accent-color:var(--gta-blue)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#a22519}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gta-blue);outline-offset:2px}
+@media(max-width:440px){
+  .gta-header{padding:20px 20px}
+  .gta-header small{letter-spacing:.065em;font-size:11px}
+  .gta-header .gta-subtitle,.gta-header p{font-size:15px}
+  .gta-header .credits{font-size:13px}
+}
+.intro{color:var(--gta-muted);font-size:15px;line-height:1.55;padding:14px 17px;margin:0 0 16px}
+.intro summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--gta-ink)}
+.intro summary:focus-visible{outline:2px solid var(--gta-blue);outline-offset:4px;border-radius:4px}
+.intro p{margin:8px 0 0;max-width:none}
+</style>
+
 </head>
 <body>
-<header>
-  <small class="eyebrow">FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
-  <h1>GTA: Desprendimiento de capa límite</h1>
-  <p>Explora cómo se frena el flujo en un difusor plano y qué ocurre junto a la pared cuando la presión aumenta en el sentido de la corriente.</p>
+<header class="gta-header">
+<small>FLUIDOS! · MECÁNICA DE FLUIDOS · <strong>G</strong>REAT <strong>T</strong>INY <strong>A</strong>PP</small>
+<h1>GTA: [claero] Desprendimiento de capa límite</h1>
+<p class="gta-subtitle">Explora cómo se frena el flujo en un difusor plano y qué ocurre junto a la pared cuando la presión aumenta en el sentido de la corriente.</p>
+<p class="credits"><em>Norberto Fueyo y ChatGPT · EINA · Universidad de Zaragoza</em></p>
 </header>
 <main>
+<details class="toolbar intro" open>
+  <summary>Qué puedes hacer con esta GTA</summary>
+  <p>Explora el desprendimiento de una capa límite laminar en un difusor plano. Al aumentar la sección del canal, el flujo exterior se decelera y aumenta la presión en la dirección de la corriente. Este gradiente adverso de presión puede frenar el fluido próximo a la pared hasta provocar el desprendimiento y la aparición de una zona de flujo inverso.</p>
+  <p>Varía la abertura del difusor y la velocidad de entrada. Desplaza la sonda a lo largo del canal para comparar los perfiles de velocidad y observar cómo cambia su pendiente en la pared (y, por tanto, el esfuerzo cortante). Localiza la estación en la que se anula este esfuerzo y observa qué ocurre aguas abajo. Compara los casos de canal recto, difusión suave y difusión con desprendimiento. La posición de desprendimiento se estima mediante el método integral de Thwaites; los perfiles y la recirculación son esquemáticos.</p>
+</details>
 <section class="toolbar" aria-label="Controles del flujo">
   <div class="presets">
     <button type="button" data-k="0">Canal recto</button>
